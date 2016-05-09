@@ -5,7 +5,7 @@ Last Updated: 05/09/2016
 
 ## List of Scripts
 
-##### Summarize sequence lengths in fasta/fastq files
+#### Summarize sequence lengths in fasta/fastq files
 
 Usage:
 ```
@@ -31,7 +31,7 @@ Length Breakdown by kb range:
 7-8 kb: 2
 ```
 
-##### Convert between fasta and fastq format
+#### Convert between fasta and fastq format
 
 Usage:
 ```
