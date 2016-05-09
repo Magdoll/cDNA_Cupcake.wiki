@@ -5,6 +5,15 @@ Last Updated: 05/09/2016
 
 ## List of Scripts
 
+* <a href="#sumlen">`get_seq_stats.py`: Summarize length distribution of a FASTA/FASTQ file.</a>
+* `fa2fq.py` and `fq2fa.py`: Convert between FASTA and FASTQ format.
+* `rev_comp.py`: Reverse complement a sequence from command line.
+
+
+## Detailed Documentation
+
+
+<a name="sumlen"/>
 #### Summarize sequence lengths in fasta/fastq files
 
 Usage:
