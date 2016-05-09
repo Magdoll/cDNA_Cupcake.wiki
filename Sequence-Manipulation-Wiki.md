@@ -3,7 +3,7 @@ Last Updated: 05/09/2016
 ## Python Requirement
 * Biopython
 
-### List of Scripts
+## List of Scripts
 
 ##### get_seq_stats.py
 
