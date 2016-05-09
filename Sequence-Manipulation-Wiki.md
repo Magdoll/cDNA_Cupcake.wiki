@@ -8,7 +8,7 @@ Last Updated: 05/09/2016
 * <a href="#sumlen">`get_seq_stats.py`: Summarize length distribution of a FASTA/FASTQ file.</a>
 * <a href="#convert">`fa2fq.py` and `fq2fa.py`: Convert between FASTA and FASTQ format.</a>
 * <a href="#revcomp">`rev_comp.py`: Reverse complement a sequence from command line.</a>
-
+* <a href="#sort">`sort_fasta_by_len.py`: sort fasta file by length (increasing or decreasing).</a>
 
 ## Detailed Documentation
 
@@ -70,4 +70,18 @@ AGGTTT
 $ revcomp.py AAACCT GGCCGAA
 AGGTTT
 TTCGGCC
+```
+
+<a name="sort"/>
+#### Sort fasta file by length (increasing or decreasing)
+
+Usage:
+```
+sort_fasta_by_len.py [-r] <fasta_filename>
+```
+
+Example:
+```
+$ sort_fasta_by_len.py test.fa   (sort by increasing length)
+$ sort_fasta_by_len.py -r test.fa  (sort by decreasing length)
 ```
