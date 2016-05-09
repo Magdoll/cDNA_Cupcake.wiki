@@ -9,6 +9,7 @@ Last Updated: 05/09/2016
 * <a href="#convert">`fa2fq.py` and `fq2fa.py`: Convert between FASTA and FASTQ format.</a>
 * <a href="#revcomp">`rev_comp.py`: Reverse complement a sequence from command line.</a>
 * <a href="#sort">`sort_fasta_by_len.py`: sort fasta file by length (increasing or decreasing).</a>
+* <a href="#get"> `get_seqs_from_list.py`: extract list of sequences given a fasta file and a list of IDs.</a>
 
 ## Detailed Documentation
 
@@ -84,4 +85,19 @@ Example:
 ```
 $ sort_fasta_by_len.py test.fa   (sort by increasing length)
 $ sort_fasta_by_len.py -r test.fa  (sort by decreasing length)
+```
+
+<a name="get"/>
+#### Extract list of sequences given a fasta file and a list of IDs
+
+Usage:
+```
+get_seqs_from_list.py <fasta_filename> <list_filename>
+```
+
+`list_filename` should be a text file where each line is a sequence ID to be found in the fasta file.
+
+Example:
+```
+get_seqs_from_list.py test.fasta list.fasta > extracted.fasta
 ```
