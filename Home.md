@@ -2,6 +2,18 @@ Welcome to the cDNA_Cupcake wiki!
 
 Last Updated: 05/09/2016
 
+## How to use the scripts
+
+The simplest way to use the script is to simply clone the GitHub repository, then add the GitHub repo path to your `$PATH` variable. The scripts are organized into different sub-directories (ex: `sequence/`, `rarefaction/` etc) so you will have to add them individually.
+
+```
+git clone https://github.com/Magdoll/cDNA_Cupcake.git
+export PATH=$PATH:<path_to_Cupcake>/sequence/
+export PATH=$PATH:path_to_Cupcake>/rarefaction/
+```
+
+And so on...
+
 ## Current list of maintained scripts
 
 ### Sequence Manipulation
