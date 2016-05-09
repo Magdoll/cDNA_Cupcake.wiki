@@ -44,3 +44,19 @@ Example:
 fa2fq.py test.fasta
 fq2fa.py test.fastq
 ```
+
+#### Reverse complement sequence(s)
+
+Usage:
+```
+revcomp.py <seq1> [seq2] [seq3] [seq4]
+```
+
+Example:
+```
+$ revcomp.py AAACCT
+AGGTTT
+$ revcomp.py AAACCT GGCCGAA
+AGGTTT
+TTCGGCC
+```
