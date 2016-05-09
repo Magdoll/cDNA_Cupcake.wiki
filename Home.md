@@ -9,3 +9,4 @@ Last Updated: 05/09/2016
 * `rev_comp.py`: Reverse complement a sequence from command line.
 * `fa2fq.py` and `fq2fa.py`: Convert between FASTA and FASTQ format.
 
+See [[Sequence Manipulation Wiki]] for usage details.
