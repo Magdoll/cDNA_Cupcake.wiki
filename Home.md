@@ -9,7 +9,7 @@ The simplest way to use the script is to simply clone the GitHub repository, the
 ```
 git clone https://github.com/Magdoll/cDNA_Cupcake.git
 export PATH=$PATH:<path_to_Cupcake>/sequence/
-export PATH=$PATH:path_to_Cupcake>/rarefaction/
+export PATH=$PATH:<path_to_Cupcake>/rarefaction/
 ```
 
 And so on...
