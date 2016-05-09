@@ -24,3 +24,8 @@ And so on...
 * `get_seqs_from_list.py`: extract list of sequences given a fasta file and a list of IDs.
 
 See [[Sequence Manipulation Wiki]] for usage details.
+
+### Sequence Simulation
+* `simulate.py`: Simulate error in sequences.
+
+See [[Sequence Simulation Wiki]] for usage details.
