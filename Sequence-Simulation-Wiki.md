@@ -20,5 +20,6 @@ simulate.py [--copy] [--ins] [--del] [--sub] <fasta_filename> <output_prefix>
 Example:
 ```
 $ simulate.py test.fa test1 --sub 0.2 > test1.sim20percent_err.fasta
-$ simulate.py test.fa test1 --copy 3 --sub 0.01 --ins 0.005 --del 0.005 > test1.sim2percent_err.fasta
+$ simulate.py test.fa test1 --copy 3 --sub 0.01 --ins 0.005 --del 0.005 \
+      > test1.sim2percent_err.fasta
 ```
