@@ -16,8 +16,9 @@ And so on...
 
 ## Basic Nucleotide Assumption
 
-All the scripts assume that the input/output sequences consist only of: A, T, C, G
-Other nucleotides such as `N`, `U`, `R`, might cause incorrect behavior. 
+All the scripts assume that the input/output sequences consist only of: A, T, C, G.
+
+Other nucleotides such as `N`, `U`, `R`, might cause incorrect behavior.  Use at own risk.
 
 ## Current list of maintained scripts
 
