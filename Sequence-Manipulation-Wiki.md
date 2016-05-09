@@ -5,20 +5,14 @@ Last Updated: 05/09/2016
 
 ## List of Scripts
 
-##### get_seq_stats.py
+##### Summarize sequence lengths in fasta/fastq files
 
+Usage:
 ```
-usage: Summarize sequence lengths in fasta/fastq [-h] filename
-
-positional arguments:
-  filename    Input fasta/fastq filename
-
-optional arguments:
-  -h, --help  show this help message and exit
+get_seq_stats.py <fasta_or_fastq_filename>
 ```
 
 Example:
-
 ```
 $ get_seq_stats.py test.fa
 file type is: fasta
@@ -35,4 +29,18 @@ Length Breakdown by kb range:
 5-6 kb: 0
 6-7 kb: 0
 7-8 kb: 2
+```
+
+##### Convert between fasta and fastq format
+
+Usage:
+```
+fa2fq.py <fasta_filename>
+fq2fa.py <fastq_filename>
+```
+
+Example:
+```
+fa2fq.py test.fasta
+fq2fa.py test.fastq
 ```
