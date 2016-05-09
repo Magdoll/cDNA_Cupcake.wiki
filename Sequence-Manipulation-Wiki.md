@@ -1,0 +1,38 @@
+Last Updated: 05/09/2016
+
+## Python Requirement
+* Biopython
+
+### List of Scripts
+
+##### get_seq_stats.py
+
+```
+usage: Summarize sequence lengths in fasta/fastq [-h] filename
+
+positional arguments:
+  filename    Input fasta/fastq filename
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
+
+Example:
+
+```
+$ get_seq_stats.py test.fa
+file type is: fasta
+50 sequences
+min: 387
+max: 7394
+avg: 1906.34
+Length Breakdown by kb range:
+0-1 kb: 17
+1-2 kb: 10
+2-3 kb: 18
+3-4 kb: 3
+4-5 kb: 0
+5-6 kb: 0
+6-7 kb: 0
+7-8 kb: 2
+```
