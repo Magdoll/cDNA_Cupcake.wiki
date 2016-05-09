@@ -6,8 +6,8 @@ Last Updated: 05/09/2016
 ## List of Scripts
 
 * <a href="#sumlen">`get_seq_stats.py`: Summarize length distribution of a FASTA/FASTQ file.</a>
-* `fa2fq.py` and `fq2fa.py`: Convert between FASTA and FASTQ format.
-* `rev_comp.py`: Reverse complement a sequence from command line.
+* <a href="#convert">`fa2fq.py` and `fq2fa.py`: Convert between FASTA and FASTQ format.</a>
+* <a href="#revcomp">`rev_comp.py`: Reverse complement a sequence from command line.</a>
 
 
 ## Detailed Documentation
@@ -40,6 +40,7 @@ Length Breakdown by kb range:
 7-8 kb: 2
 ```
 
+<a name="convert"/>
 #### Convert between fasta and fastq format
 
 Usage:
@@ -54,6 +55,7 @@ fa2fq.py test.fasta
 fq2fa.py test.fastq
 ```
 
+<a name="revcomp"/>
 #### Reverse complement sequence(s)
 
 Usage:
