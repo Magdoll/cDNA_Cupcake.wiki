@@ -1,4 +1,4 @@
-Last Updated: 05/09/2016
+Last Updated: 08/03/2016
 
 ## Python Requirement
 * Biopython
@@ -10,6 +10,7 @@ Last Updated: 05/09/2016
 * <a href="#revcomp">`rev_comp.py`: Reverse complement a sequence from command line.</a>
 * <a href="#sort">`sort_fasta_by_len.py`: sort fasta file by length (increasing or decreasing).</a>
 * <a href="#get"> `get_seqs_from_list.py`: extract list of sequences given a fasta file and a list of IDs.</a>
+* <a href="#errgenome"> `err_correct_w_genome.py`: generate fasta sequences given genome and SAM file.</a>
 
 ## Detailed Documentation
 
@@ -100,4 +101,24 @@ get_seqs_from_list.py <fasta_filename> <list_filename>
 Example:
 ```
 get_seqs_from_list.py test.fasta list.fasta > extracted.fasta
+```
+
+<a name="errgenome"/>
+#### Generate fasta sequences given genome and SAM file
+
+Usage:
+```
+err_correct_w_genome.py <genome_fasta> <SAM_file> <output_fasta_filename>
+```
+
+`genome_fasta` should be the genomic fasta file (ex: `hg38.fa`), but note that the program reads the entire genome so it may take a while and you must have enough memory!
+
+`SAM_file` is the SAM alignment file from which to reconstitute your genomic sequences. A common example would be the GMAP SAM output of a PacBio transcriptome dataset. The SAM file does not need to be sorted.
+
+Example (including an example GMAP command to first generate the SAM file):
+```
+gmap -D /home/gmap_db -d hg38 -f samse -n 0 -t 12 input.fasta > input.fasta.sam 2> input.fasta.sam.log
+
+err_correct_w_genome.py hg38.fa input.fasta.sam input.hg38_corrected.fasta
+
 ```
