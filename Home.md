@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 05/09/2016
+Last Updated: 08/03/2016
 
 ## What is cDNA_Cupcake
 
@@ -34,6 +34,7 @@ Other nucleotides such as `N`, `U`, `R`, might cause incorrect behavior.  Use at
 * `fa2fq.py` and `fq2fa.py`: Convert between FASTA and FASTQ format.
 * `sort_fasta_by_len.py`: sort fasta file by length (increasing or decreasing).
 * `get_seqs_from_list.py`: extract list of sequences given a fasta file and a list of IDs.
+* `err_correct_w_genome.py`: generate fasta sequences given genome and SAM file.
 
 See [[Sequence Manipulation Wiki]] for usage details.
 
