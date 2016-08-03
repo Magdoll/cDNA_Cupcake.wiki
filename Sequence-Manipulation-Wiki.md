@@ -106,6 +106,12 @@ get_seqs_from_list.py test.fasta list.fasta > extracted.fasta
 <a name="errgenome"/>
 #### Generate fasta sequences given genome and SAM file
 
+**NOTE**: for this script to properly work (since it depends on other scripts in the same directory), you must add to your PATH variable the `sequence/` subdirectory of the repo. For example:
+
+```
+export PATH=$PATH:<path_to_Cupcake>/sequence/
+```
+
 Usage:
 ```
 err_correct_w_genome.py <genome_fasta> <SAM_file> <output_fasta_filename>
