@@ -21,4 +21,31 @@ All scripts in this directory assume that you are working with Iso-Seq data afte
 <a name="matchannot"/>
 #### Parse matchAnnot results into summary format
 
-Requirement: You must have run 
+Requirement: You must have run Iso-Seq cluster and post-processed it with the collapse script to get the unique isoform FASTQ file (ex: [test.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq)).
+
+You should already have [matchAnnot](https://github.com/TomSkelly/matchAnnot) installed according to instructions.
+
+Here we'll first describe an example of running matchAnnot. We will need to make a sorted SAM file first.
+```
+gmap -D /home/user/gmap_db -d hg38 -f samse -n 0 -t 12 -z sense_force test.fq > test.fq.sam
+sort -k 3,3 -k 4,4n test.fq.sam > test.fq.sorted.sam
+```
+
+Then we run matchAnnot to compare it against Gencode:
+```
+matchAnnot.py --gtf=gencode.v25.annotation.gtf test.fq.sorted.sam > test.fq.sorted.sam.matchAnnot.txt
+```
+
+You can see the [matchAnnot output here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq.sorted.sam.matchAnnot.txt). For detailed explanation of the output, refer to the matchAnnot GitHub page.
+
+We will now run the parse script to summarize matchAnnot's results. For each input sequence, the script outputs the highest scoring isoform/gene, or says `NA` if no matches were found.
+
+```
+parse_matchAnnot.py test.rep.fq.sorted.sam.matchAnnot.txt
+```
+
+The output file is [test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt). 
+
+
+
+Requirement: You must have run Iso-Seq cluster and post-processed it with the collapse script to get two files: the unique isoform FASTQ file (ex: [test.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq)) and an abundance file (ex: [test.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.abundance.txt)). 
