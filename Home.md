@@ -33,6 +33,8 @@ Other nucleotides such as `N`, `U`, `R`, might cause incorrect behavior.  Use at
 * `make_file_for_subsampling_from_collapsed.py`: Prepare file for running subsampling (rarefaction curve).
 * `subsample.py`: Running subsamping. Results can be plotted with Excel graphics and R, etc.
 
+See [[Annotation and Rarefaction Wiki]] for usage details.
+
 ### Sequence Manipulation
 * `get_seq_stats.py`: Summarize length distribution of a FASTA/FASTQ file.
 * `rev_comp.py`: Reverse complement a sequence from command line.
