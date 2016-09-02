@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 08/03/2016
+Last Updated: 09/02/2016
 
 ## What is cDNA_Cupcake
 
@@ -27,6 +27,11 @@ All the scripts assume that the input/output sequences consist only of: A, T, C,
 Other nucleotides such as `N`, `U`, `R`, might cause incorrect behavior.  Use at own risk.
 
 ## Current list of maintained scripts
+
+### Annotation and Rarefaction
+* `parse_matchAnnot.py`: Parse matchAnnot results into summary format.
+* `make_file_for_subsampling_from_collapsed.py`: Prepare file for running subsampling (rarefaction curve).
+* `subsample.py`: Running subsamping. Results can be plotted with Excel graphics and R, etc.
 
 ### Sequence Manipulation
 * `get_seq_stats.py`: Summarize length distribution of a FASTA/FASTQ file.
