@@ -110,18 +110,23 @@ If you don't specify the `--range` option, it will use all the transcripts. For 
 
 We can first subsample by the collapse script gene ID (which is determined solely based on genomic locus overlap) in the 0-1kb range of transcripts:
 ```
-subsample.py --by pbgene --min_fl_count 2 --step 100 --range "(0,1000)" test.for_submsampling.txt  > test.0to1k.by_pbgene.rarefaction.txt
+subsample.py --by pbgene --min_fl_count 2 --step 100 --range "(0,1000)" \
+  test.for_submsampling.txt  > test.0to1k.by_pbgene.rarefaction.txt
 ```
 
 The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.0to1k.by_pbgene.rarefaction.txt).
 
 Alternatively, we can use matchAnnot's results against Gencode to figure out our sampling efforts on the gene level based on known annotations:
 ```
-subsample.py --by refgene --min_fl_count 2 --step 100 --range "(0,1000)" test.for_submsampling.txt  > test.0to1k.by_refgene.rarefaction.txt
+subsample.py --by refgene --min_fl_count 2 --step 100 --range "(0,1000)" \
+  test.for_submsampling.txt  > test.0to1k.by_refgene.rarefaction.txt
 ```
 
 The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.0to1k.by_refgene.rarefaction.txt).
 
-We can import both results into an excel sheet and easily compare them side-by-side:
+We can import both results into an excel sheet and easily compare them side-by-side.
+
+For more realistic rarefaction curves, see [Iso-Seq wiki: Simulated rarefaction curves based on real data](https://github.com/PacificBiosciences/cDNA_primer/wiki/Bioinfx-study:-Sampling-depth%3F-Simulated-rarefaction-curves-based-on-real-data).
+
 
  
