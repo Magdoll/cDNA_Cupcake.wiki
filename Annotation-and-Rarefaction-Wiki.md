@@ -47,6 +47,60 @@ parse_matchAnnot.py test.rep.fq.sorted.sam.matchAnnot.txt
 
 The output file is [test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt). 
 
-
+<a href="make"/>
+### Prepare file for subsampling efforts (rarefaction curve drawing)
 
 Requirement: You must have run Iso-Seq cluster and post-processed it with the collapse script to get two files: the unique isoform FASTQ file (ex: [test.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq)) and an abundance file (ex: [test.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.abundance.txt)). 
+
+The subsampling will always be done using the number of full-length (FL) reads associated with each isoform. Therefore, the abundance file must contain the field `count_fl`. 
+
+To prepare the file to run subsampling, use the command below:
+```
+make_file_for_subsampling_from_collapsed.py -i test -o test.for_submsampling.txt
+```
+
+It will automatically look for `test.abundance.txt and `test.rep.fq`, so make sure the two files exist.
+
+In addition, the script can also add on the matchAnnot parsed result, should you want to subsample based on the number of known isoforms/genes. 
+
+```
+make_file_for_subsampling_from_collapsed.py -i test -o test.for_submsampling.txt -m test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt
+```
+
+The output [test.for_subsampling.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.for_submsampling.txt) will look like this:
+
+```
+pbid	pbgene	length	refisoform	refgene	fl_count
+PB.1.1	1	746	AURKAIP1-001	AURKAIP1	9
+PB.2.1	2	899	GNB1-201	GNB1	3
+PB.3.1	3	857	RPL22-001	RPL22	6
+PB.4.1	4	880	PARK7-004	PARK7	19
+PB.4.2	4	833	PARK7-001	PARK7	2
+PB.5.1	5	829	FBXO2-001	FBXO2	3
+```
+
+And now we are ready to do subsampling!
+
+<a name="subsample"/>
+### Running subsampling to draw rarefaction curves
+
+At a minimum, the input file must have the following fields: `pbid` (must be unique ID), `length` (length of transcript), and `fl_count` (number of FL reads). You can generate the file anyway you prefer, or use the scripts provided above. 
+
+```
+usage: subsample.py [-h] [--by BY] [--iterations ITERATIONS] [--range RANGE]
+                    [--min_fl_count MIN_FL_COUNT] [--step STEP]
+                    count_filename
+
+positional arguments:
+  count_filename
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --by BY               Unique specifier name(default: id)
+  --iterations ITERATIONS
+                        Number of iterations (default: 100)
+  --range RANGE         Length range (ex: (1000,2000), default None)
+  --min_fl_count MIN_FL_COUNT
+                        Minimum FL count (default: 1)
+  --step STEP           Step size (default: 10000)
+``` 
