@@ -108,12 +108,12 @@ optional arguments:
 
 If you don't specify the `--range` option, it will use all the transcripts. For Iso-Seq data which often uses size selection, it is recommended that you plot rarefaction curves for each size bin individually to better understand sampling efforts in different bins. 
 
-We can first subsample by the collapse script ID (which is determined solely based on genomic locus overlap) in the 0-1kb range of transcripts:
+We can first subsample by the collapse script gene ID (which is determined solely based on genomic locus overlap) in the 0-1kb range of transcripts:
 ```
-subsample.py --by pbid --min_fl_count 2 --step 100 --range "(0,1000)" test.for_submsampling.txt  > test.0to1k.by_pbid.rarefaction.txt
+subsample.py --by pbgene --min_fl_count 2 --step 100 --range "(0,1000)" test.for_submsampling.txt  > test.0to1k.by_pbgene.rarefaction.txt
 ```
 
-The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.0to1k.by_pbid.rarefaction.txt).
+The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.0to1k.by_pbgene.rarefaction.txt).
 
 Alternatively, we can use matchAnnot's results against Gencode to figure out our sampling efforts on the gene level based on known annotations:
 ```
