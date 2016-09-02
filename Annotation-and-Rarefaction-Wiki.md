@@ -86,6 +86,7 @@ And now we are ready to do subsampling!
 
 At a minimum, the input file must have the following fields: `pbid` (must be unique ID), `length` (length of transcript), and `fl_count` (number of FL reads). You can generate the file anyway you prefer, or use the scripts provided above. 
 
+The subsample script usage is:
 ```
 usage: subsample.py [-h] [--by BY] [--iterations ITERATIONS] [--range RANGE]
                     [--min_fl_count MIN_FL_COUNT] [--step STEP]
@@ -104,3 +105,23 @@ optional arguments:
                         Minimum FL count (default: 1)
   --step STEP           Step size (default: 10000)
 ``` 
+
+If you don't specify the `--range` option, it will use all the transcripts. For Iso-Seq data which often uses size selection, it is recommended that you plot rarefaction curves for each size bin individually to better understand sampling efforts in different bins. 
+
+We can first subsample by the collapse script ID (which is determined solely based on genomic locus overlap) in the 0-1kb range of transcripts:
+```
+subsample.py --by pbid --min_fl_count 2 --step 100 --range "(0,1000)" test.for_submsampling.txt  > test.0to1k.by_pbid.rarefaction.txt
+```
+
+The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.0to1k.by_pbid.rarefaction.txt).
+
+Alternatively, we can use matchAnnot's results against Gencode to figure out our sampling efforts on the gene level based on known annotations:
+```
+subsample.py --by refgene --min_fl_count 2 --step 100 --range "(0,1000)" test.for_submsampling.txt  > test.0to1k.by_refgene.rarefaction.txt
+```
+
+The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.0to1k.by_refgene.rarefaction.txt).
+
+We can import both results into an excel sheet and easily compare them side-by-side:
+
+ 
