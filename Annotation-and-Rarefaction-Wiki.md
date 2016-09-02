@@ -19,7 +19,7 @@ All scripts in this directory assume that you are working with Iso-Seq data afte
 ## Detailed Documentation
 
 <a name="matchannot"/>
-#### Parse matchAnnot results into summary format
+### Parse matchAnnot results into summary format
 
 Requirement: You must have run Iso-Seq cluster and post-processed it with the collapse script to get the unique isoform FASTQ file (ex: [test.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq)).
 
@@ -33,7 +33,8 @@ sort -k 3,3 -k 4,4n test.fq.sam > test.fq.sorted.sam
 
 Then we run matchAnnot to compare it against Gencode:
 ```
-matchAnnot.py --gtf=gencode.v25.annotation.gtf test.fq.sorted.sam > test.fq.sorted.sam.matchAnnot.txt
+matchAnnot.py --gtf=gencode.v25.annotation.gtf test.fq.sorted.sam > \
+   test.fq.sorted.sam.matchAnnot.txt
 ```
 
 You can see the [matchAnnot output here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq.sorted.sam.matchAnnot.txt). For detailed explanation of the output, refer to the matchAnnot GitHub page.
