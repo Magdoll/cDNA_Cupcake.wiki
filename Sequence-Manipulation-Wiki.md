@@ -3,6 +3,15 @@ Last Updated: 08/03/2016
 ## Python Requirement
 * Biopython
 
+## How to Use this Repo
+
+To use this repo (just the `sequence/` scripts, at least), simply add the directory to your PYTHONPATH and PATH. No compilation is required.
+
+```
+export PYTHONPATH=$PYTHONPATH:<path_to_Cupcake>/sequence
+export PATH=$PATH:<path_to_Cupcake>/sequence
+```
+
 ## List of Scripts
 
 * <a href="#sumlen">`get_seq_stats.py`: Summarize length distribution of a FASTA/FASTQ file.</a>
@@ -11,6 +20,7 @@ Last Updated: 08/03/2016
 * <a href="#sort">`sort_fasta_by_len.py`: sort fasta file by length (increasing or decreasing).</a>
 * <a href="#get"> `get_seqs_from_list.py`: extract list of sequences given a fasta file and a list of IDs.</a>
 * <a href="#errgenome"> `err_correct_w_genome.py`: generate fasta sequences given genome and SAM file.</a>
+* <a href="#sumsam"> `summarize_gmap_sam.py`: Summarize SAM file.</a>
 
 ## Detailed Documentation
 
@@ -128,3 +138,23 @@ gmap -D /home/gmap_db -d hg38 -f samse -n 0 -t 12 input.fasta > input.fasta.sam 
 err_correct_w_genome.py hg38.fa input.fasta.sam input.hg38_corrected.fasta
 
 ```
+
+<a name="sumsam"/>
+#### Summarize (GMAP) SAM file
+
+The script `summarize_gmap_sam.py` produces a simple tab-delimited report file that shows you a human-readable format for each aligned read in a (GMAP) SAM file.
+
+Usage:
+```
+summarize_gmap_sam.py <input_fasta_or_fastq> <gmap_sam_file>
+```
+
+The output will look something like this:
+
+```
+id  qLength qCoverage   identity    unique
+i2_HQ_sample1|c36312/f3p0/1169   1076    1.0000  1.0000  Y
+i1_HQ_sample1|c14559/f3p0/1177   1074    1.0000  0.9991  Y
+```
+
+where `qLength` is the length of the sequence, `qCoverage` is how much of the sequence was aligned, `identity` is the alignment identity, and `unique` is if the read is uniquely aligned. If there are multiple alignments for that read, each alignment will be reported on a separate line (but not necessarily sorted, unless the SAM file itself is sorted).
