@@ -8,6 +8,8 @@ Using Cupcake ToFU scripts:
 
 * <a href="#collapse">Collapse identical isoforms</a>
 * <a href="#count">Obtain associated count information</a>
+* <a href="#filtercount">Filter collapse results by minimum FL count support</a>
+* <a href="#filtersubset">Filter away 5' degraded isoforms</a>
 
 ***
 
@@ -234,7 +236,34 @@ So if we use a minimum of 2 FL counts as cutoff:
 filter_by_count.py test.collapsed --min_count=2
 ```
 
-We will see that the output files [test.collapsed.min_fl_2.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.gff), [test.collapsed.min_fl_2.abundance.txt(https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.abundance.txt), and [test.collapsed.min_fl_2.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.rep.fq) are identical to the original input files. That is because each of the unique isoforms already have at least 2 FL count support. You can try raising `--min_count` to higher cutoffs to see how the results differ.
+We will see that the output files [test.collapsed.min_fl_2.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.gff), [test.collapsed.min_fl_2.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.abundance.txt), and [test.collapsed.min_fl_2.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.rep.fq) are identical to the original input files. That is because each of the unique isoforms already have at least 2 FL count support. You can try raising `--min_count` to higher cutoffs to see how the results differ.
 
 
+<a name="filtersubset"/>
+### Filter away 5' degraded isoforms
 
+The usage for `filter_away_subset.py` is:
+```
+usage: filter_away_subset.py [--fuzzy_junction] input_prefix
+```
+
+If we revisit the collapsed result for `PB.11.1` and `PB.11.2`, we'll notice that `PB.11.2` actually has the exonic structures as `PB.11.1`, it's just missing some of the 5' exons. 
+
+<a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png)</a>
+
+Since the Clontech SMARTer cDNA kit used to create the full-length cDNA does not do cap trap, it is possible `PB.11.2` is just a degraded form of `PB.11.1`. In that case, we may wish to filter it away.
+
+Using the output from the last step:
+```
+filter_away_subset.py test.collapsed.min_fl_2
+```
+
+We now obtained output files named [test.collapsed.min_fl_2.filtered.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.filtered.gff), [test.collapsed.min_fl_2.filtered.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.filtered.abundance.txt), and [test.collapsed.min_fl_2.filtered.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.filtered.rep.fq). 
+
+We can see that the filtered result removes `PB.11.2` and leaves only `PB.11.1`:
+
+<a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example2.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example2.png)</a>
+
+However, real AS events such as exon skipping are preserved:
+
+<a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example3.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example3.png)</a>
