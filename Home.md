@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 09/02/2016
+Last Updated: 11/09/2016
 
 ## What is cDNA_Cupcake
 
@@ -20,7 +20,7 @@ export PATH=$PATH:<path_to_Cupcake>/rarefaction/
 
 And so on...
 
-The only exception is [Cupcake ToFU], which does require compiling and installation.
+The only exception is [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU%3A-supporting-scripts-for-Iso-Seq-after-clustering-step), which does require compiling and installation.
 
 
 ## Basic Nucleotide Assumption
