@@ -1,10 +1,22 @@
 Last Updated: 11/08/2016
 
+
+* <a href="#what">What is Cupcake ToFU?</a>
+* <a href="#install">Installing Cupcake ToFU</a>
+
+Using Cupcake ToFU scripts:
+
+* <a href="#collapse">Collapse identical isoforms</a>
+* <a href="#count">Obtain associated count information</a>
+
+***
+
 ### Python Requirement
 * BioPython
 * bx-python
 * <a href="#install">Installation of the Cupcake repository</a>
 
+<a name="what"/>
 ### What is Cupcake ToFU?
 
 Cupcake ToFU is a set of supporting scripts for processing Iso-Seq data that have gone through the CCS -> classify -> cluster process. The expected input is HQ (high-quality) isoform sequences, usually with the filename `hq_isoforms.fastq` or `all_quivered.hq.fastq`.
@@ -42,11 +54,8 @@ Cupcake TOFU provides support for step (2), (3), and (5).
 
 
 ***
-
-* <a href="#install">Installing Cupcake ToFU</a>
-
-
-<a href="install"/>
+ 
+<a name="install"/>
 ### Installing Cupcake ToFU
 
 Unlike most of the other scripts in Cupcake (where you can just use it by directly copying the script or adding it to PYTHONPATH), using Cupcake ToFU does require installation. 
@@ -107,3 +116,16 @@ $ which collapse_isoforms_by_sam.py
 ```
 
 I can see that the Cupcake ToFU script `collapse_isoforms_by_sam.py` is now properly put in the pitchfork env bin.
+
+<a name="collapse"/>
+### Collapse identical isoforms
+
+Test data is available in the [cupcake/tofu/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) subdirectory. The input we will need is [hq_isoforms.fastq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq), which is the output from running Iso-Seq. 
+
+I've already provided the aligned, sorted sam file [hq_isoforms.fastq.sorted.sam](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq.sorted.sam), but in case you want to try it for yourself, the GMAP command is:
+
+```
+gmap -D ~/gmap_db/ -d hg38 -f samse -n 0 -t 12 -z sense_force hq_isoforms.fastq > hq_isoforms.fastq.sam
+sort -k 3,3 -k 4,4n hq_isoforms.fastq.sam > hq_isoforms.fastq.sorted.sam
+```
+
