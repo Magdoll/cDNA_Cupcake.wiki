@@ -2,6 +2,7 @@ Last Updated: 11/08/2016
 
 ### Python Requirement
 * BioPython
+* bx-python
 * Installation of the Cupcake repository
 
 ### What is Cupcake ToFU?
@@ -40,3 +41,34 @@ So, the recommended next steps are:
 Cupcake TOFU provides support for step (2), (3), and (5). 
 
 ### Installing Cupcake ToFU
+
+Unlike most of the other scripts in Cupcake (where you can just use it by directly copying the script or adding it to PYTHONPATH), using Cupcake ToFU does require installation. 
+
+The prerequisite for installation is BioPython. You must already have BioPython installed. I also recommend using a Python distribution package like [Anaconda](https://www.continuum.io/why-anaconda) where you can maintain a clean install environment. Or something like pitchfork, if you already had to [install Iso-Seq through pitchfork](https://github.com/pacificbiosciences/pitchfork).
+
+In other words, there are many ways you can install Cupcake ToFU, and none of them should be that difficult! I'm listing several possible scenarios below.
+
+#### Scenario 1: If you already have Anaconda (either because you installed Cogent, ANGEL, or something else)
+
+Anaconda already comes with BioPython. If you already use [Cogent](https://github.com/Magdoll/Cogent) or [ANGEL](https://github.com/PacificBiosciences/ANGEL), you likely already have Anaconda already installed. Then installation Cupcake ToFU is like below:
+
+```
+# activate anaconda environment, here I assume it's called anaCogent
+$ source activate anaCogent
+(anaCogent)-bash-4.1$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+(anaCogent)-bash-4.1$ cd cDNA_Cupcake
+(anaCogent)-bash-4.1$ python setup.py build
+(anaCogent)-bash-4.1$ python setup.py install
+```
+
+After installation is complete, confirm the Cupcake ToFU scripts are in your bin:
+
+```
+(anaCogent)etseng@mp1306-sge66:~/GitHub/cDNA_Cupcake$ which collapse_isoforms_by_sam.py 
+~/anaconda2/envs/anaCogent/bin/collapse_isoforms_by_sam.py
+```
+
+I can see that the Cupcake ToFU script `collapse_isoforms_by_sam.py` is now properly put in the Anaconda env bin.
+
+
+
