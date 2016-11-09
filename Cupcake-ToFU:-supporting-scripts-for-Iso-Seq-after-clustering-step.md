@@ -169,3 +169,51 @@ By the way, the naming system for the post-collapse isoform is `PB.<loci_index>.
 
 <a name="count"/>
 ### Obtain associated count information
+
+The usage for obtaining count information after collapse is:
+```
+usage: Get abundance/read stat information after running collapse script.
+       [-h] collapse_prefix cluster_report
+```
+
+Now that we have unique isoforms, we can go back and retrieve the number of associated FL and nFL counts. To get this information, we need [cluster_report.csv](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/cluster_report.csv). The CSV report tells us every read, full-length (FL) or non-full-length (NonFL), that was associated with each cluster. Note that not every cluster becomes a HQ isoform, and not all HQ isoforms get used into the post-collapse unique isoforms (may be filtered out due to lack of mapping or low identity/coverage), so not all reads will contribute to the unique isoform count information.
+
+Let's run the abundance script:
+```
+get_abundance_post_collapse.py test.collapsed cluster_report.csv
+```
+
+And we get two output. One is the detailed per-read report [test.collapsed.read_stat.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.read_stat.txt). 
+
+The read stat file shows something like this:
+```
+m160806_055333_42130_c101076230070000001823238502241761_s1_X0/158686/1880_58_CCS    1822    Y   unique  PB.11.1
+m160806_055333_42130_c101076230070000001823238502241761_s1_X0/85521/1866_55_CCS 1811    Y   unique  PB.11.1
+m160806_055333_42130_c101076230070000001823238502241761_s1_X0/88901/1842_58_CCS 1784    Y   unique  PB.11.1
+m160806_055333_42130_c101076230070000001823238502241761_s1_X0/56367/1908_64_CCS 1844    Y   unique  PB.11.1
+...
+...
+m160806_055333_42130_c101076230070000001823238502241761_s1_X0/73560/1832_55_CCS 1777    N   ambiguous   PB.2013.1
+m160806_055333_42130_c101076230070000001823238502241761_s1_X0/73560/1832_55_CCS 1777    N   ambiguous   PB.1313.1
+m160806_055333_42130_c101076230070000001823238502241761_s1_X0/73560/1832_55_CCS 1777    N   ambiguous   PB.2013.2
+m160806_055333_42130_c101076230070000001823238502241761_s1_X0/73763/1946_29_CCS 1917    N   unique  PB.664.1
+```
+
+Each full-length read is either `unmapped` (not part of the unique isoforms post collapse) or assigned uniquely to an unique isoform `PB.X.Y`. Each non-full-length read can either be `unmapped`, assigned uniquely to an unique isoform, or be `ambiguous`, meaning it mapped to multiple isoforms because it was a subsequence of it.
+
+The next file is [test.collapsed.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.abundance.txt), which aggregates this FL/nFL information into numbers.
+
+```
+# -----------------
+# Field explanation
+# -----------------
+# count_fl: Number of associated FL reads
+# count_nfl: Number of associated FL + unique nFL reads
+# count_nfl_amb: Number of associated FL + unique nFL + weighted ambiguous nFL reads
+# norm_fl: count_fl / total number of FL reads
+# norm_nfl: count_nfl / total number of FL + unique nFL reads
+# norm_nfl_amb: count_nfl_amb / total number of all reads
+```
+
+Note that `count_fl` and `norm_fl` gives you absolute and normalized number of FL reads associated with an unique isoform. However, `count_nfl` and `norm_nfl` gives you the absolute and normalized number of FL **and** unique nFL reads associated with an unique isoform. `count_nfl_amb` and `norm_nfl_amb` further adds in ambiguous (multi-mapped) nFL reads, where their contributed is weighted inversely by the number of isoforms they are associated with.
+
