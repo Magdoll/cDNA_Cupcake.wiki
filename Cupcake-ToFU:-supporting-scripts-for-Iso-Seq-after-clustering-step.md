@@ -187,6 +187,7 @@ And we get two output. One is the detailed per-read report [test.collapsed.read_
 
 The read stat file shows something like this:
 ```
+id  length  is_fl   stat    pbid
 movie1/158686/1880_58_CCS    1822    Y   unique  PB.11.1
 movie1/85521/1866_55_CCS 1811    Y   unique  PB.11.1
 movie1/88901/1842_58_CCS 1784    Y   unique  PB.11.1
