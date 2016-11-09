@@ -20,6 +20,9 @@ export PATH=$PATH:<path_to_Cupcake>/rarefaction/
 
 And so on...
 
+The only exception is [Cupcake ToFU], which does require compiling and installation.
+
+
 ## Basic Nucleotide Assumption
 
 All the scripts assume that the input/output sequences consist only of: A, T, C, G.
@@ -49,3 +52,12 @@ See [[Sequence Manipulation Wiki]] for usage details.
 * `simulate.py`: Simulate error in sequences.
 
 See [[Sequence Simulation Wiki]] for usage details.
+
+### Cupcake ToFU: supporting scripts for Iso Seq after clustering step
+
+* `collapse_isoforms_by_sam.py`: Collapse HQ isoform results to unique isoforms (based on genome alignment).
+* `get_abundance_post_collapse.py`: Obtain count information post collapse to unique isoforms.
+* `filter_by_count.py`: Filter collapse result by FL count information.
+* `filter_away_subset.py`: Filter away 5' degraded isoforms.
+
+See [[Cupcake ToFU: supporting scripts for Iso Seq after clustering step]] for usage details.
