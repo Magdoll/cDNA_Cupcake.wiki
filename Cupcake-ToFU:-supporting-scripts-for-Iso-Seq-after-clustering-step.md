@@ -187,16 +187,16 @@ And we get two output. One is the detailed per-read report [test.collapsed.read_
 
 The read stat file shows something like this:
 ```
-m160806_055333_42130_c101076230070000001823238502241761_s1_X0/158686/1880_58_CCS    1822    Y   unique  PB.11.1
-m160806_055333_42130_c101076230070000001823238502241761_s1_X0/85521/1866_55_CCS 1811    Y   unique  PB.11.1
-m160806_055333_42130_c101076230070000001823238502241761_s1_X0/88901/1842_58_CCS 1784    Y   unique  PB.11.1
-m160806_055333_42130_c101076230070000001823238502241761_s1_X0/56367/1908_64_CCS 1844    Y   unique  PB.11.1
+movie1/158686/1880_58_CCS    1822    Y   unique  PB.11.1
+movie1/85521/1866_55_CCS 1811    Y   unique  PB.11.1
+movie1/88901/1842_58_CCS 1784    Y   unique  PB.11.1
+movie1/56367/1908_64_CCS 1844    Y   unique  PB.11.1
 ...
 ...
-m160806_055333_42130_c101076230070000001823238502241761_s1_X0/73560/1832_55_CCS 1777    N   ambiguous   PB.2013.1
-m160806_055333_42130_c101076230070000001823238502241761_s1_X0/73560/1832_55_CCS 1777    N   ambiguous   PB.1313.1
-m160806_055333_42130_c101076230070000001823238502241761_s1_X0/73560/1832_55_CCS 1777    N   ambiguous   PB.2013.2
-m160806_055333_42130_c101076230070000001823238502241761_s1_X0/73763/1946_29_CCS 1917    N   unique  PB.664.1
+movie1/73560/1832_55_CCS 1777    N   ambiguous   PB.2013.1
+movie1/73560/1832_55_CCS 1777    N   ambiguous   PB.1313.1
+movie1/73560/1832_55_CCS 1777    N   ambiguous   PB.2013.2
+movie1/73763/1946_29_CCS 1917    N   unique  PB.664.1
 ```
 
 Each full-length read is either `unmapped` (not part of the unique isoforms post collapse) or assigned uniquely to an unique isoform `PB.X.Y`. Each non-full-length read can either be `unmapped`, assigned uniquely to an unique isoform, or be `ambiguous`, meaning it mapped to multiple isoforms because it was a subsequence of it.
