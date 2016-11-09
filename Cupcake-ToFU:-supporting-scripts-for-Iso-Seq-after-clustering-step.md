@@ -3,7 +3,7 @@ Last Updated: 11/08/2016
 ### Python Requirement
 * BioPython
 * bx-python
-* Installation of the Cupcake repository
+* <a href="#install">Installation of the Cupcake repository</a>
 
 ### What is Cupcake ToFU?
 
@@ -40,6 +40,13 @@ So, the recommended next steps are:
 
 Cupcake TOFU provides support for step (2), (3), and (5). 
 
+
+***
+
+* <a href="#install">Installing Cupcake ToFU</a>
+
+
+<a href="install"/>
 ### Installing Cupcake ToFU
 
 Unlike most of the other scripts in Cupcake (where you can just use it by directly copying the script or adding it to PYTHONPATH), using Cupcake ToFU does require installation. 
