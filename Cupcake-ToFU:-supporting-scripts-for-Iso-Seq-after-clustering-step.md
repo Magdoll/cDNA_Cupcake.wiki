@@ -120,12 +120,48 @@ I can see that the Cupcake ToFU script `collapse_isoforms_by_sam.py` is now prop
 <a name="collapse"/>
 ### Collapse identical isoforms
 
+The collapse script usage is:
+```
+usage: collapse_isoforms_by_sam.py [-h] [--input INPUT] [--fq] -s SAM -o
+                                   PREFIX [-c MIN_ALN_COVERAGE]
+                                   [-i MIN_ALN_IDENTITY]
+                                   [--max_fuzzy_junction MAX_FUZZY_JUNCTION]
+                                   [--flnc_coverage FLNC_COVERAGE]
+                                   [--dun-merge-5-shorter]
+```
+
 Test data is available in the [cupcake/tofu/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) subdirectory. The input we will need is [hq_isoforms.fastq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq), which is the output from running Iso-Seq. 
 
 I've already provided the aligned, sorted sam file [hq_isoforms.fastq.sorted.sam](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq.sorted.sam), but in case you want to try it for yourself, the GMAP command is:
 
 ```
-gmap -D ~/gmap_db/ -d hg38 -f samse -n 0 -t 12 -z sense_force hq_isoforms.fastq > hq_isoforms.fastq.sam
+gmap -D <gmap_db_location> -d hg38 -f samse -n 0 -t 12 \
+   -z sense_force hq_isoforms.fastq > hq_isoforms.fastq.sam
+
 sort -k 3,3 -k 4,4n hq_isoforms.fastq.sam > hq_isoforms.fastq.sorted.sam
 ```
+
+Now we can run the collapse script:
+```
+collapse_isoforms_by_sam.py --input hq_isoforms.fastq --fq \
+   -s hq_isoforms.fastq.sorted.sam --dun-merge-5-shorter -o test
+```
+
+The output files are [test.collapsed.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.gff), [test.collapsed.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.rep.fq), and [test.collapsed.group.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.group.txt). 
+
+There's also [test.ignored_ids.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.ignored_ids.txt), which shows us which sequences were ignored because they were unmapped by GMAP, have too low coverage (you can change cutoff using `-c` option, default is 0.99), too low identity (`-i` option, default is 0.85). 
+
+We can also look at [test.group.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.group.txt) to see how much collapse/merging of identical isoforms there is. For example,
+
+```
+PB.11.1	i1_HQ_sample2fa9d6|c14115/f2p0/1786,i1_HQ_sample2fa9d6|c63/f4p1/1764,i1_HQ_sample2fa9d6|c10738/f3p0/1780,i1_HQ_sample2fa9d6|c16922/f13p0/1801,i1_HQ_sample2fa9d6|c17066/f4p2/1763,i1_HQ_sample2fa9d6|c17535/f3p1/1776,i1_HQ_sample2fa9d6|c33/f4p1/1764,i1_HQ_sample2fa9d6|c1232/f4p1/1820,i1_HQ_sample2fa9d6|c17518/f5p3/1805,i1_HQ_sample2fa9d6|c36/f4p0/1773,i1_HQ_sample2fa9d6|c19696/f2p1/1778,i1_HQ_sample2fa9d6|c2655/f2p1/1743,i1_HQ_sample2fa9d6|c4761/f2p0/1762,i1_HQ_sample2fa9d6|c6298/f2p0/1761,i1_HQ_sample2fa9d6|c8369/f2p1/1782,i1_HQ_sample2fa9d6|c17557/f3p2/1794,i1_HQ_sample2fa9d6|c16934/f4p3/1774
+PB.11.2	i0_HQ_sample2fa9d6|c17773/f3p1/678,i0_HQ_sample2fa9d6|c17662/f2p0/783
+```
+
+shows that the unique isoform `PB.11.1 collapsed 17 identical isoforms (it would be nice if ICE could generate less redundancy than this! I'm working on it...), while `PB.11.2` collapsed two identical isoforms.
+
+We can verify this redundancy and subsequent collapse by visualizing the uncollapsed input (`hq_isoforms.fastq.bam`) and collapse output (`test.collapsed.gff`) through IGV:
+
+![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png)
+
 
