@@ -218,3 +218,23 @@ The next file is [test.collapsed.abundance.txt](https://github.com/Magdoll/cDNA_
 
 Note that `count_fl` and `norm_fl` gives you absolute and normalized number of FL reads associated with an unique isoform. However, `count_nfl` and `norm_nfl` gives you the absolute and normalized number of FL **and** unique nFL reads associated with an unique isoform. `count_nfl_amb` and `norm_nfl_amb` further adds in ambiguous (multi-mapped) nFL reads, where their contributed is weighted inversely by the number of isoforms they are associated with.
 
+
+<a name="filtercount"/>
+### Filter collapse results by minimum FL count support
+
+The usage for `filter_by_count.py` is:
+```
+usage: filter_by_count.py [-h] [--min_count MIN_COUNT] input_prefix
+```
+
+Now that we have the collapsed result and the count information associated with each unique isoform, we can further filter out isoforms with low FL count support. Currently, by default (in SA3.2 and up), an HQ isoform (and hence an unique isoform) must have at least 2 or more FL supporting it.
+
+So if we use a minimum of 2 FL counts as cutoff:
+```
+filter_by_count.py test.collapsed --min_count=2
+```
+
+We will see that the output files [test.collapsed.min_fl_2.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.gff), [test.collapsed.min_fl_2.abundance.txt(https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.abundance.txt), and [test.collapsed.min_fl_2.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.rep.fq) are identical to the original input files. That is because each of the unique isoforms already have at least 2 FL count support. You can try raising `--min_count` to higher cutoffs to see how the results differ.
+
+
+
