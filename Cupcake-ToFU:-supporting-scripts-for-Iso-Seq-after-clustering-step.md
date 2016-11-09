@@ -71,4 +71,24 @@ After installation is complete, confirm the Cupcake ToFU scripts are in your bin
 I can see that the Cupcake ToFU script `collapse_isoforms_by_sam.py` is now properly put in the Anaconda env bin.
 
 
+#### Scenario 2: If you already have pitchfork Iso-Seq installed
 
+If you already have [installed Iso-Seq (3.2 version or above) using pitchfork](https://github.com/Magdoll/IsoSeq_SA3nUP/wiki), then you can just install the additional requirement, which is BioPython and bx-python in the pitchfork environment.
+
+```
+# activate pitchfork environment (you may not need the module load)
+$ module load gcc/4.9.2 git/2.8.3 graphviz
+$ module load python/2.7.9
+$ bash --init-file ~/pitchfork_ToFU2_dev/setup-env.sh 
+# confirm I'm now in the pitchfork environment
+$ which python
+/home/UNIXHOME/etseng/pitchfork_ToFU2_dev/bin/python
+# install biopython and bx-python
+$ pip install biopython
+$ pip install bx-python
+# install Cupcake ToFU
+$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+$ cd cDNA_Cupcake
+$ python setup.py build
+$ python setup.py install
+``` 
