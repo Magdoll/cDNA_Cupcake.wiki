@@ -92,3 +92,11 @@ $ cd cDNA_Cupcake
 $ python setup.py build
 $ python setup.py install
 ``` 
+
+After installation is complete, confirm the Cupcake ToFU scripts are in your bin:
+```
+$ which collapse_isoforms_by_sam.py
+/home/UNIXHOME/etseng/pitchfork_ToFU2_dev/bin/collapse_isoforms_by_sam.py
+```
+
+I can see that the Cupcake ToFU script `collapse_isoforms_by_sam.py` is now properly put in the pitchfork env bin.
