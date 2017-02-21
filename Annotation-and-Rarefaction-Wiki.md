@@ -46,7 +46,7 @@ You can see the [matchAnnot output here](https://github.com/Magdoll/cDNA_Cupcake
 We will now run the parse script to summarize matchAnnot's results. For each input sequence, the script outputs the highest scoring isoform/gene, or says `NA` if no matches were found.
 
 ```
-parse_matchAnnot.py test.rep.fq.sorted.sam.matchAnnot.txt
+parse_matchAnnot.py test.rep.fq test.rep.fq.sorted.sam.matchAnnot.txt
 ```
 
 The output file is [test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt). 
