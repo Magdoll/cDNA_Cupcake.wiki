@@ -7,7 +7,7 @@ Last Updated: 2017/02/17
 
 ISB builds upon Tom Skelly's [MatchAnnot](https://github.com/tomskelly/matchAnnot) tool that compares aligned PacBio isoforms against an annotation (ex: Gencode) and [Iso-View](https://github.com/Magdoll/IsoView), an R-based isoform viewer. It uses [Anaconda](https://www.continuum.io/downloads) for easy installation.
 
-### Installation
+### Installing ISB
 
 The directions provided on the GitHub README is very straightforward. You just need to install [Anaconda]((https://www.continuum.io/downloads)) first. 
 
@@ -26,4 +26,5 @@ If you have Python 3.x, you can downgrade to Python 2.7.x following [this tutori
 **Note 2:** On MacOS, the `make run` command will fail if you don't have `wget` already installed. You can use [Homebrew](https://brew.sh/) to get `wget`. This should not be problem on Unix/Linux which usually has `wget`.
 
 
+### Running ISB
 
