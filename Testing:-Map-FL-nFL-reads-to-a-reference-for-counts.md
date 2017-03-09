@@ -5,7 +5,7 @@ Last Updated: 03/09/2017
 Steps to re-map FL/nFL reads to a ref. The ref is expected to be unique full-length isoforms (post-collapse, isoform IDs should be `PB.X.Y`, etc).
 
 ## Prerequisite
-You will need to be in Cupcake ToFU environment. Also install numpy, biopython, Google fire.
+You will need to be in [Cupcake ToFU environment](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step). Also install numpy, biopython, Google fire, if you haven't already. If you had previously used Cupcake ToFU you should already have numpy and biopython.
 
 ```
 export PATH=$PATH:~/anaconda2/bin
