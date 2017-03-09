@@ -4,7 +4,23 @@ Last Updated: 03/09/2017
 
 Steps to re-map FL/nFL reads to a ref. The ref is expected to be unique full-length isoforms (post-collapse, isoform IDs should be `PB.X.Y`, etc).
 
-**NOTE: I'm using BLASR from SMRTAnalysis 4.0. Older BLASR use slightly different option names, like `-bestn` instead of `--bestn`.**
+## Prerequisite
+You will need to be in Cupcake ToFU environment. Also install numpy, biopython, Google fire.
+
+```
+export PATH=$PATH:~/anaconda2/bin
+source activate anaCogent # or whatever environment name you built earlier
+
+conda install numpy
+conda install biopython
+pip install fire
+
+cd cDNA_Cupcake
+python setup.py build
+python setup.py install
+```
+
+**NOTE 2: I'm using BLASR from SMRTAnalysis 4.0. Older BLASR use slightly different option names, like `-bestn` instead of `--bestn`.**
 
 (1) Map FLNC fasta to ref using BLASR. We use `--bestn 1` to have only the best hit per FLNC.
 
