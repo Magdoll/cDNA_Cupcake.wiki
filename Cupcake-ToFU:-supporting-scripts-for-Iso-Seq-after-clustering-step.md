@@ -51,7 +51,7 @@ So, the recommended next steps are:
 
 1. <a href="https://github.com/PacificBiosciences/cDNA_primer/wiki/Aligner-tutorial:-GMAP,-STAR,-BLAT,-and-BLASR">Map isoforms to reference genome using GMAP or STAR</a>
 2. <a href="#collapse">Collapse identical isoforms to obtain final set of unique, full-length, high-quality isoforms</a>
-3. <a href="#count">Obtain associated count information for each unique isoform</a>
+3. <a href="#filtercount">Obtain associated count information for each unique isoform</a>
 4. [Robust ORF prediction using ANGEL](https://github.com/PacificBiosciences/ANGEL)
 5. Fusion finding -- tutorial to come soon
 
@@ -275,4 +275,66 @@ We can see that the filtered result removes `PB.11.2` and leaves only `PB.11.1`:
 However, real AS events such as exon skipping are preserved:
 
 <a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example3.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example3.png)</a>
+
+
+<a name="chain"/>
+
+## Chain samples together
+
+Available since: Cupcake v2.4
+
+If you run multiple Iso-Seq jobs, after mapping them back to the genome and getting the non-redundant, collapsed transcripts, each sample will have its own set of unique IDs, such as `PB.1.1`, `PB.1.2`, `PB.2.1`, and so on.
+
+This tutorial shows how to chain samples together to display the correspondence between the different IDs.
+
+You will need to first make a config file:
+
+```shell
+SAMPLE=<sample name>;<path>
+SAMPLE=<sample name>;<path>
+
+GROUP_FILENAME=touse.group.txt
+GFF_FILENAME=touse.gff
+COUNT_FILENAME=touse.count.txt
+FASTQ_FILENAME=optional.rep.fastq
+```
+
+You can add as many `SAMPLE` lines for as many samples as you have. **Note**: Do **not** include blank spaces, semicolons, and other punctuations in the sample names. `<path>` denotes the directory in which the sample output resides.
+
+In each sample `<path>`, the script expects the following three files to exist: `GROUP_FILENAME`, `GFF_FILENAME`, and `COUNT_FILENAME`. If your file names are different, please rename them or change the names in the config file. `FASTQ_FILENAME` is optional.
+
+To chain the samples together, use the following command:
+
+```shell
+chain_samples.py <config_filename> norm_nfl_amb
+```
+
+You should get three output files:
+
+```shell
+all_samples.chained_count.txt
+all_samples.chained_ids.txt
+all_samples.chained.gff
+```
+
+The ID text file shows the correspondence between the sample IDs:
+
+ 
+| superPBID | sample1 | sample2 | sample3 |
+| ------ | ------ | ------ | ----- |
+| PB.1.1 | PB.1.1 | NA | PB.3.1 |
+| PB.1.2 | NA | PB.2.2 | PB.3.2 |
+| PB.1.3 | NA | PB.2.1 | PB.3.3 |
+
+
+and so on.
+
+Similarly, the count text file will create the chained count information:
+
+| superPBID | sample1 | sample2 | sample3 |
+| ------ | ------ | ------ | ----- |
+| PB.1.1 | 0.30 | NA | 0.30 |
+| PB.1.2 | NA | 1e-05 | 1e-03 |
+| PB.1.3 | NA | 3e-05 | 2e-03 |
+
 
