@@ -283,6 +283,8 @@ However, real AS events such as exon skipping are preserved:
 
 Available since: Cupcake v2.4
 
+Test data available in Cupcake at [cupcake/test_data-chaining](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data/chaining)
+
 If you run multiple Iso-Seq jobs, after mapping them back to the genome and getting the non-redundant, collapsed transcripts, each sample will have its own set of unique IDs, such as `PB.1.1`, `PB.1.2`, `PB.2.1`, and so on.
 
 This tutorial shows how to chain samples together to display the correspondence between the different IDs.
@@ -303,38 +305,24 @@ You can add as many `SAMPLE` lines for as many samples as you have. **Note**: Do
 
 In each sample `<path>`, the script expects the following three files to exist: `GROUP_FILENAME`, `GFF_FILENAME`, and `COUNT_FILENAME`. If your file names are different, please rename them or change the names in the config file. `FASTQ_FILENAME` is optional.
 
-To chain the samples together, use the following command:
-
-```shell
-chain_samples.py <config_filename> norm_nfl_amb
+Full usage is:
+```
+usage: chain_samples.py [-h] [--fuzzy_junction FUZZY_JUNCTION]
+                        [--allow_5merge]
+                        config_file
+                        {norm_fl,norm_nfl,norm_nfl_amb,count_fl,count_nfl,count_nfl_amb}
 ```
 
-You should get three output files:
+where `--fuzzy_junction` is the maximum number of base differences allowed in junction sites to still be chained together (default is 5 bp). `--allow_5merge` will chain a truncated 5' isoform in sample A with a longer, compatible isoform in sample B.
 
-```shell
-all_samples.chained_count.txt
-all_samples.chained_ids.txt
-all_samples.chained.gff
+Try running the test data with two sets of params to see the difference:
+
+```
+## case 1: treat 5' truncated isoforms as different
+chain_samples.py sample.config norm_nfl
+
+## case 2: treat 5' truncated isoforms as same
+chain_samples.py sample.config norm_nfl --allow_5merge
 ```
 
-The ID text file shows the correspondence between the sample IDs:
-
- 
-| superPBID | sample1 | sample2 | sample3 |
-| ------ | ------ | ------ | ----- |
-| PB.1.1 | PB.1.1 | NA | PB.3.1 |
-| PB.1.2 | NA | PB.2.2 | PB.3.2 |
-| PB.1.3 | NA | PB.2.1 | PB.3.3 |
-
-
-and so on.
-
-Similarly, the count text file will create the chained count information:
-
-| superPBID | sample1 | sample2 | sample3 |
-| ------ | ------ | ------ | ----- |
-| PB.1.1 | 0.30 | NA | 0.30 |
-| PB.1.2 | NA | 1e-05 | 1e-03 |
-| PB.1.3 | NA | 3e-05 | 2e-03 |
-
-
+The first command will generate a (chained) set of 3 isoforms. The latter will generate 2. This is because `PB.2.1` in sample A is a truncated form of `PB.2.1` in sample B.
