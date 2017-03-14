@@ -19,7 +19,7 @@ Using Cupcake ToFU scripts:
 * <a href="#install">Installation of the Cupcake repository</a>
 
 <a name="what"/>
-### What is Cupcake ToFU?
+###  What is Cupcake ToFU?
 
 Cupcake ToFU is a set of supporting scripts for processing Iso-Seq data that have gone through the CCS -> classify -> cluster process. The expected input is HQ (high-quality) isoform sequences, usually with the filename `hq_isoforms.fastq` or `all_quivered.hq.fastq`.
 
