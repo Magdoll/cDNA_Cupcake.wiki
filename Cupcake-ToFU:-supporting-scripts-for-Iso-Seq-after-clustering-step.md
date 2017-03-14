@@ -10,6 +10,7 @@ Using Cupcake ToFU scripts:
 * <a href="#count">Obtain associated count information</a>
 * <a href="#filtercount">Filter collapse results by minimum FL count support</a>
 * <a href="#filtersubset">Filter away 5' degraded isoforms</a>
+* <a href="#chain">Chaining samples together</a>
 
 ***
 
@@ -60,6 +61,7 @@ Cupcake TOFU provides support for step (2), (3), and (5).
 ***
  
 <a name="install"/>
+
 ### Installing Cupcake ToFU
 
 Unlike most of the other scripts in Cupcake (where you can just use it by directly copying the script or adding it to PYTHONPATH), using Cupcake ToFU does require installation. 
@@ -122,7 +124,8 @@ $ which collapse_isoforms_by_sam.py
 I can see that the Cupcake ToFU script `collapse_isoforms_by_sam.py` is now properly put in the pitchfork env bin.
 
 <a name="collapse"/>
-### Collapse identical isoforms
+
+## Collapse identical isoforms
 
 The collapse script usage is:
 ```
@@ -172,7 +175,8 @@ By the way, the naming system for the post-collapse isoform is `PB.<loci_index>.
 
 
 <a name="count"/>
-### Obtain associated count information
+
+## Obtain associated count information
 
 The usage for obtaining count information after collapse is:
 ```
@@ -224,7 +228,8 @@ Note that `count_fl` and `norm_fl` gives you absolute and normalized number of F
 
 
 <a name="filtercount"/>
-### Filter collapse results by minimum FL count support
+
+## Filter collapse results by minimum FL count support
 
 The usage for `filter_by_count.py` is:
 ```
@@ -242,7 +247,8 @@ We will see that the output files [test.collapsed.min_fl_2.gff](https://github.c
 
 
 <a name="filtersubset"/>
-### Filter away 5' degraded isoforms
+
+## Filter away 5' degraded isoforms
 
 The usage for `filter_away_subset.py` is:
 ```
@@ -269,3 +275,4 @@ We can see that the filtered result removes `PB.11.2` and leaves only `PB.11.1`:
 However, real AS events such as exon skipping are preserved:
 
 <a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example3.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example3.png)</a>
+
