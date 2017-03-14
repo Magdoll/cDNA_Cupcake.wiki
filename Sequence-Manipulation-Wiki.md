@@ -26,6 +26,7 @@ export PATH=$PATH:<path_to_Cupcake>/sequence
 
 
 <a name="sumlen"/>
+ 
 #### Summarize sequence lengths in fasta/fastq files
 
 Usage:
@@ -53,6 +54,7 @@ Length Breakdown by kb range:
 ```
 
 <a name="convert"/>
+
 #### Convert between fasta and fastq format
 
 Usage:
@@ -68,6 +70,7 @@ fq2fa.py test.fastq
 ```
 
 <a name="revcomp"/>
+
 #### Reverse complement sequence(s)
 
 Usage:
@@ -85,6 +88,7 @@ TTCGGCC
 ```
 
 <a name="sort"/>
+
 #### Sort fasta file by length (increasing or decreasing)
 
 Usage:
@@ -99,6 +103,7 @@ $ sort_fasta_by_len.py -r test.fa  (sort by decreasing length)
 ```
 
 <a name="get"/>
+
 #### Extract list of sequences given a fasta file and a list of IDs
 
 Usage:
@@ -114,6 +119,7 @@ get_seqs_from_list.py test.fasta list.fasta > extracted.fasta
 ```
 
 <a name="errgenome"/>
+
 #### Generate fasta sequences given genome and SAM file
 
 **NOTE**: for this script to properly work (since it depends on other scripts in the same directory), you must add to your PATH variable the `sequence/` subdirectory of the repo. For example:
@@ -140,6 +146,7 @@ err_correct_w_genome.py hg38.fa input.fasta.sam input.hg38_corrected.fasta
 ```
 
 <a name="sumsam"/>
+
 #### Summarize (GMAP) SAM file
 
 The script `summarize_gmap_sam.py` produces a simple tab-delimited report file that shows you a human-readable format for each aligned read in a (GMAP) SAM file.
