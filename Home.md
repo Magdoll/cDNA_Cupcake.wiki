@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 11/09/2016
+Last Updated: 03/14/2017
 
 ## What is cDNA_Cupcake
 
@@ -59,5 +59,6 @@ See [[Sequence Simulation Wiki]] for usage details.
 * `get_abundance_post_collapse.py`: Obtain count information post collapse to unique isoforms.
 * `filter_by_count.py`: Filter collapse result by FL count information.
 * `filter_away_subset.py`: Filter away 5' degraded isoforms.
+* `chain_samples.py`: Chaining together multiple samples
 
 See [[Cupcake ToFU: supporting scripts for Iso Seq after clustering step]] for usage details.
