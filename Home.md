@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 03/14/2017
+Last Updated: 05/19/2017
 
 ## What is cDNA_Cupcake
 
@@ -60,5 +60,6 @@ See [[Sequence Simulation Wiki]] for usage details.
 * `filter_by_count.py`: Filter collapse result by FL count information.
 * `filter_away_subset.py`: Filter away 5' degraded isoforms.
 * `chain_samples.py`: Chaining together multiple samples.
+* `fusion_finder.py`: Finding fusion genes.
 
 See [[Cupcake ToFU: supporting scripts for Iso Seq after clustering step]] for usage details.
