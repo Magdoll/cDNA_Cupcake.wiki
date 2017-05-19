@@ -1,4 +1,4 @@
-Last Updated: 03/04/2017
+Last Updated: 05/19/2017
 
 
 * <a href="#what">What is Cupcake ToFU?</a>
@@ -11,6 +11,7 @@ Using Cupcake ToFU scripts:
 * <a href="#filtercount">Filter collapse results by minimum FL count support</a>
 * <a href="#filtersubset">Filter away 5' degraded isoforms</a>
 * <a href="#chain">Chaining samples together</a>
+* <a href="#fusion">Finding fusion genes</a>
 
 ***
 
@@ -326,3 +327,46 @@ chain_samples.py sample.config norm_nfl --allow_5merge
 ```
 
 The first command will generate a (chained) set of 3 isoforms. The latter will generate 2. This is because `PB.2.1` in sample A is a truncated form of `PB.2.1` in sample B.
+
+
+
+<a name="fusion"/>
+
+## Finding fusion genes
+
+The usage of the script `fusion_finder.py` is pretty much identical to usage of the `collapse_isoforms_by_sam.py` script. 
+In fact, `collapse_isoforms_by_sam.py` by default **ignores** chimeric transcripts because it requires that a single continuous alignment has at least 99% coverage. (The 99% threshold can be lowered using the `-c` option.)
+
+The criteria for fusion candidates used in `fusion_finder.py` is currently that a single transcript must:
+
+* Map to **two or more** separate loci
+* Each mapped locus must align at least 5% of the transcript
+* The combined alignment coverage (over all mapped loci) must be **at least** 99%
+* Each mapped locus is **at least** 10 kb apart 
+
+The thresholds (5% mapping, 99% total mapping, 10 kb apart) are rather **ad hoc** to rule out generally low-quality transcripts, junk transcripts, and mismappings. If you have better suggestions for parameter values, please provide them using the [[Issues]] and I could eventually open up the parameter choices. 
+
+## Example Usage
+
+If you don't already have a GMAP SAM alignment, create one using the following commands:
+
+```
+gmap -D <gmap_db_location> -d hg38 -f samse -n 0 -t 12 \
+   -z sense_force hq_isoforms.fastq > hq_isoforms.fastq.sam
+
+sort -k 3,3 -k 4,4n hq_isoforms.fastq.sam > hq_isoforms.fastq.sorted.sam
+```
+
+**IMPORTANT**: You MUST RUN GMAP with the `-n 0` option!!!!!! You cannot use `n` with other numbers, because that will create multiple alignments even when they are not chimeric. If you have already run GMAP once with a different `n`, please re-run it again with `-n 0`.
+
+Next run `fusion_finder.py`:
+
+```
+fusion_finder.py --input hq_isoforms.fastq --fq -s hq_isoforms.fastq.sorted.sam \
+-o lq_isoforms.fasta.fusion \
+--cluster_report_csv cluster_report.csv
+```
+
+The output GFF file `hq_isoforms.fasta.fusion.gff` contains the information for fusion candidates. Each candidate will have two or more "fusion components". For example, you may see GFF entries for `PBfusion.1.1`, `PBfusion.1.2`, `PBfusion.2.1`, and `PBfusion.2.2`. The pair (`PBfusion.1.1`, `PBfusion.1.2`) denotes the two fusion component of the transcript `PBfusion.1`. This naming system is a little different from the output of `collapse_isoforms_by_sam.py` where `PB.1.1` and `PB.1.2` mean two separate transcripts mapping to the same locus.
+
+`cluster_report.csv` is optional. You can find this file in your SMRTLink job directory `<jobid>/tasks/pbtranscript.tasks.combine_cluster_bins-0/cluster_report.csv`. If provided, it will generate an abundance file `hq_isoforms.fasta.fusion.abundance.txt`.
