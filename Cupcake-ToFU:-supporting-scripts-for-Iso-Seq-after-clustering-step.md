@@ -346,7 +346,7 @@ The criteria for fusion candidates used in `fusion_finder.py` is currently that 
 
 The thresholds (5% mapping, 99% total mapping, 10 kb apart) are rather **ad hoc** to rule out generally low-quality transcripts, junk transcripts, and mismappings. If you have better suggestions for parameter values, please provide them using the [[Issues]] and I could eventually open up the parameter choices. 
 
-## Example Usage
+#### Example Usage
 
 If you don't already have a GMAP SAM alignment, create one using the following commands:
 
