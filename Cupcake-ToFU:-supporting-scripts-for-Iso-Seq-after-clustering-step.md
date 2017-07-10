@@ -328,6 +328,69 @@ chain_samples.py sample.config norm_nfl --allow_5merge
 
 The first command will generate a (chained) set of 3 isoforms. The latter will generate 2. This is because `PB.2.1` in sample A is a truncated form of `PB.2.1` in sample B.
 
+<a name="itchain"/>
+
+## Experimental: Iterative Chaining
+
+Available: NOT in main branch yet. experimentally available in tofu2_v12
+
+NOTE: to use iterative chaining, you must first start with a clean directory. Absolutely nothing besides the config files ('sample.config1', 'sample.config2', etc....). And once you start running them iteratively, you should never delete any files (intermediate files are used as input to the next iteration) or change the order in which you iteratively chain the files.
+
+The way you run iterative chaining is by making a series of config files. Let's say you have 5 samples. We will start with chaining 3 of them, then add the 4th to the result of the first 3, then the 5th result of the first 4. 
+
+To do so, you need to have a series of config files. 
+
+```
+# sample.config1
+
+SAMPLE=sample1;path1
+SAMPLE=sample2;path2
+SAMPLE=sample3;path3
+
+GROUP_FILENAME=touse.group.txt
+GFF_FILENAME=touse.gff
+COUNT_FILENAME=touse.count.txt
+FASTQ_FILENAME=optional.rep.fastq
+```
+
+We will first run this with `chain_samples.py sample.config1 count_nfl`. The intermediate output is `tmp_<sample>.XXX`. DO NOT delete these. We need all of them for "unpacking" the chains as we go on.
+
+The next config file builds up on the last one:
+
+```
+# sample.config2
+
+tmpSAMPLE=sample1;path1
+tmpSAMPLE=sample2;path2
+tmpSAMPLE=sample3;path3
+SAMPLE=sample4;path4
+
+GROUP_FILENAME=touse.group.txt
+GFF_FILENAME=touse.gff
+COUNT_FILENAME=touse.count.txt
+FASTQ_FILENAME=optional.rep.fastq
+```
+
+Basically we specify that the first 3 samples have already been chained by using the prefix `tmpSAMPLE=`.
+
+Now we run `chain_samples.py sample.config2 count_nfl`. You will see that now we have `tmp_sample4.XXX`.
+
+```
+# sample.config3
+
+tmpSAMPLE=sample1;path1
+tmpSAMPLE=sample2;path2
+tmpSAMPLE=sample3;path3
+tmpSAMPLE=sample4;path4
+SAMPLE=sample5;path5
+
+GROUP_FILENAME=touse.group.txt
+GFF_FILENAME=touse.gff
+COUNT_FILENAME=touse.count.txt
+FASTQ_FILENAME=optional.rep.fastq
+```
+
+Now we run `chain_samples.py sample.config3 count_nfl`. The final results are `tmp_sample5.XXX`, which, by the way, gets copied as `all_samples.chained_XXX` as well. So you can directly use the latest `all_samples.chained_XXX` as your final output.
 
 
 <a name="fusion"/>
