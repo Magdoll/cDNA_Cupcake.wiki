@@ -421,7 +421,7 @@ FASTQ_FILENAME=optional.rep.fastq
 And here is a invalid config file:
 
 ```
-# THIS IS NOT A VALID CONFIG, not ok to mix chained and unchained samples!
+# THIS IS NOT A VALID CONFIG. Chained samples must precede all new samples.
 tmpSAMPLE=sample1;path1
 tmpSAMPLE=sample4;path4
 SAMPLE=sample5;path5
