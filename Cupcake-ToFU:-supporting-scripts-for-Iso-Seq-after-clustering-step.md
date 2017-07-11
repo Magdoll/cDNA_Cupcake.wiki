@@ -395,6 +395,45 @@ FASTQ_FILENAME=optional.rep.fastq
 Now we run `chain_samples.py sample.config3 count_nfl`. The final results are `tmp_sample5.XXX`, which, by the way, gets copied as `all_samples.chained_XXX` as well. So you can directly use the latest `all_samples.chained_XXX` as your final output.
 
 
+A few final notes on iterative chaining.
+
+* As good practice, you should keep the `GROUP_FILENAME`, `GFF_FILENAME`, `COUNT_FILENAME`, `FASTQ_FILENAME` configuration the same for all samples.
+* Always start with an initially clean directory, with nothing but `sample.config` files.
+* When you add on chaining, simply do so by adding more `SAMPLE=` lines after previously chained samples and change the previously chained samples from `SAMPLE=` to `tmpSAMPLE=`. 
+* You can add more than one new sample at a time.
+
+To drive home my point, here's a valid config file:
+
+```
+# THIS IS A VALID CONFIG
+tmpSAMPLE=sample1;path1
+tmpSAMPLE=sample4;path4
+SAMPLE=sample5;path5
+SAMPLE=sample6;path6
+SAMPLE=sample7;path7
+
+GROUP_FILENAME=touse.group.txt
+GFF_FILENAME=touse.gff
+COUNT_FILENAME=touse.count.txt
+FASTQ_FILENAME=optional.rep.fastq
+```
+
+And here is a invalid config file:
+
+```
+# THIS IS NOT A VALID CONFIG, not ok to mix chained and unchained samples!
+tmpSAMPLE=sample1;path1
+tmpSAMPLE=sample4;path4
+SAMPLE=sample5;path5
+tmpSAMPLE=sample6;path6
+tmpSAMPLE=sample7;path7
+
+GROUP_FILENAME=touse.group.txt
+GFF_FILENAME=touse.gff
+COUNT_FILENAME=touse.count.txt
+FASTQ_FILENAME=optional.rep.fastq
+```
+
 <a name="fusion"/>
 
 ## Finding fusion genes
