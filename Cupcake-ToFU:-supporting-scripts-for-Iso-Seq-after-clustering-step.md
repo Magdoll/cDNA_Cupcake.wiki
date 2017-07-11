@@ -353,7 +353,9 @@ COUNT_FILENAME=touse.count.txt
 FASTQ_FILENAME=optional.rep.fastq
 ```
 
-We will first run this with `chain_samples.py sample.config1 count_nfl`. The intermediate output is `tmp_<sample>.XXX`. DO NOT delete these. We need all of them for "unpacking" the chains as we go on.
+Again, we expect that in `path1/` directory, there will be files `path1/touse.group.txt`, 'path1/touse.gff`, 'path1/touse.count.txt`...and so on.
+
+We will first run this with `chain_samples.py sample.config1 count_nfl`. The intermediate output is `tmp_<sample>.XXX`. You will see tmp files for `sample2` and `sample3` but not `sample1`. DO NOT delete these. We need all of them for "unpacking" the chains as we go on.
 
 The next config file builds up on the last one:
 
@@ -371,7 +373,7 @@ COUNT_FILENAME=touse.count.txt
 FASTQ_FILENAME=optional.rep.fastq
 ```
 
-Basically we specify that the first 3 samples have already been chained by using the prefix `tmpSAMPLE=`.
+It is important that the first three lines from `sample.config1` remain **unchanged** except for the prefix change from `SAMPLE=` to `tmpSAMPLE`=. Do not change the order of the samples! Basically we specify that the first 3 samples have already been chained by using the prefix `tmpSAMPLE=`.
 
 Now we run `chain_samples.py sample.config2 count_nfl`. You will see that now we have `tmp_sample4.XXX`.
 
