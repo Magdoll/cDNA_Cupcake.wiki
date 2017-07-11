@@ -373,7 +373,7 @@ COUNT_FILENAME=touse.count.txt
 FASTQ_FILENAME=optional.rep.fastq
 ```
 
-It is important that the first three lines from `sample.config1` remain **unchanged** except for the prefix change from `SAMPLE=` to `tmpSAMPLE`=. Do not change the order of the samples! Basically we specify that the first 3 samples have already been chained by using the prefix `tmpSAMPLE=`.
+It is important that the first three lines from `sample.config1` remain **unchanged** except for the prefix change from `SAMPLE=` to `tmpSAMPLE=`. **Do not change the order of the samples from one config file to another**! Whenever you add a new sample, it must come after the existing samples. Basically we specify that the first 3 samples have already been chained by using the prefix `tmpSAMPLE=`.
 
 Now we run `chain_samples.py sample.config2 count_nfl`. You will see that now we have `tmp_sample4.XXX`.
 
