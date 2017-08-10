@@ -7,7 +7,9 @@ Last Updated: 08/10/2017
 * numpy 
 * [scikit-learn](http://scikit-learn.org/) (do `pip install scikit-learn`)
 
-If you are already using ToFU2, you will already have Cupcake, BioPython, numpy installed.
+If you are already using [ToFU2](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/%5BBeta%5D-ToFU2:-running-and-installing-ToFU2), you will already have Cupcake, BioPython, numpy installed.
+
+Otherwise, you can [install just Cupcake following this tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU%3A-supporting-scripts-for-Iso-Seq-after-clustering-step). 
 
 ### How to run
 
