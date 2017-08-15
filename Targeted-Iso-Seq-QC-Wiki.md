@@ -62,8 +62,23 @@ Where `--start_base, --end_base` indicates whether the start/end index is 0-base
 
 For example:
 ```
-python <path_to>/cDNA_Cupcake/targeted/calc_probe_hit_from_sam.py my-probes.bed isoseq_flnc.fasta isoseq_flnc.fasta.hg19.sam --start_base 0 --end_base 0 -o isoseq_flnc.fasta.hg19.sam.probe_hit.txt
+python <path_to>/cDNA_Cupcake/targeted/calc_probe_hit_from_sam.py \
+         my-probes.bed isoseq_flnc.fasta isoseq_flnc.fasta.hg19.sam \
+         --start_base 0 --end_base 0 \
+         -o isoseq_flnc.fasta.hg19.sam.probe_hit.txt
 ```
+
+The output file will have the following fields:
+```
+read_id: the read ID
+read_len: length of read
+is_fl: by default this is set to 'Y' for now
+num_probe: number of distinct probes overlapped
+num_base_overlap: total base of the read that overlaps with a probe
+loci: mapped start-end of the read on the genome
+genes: the 4th column of the probe BED file, if given
+```
+
 
 
 
