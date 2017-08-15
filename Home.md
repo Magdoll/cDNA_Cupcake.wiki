@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 05/19/2017
+Last Updated: 08/15/2017
 
 ## What is cDNA_Cupcake
 
@@ -37,6 +37,12 @@ Other nucleotides such as `N`, `U`, `R`, might cause incorrect behavior.  Use at
 * `subsample.py`: Running subsamping. Results can be plotted with Excel graphics and R, etc.
 
 See [[Annotation and Rarefaction Wiki]] for usage details.
+
+### Targeted Iso-Seq Analysis
+
+* `calc_probe_hit_from_sam.py`: calculate on-target rate based on FL read alignment + probe BED file.
+
+See [Targeted Iso-Seq Wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Targeted-Iso-Seq-QC-Wiki) for usage details.
 
 ### Sequence Manipulation
 * `get_seq_stats.py`: Summarize length distribution of a FASTA/FASTQ file.
