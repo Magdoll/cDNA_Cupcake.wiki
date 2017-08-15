@@ -23,6 +23,7 @@ All scripts in this directory assume that you are working with Iso-Seq data afte
 ## Detailed Documentation
 
 <a name="matchannot"/>
+
 ### Parse matchAnnot results into summary format
 
 Requirement: You must have run Iso-Seq cluster and post-processed it with the collapse script to get the unique isoform FASTQ file (ex: [test.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq)).
@@ -52,6 +53,7 @@ parse_matchAnnot.py test.rep.fq test.rep.fq.sorted.sam.matchAnnot.txt
 The output file is [test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt). 
 
 <a name="make"/>
+
 ### Prepare file for subsampling efforts (rarefaction curve drawing)
 
 Requirement: You must have run Iso-Seq cluster and post-processed it with the collapse script to get two files: the unique isoform FASTQ file (ex: [test.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq)) and an abundance file (ex: [test.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.abundance.txt)). 
@@ -86,6 +88,7 @@ PB.5.1	5	829	FBXO2-001	FBXO2	3
 And now we are ready to do subsampling!
 
 <a name="subsample"/>
+
 ### Running subsampling to draw rarefaction curves
 
 At a minimum, the input file must have the following fields: `pbid` (must be unique ID), `length` (length of transcript), and `fl_count` (number of FL reads). You can generate the file anyway you prefer, or use the scripts provided above. 
