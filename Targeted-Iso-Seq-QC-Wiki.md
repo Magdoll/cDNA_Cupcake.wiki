@@ -70,13 +70,13 @@ python <path_to>/cDNA_Cupcake/targeted/calc_probe_hit_from_sam.py \
 
 The output file will have the following fields:
 ```
-read_id: the read ID
-read_len: length of read
-is_fl: by default this is set to 'Y' for now
-num_probe: number of distinct probes overlapped
+read_id         : the read ID
+read_len        : length of read
+is_fl           : by default this is set to 'Y' for now
+num_probe       : number of distinct probes overlapped
 num_base_overlap: total base of the read that overlaps with a probe
-loci: mapped start-end of the read on the genome
-genes: the 4th column of the probe BED file, if given
+loci            : mapped start-end of the read on the genome
+genes           : the 4th column of the probe BED file, if given
 ```
 
 
