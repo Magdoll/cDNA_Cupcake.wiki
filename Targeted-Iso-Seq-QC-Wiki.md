@@ -1,0 +1,45 @@
+Last Updated: 08/15/2017
+
+This wiki shows scripts used for targeted Iso-Seq analysis.
+
+## Python Requirement
+
+* BioPython
+* bx-python
+
+You can install BioPython via `pip install biopython` and bx-python via `pip install bx-python`. It is highly recommended that you do such installations in a virtual environment via [Anaconda](https://www.continuum.io/downloads) or python's own [virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/) to have a clean environment to work with.
+
+## How to set up the scripts
+
+No installation is required. You just download the Cupcake repository from GitHub and add the appropriate paths.
+
+```
+$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/sequence
+```
+
+To see that you have successfully gotten BioPython, bx-python, and the `sequence/` subdir working, try the following in Python interpreter:
+
+```
+$ python
+Python 2.7.13 |Anaconda 2.4.1 (64-bit)| (default, Dec 20 2016, 23:09:15) 
+>>> import Bio  # testing BioPython
+>>> import bx   # testing bx-python
+>>> import BED  # testing Cupcake sequence/
+```
+
+All of the above should work without error messages.
+
+## List of scripts
+
+## Detailed Documentation
+
+### Calculate on-target rate from SAM alignment + probe BED file
+
+You will need:
+1. The input fasta file
+2. The aligned SAM file (see GMAP command below)
+3. A probe [BED file](https://genome.ucsc.edu/FAQ/FAQformat#format1) with at least the first three columns and an optional 4th column of `<chrom> <start> <end> <gene_name>`
+
+
+
