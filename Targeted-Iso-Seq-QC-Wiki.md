@@ -39,7 +39,14 @@ All of the above should work without error messages.
 You will need:
 1. The input fasta file
 2. The aligned SAM file (see GMAP command below)
-3. A probe [BED file](https://genome.ucsc.edu/FAQ/FAQformat#format1) with at least the first three columns and an optional 4th column of `<chrom> <start> <end> <gene_name>`
+3. A tab-delimited probe [BED file](https://genome.ucsc.edu/FAQ/FAQformat#format1) with at least the first three columns and an optional 4th column of `<chrom> <start> <end> <gene_name>`. No headers allowed!
 
+You can generate the aligned SAM file using GMAP:
+```
+gmap -D ~/share/gmap_db_new/ -d hg19 -f samse -n 0 -t 30 -z sense_force \
+       isoseq_flnc.fasta \
+    > isoseq_flnc.fasta.hg19.sam \
+   2> isoseq_flnc.fasta.hg19.sam.log
+```
 
 
