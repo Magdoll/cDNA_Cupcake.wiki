@@ -49,4 +49,21 @@ gmap -D ~/share/gmap_db_new/ -d hg19 -f samse -n 0 -t 30 -z sense_force \
    2> isoseq_flnc.fasta.hg19.sam.log
 ```
 
+The script usage is:
+```
+python calc_probe_hit_from_sam.py [BED] [FASTA] [SAM] 
+  --start_base {0 or 1}
+  --end_base   {0 or 1}
+  -o [OUTPUT]
+```
+
+Where `--start_base, --end_base` indicates whether the start/end index is 0-based or 1-based.
+
+
+For example:
+```
+python <path_to>/cDNA_Cupcake/targeted/calc_probe_hit_from_sam.py my-probes.bed isoseq_flnc.fasta isoseq_flnc.fasta.hg19.sam --start_base 0 --end_base 0 -o isoseq_flnc.fasta.hg19.sam.probe_hit.txt
+```
+
+
 
