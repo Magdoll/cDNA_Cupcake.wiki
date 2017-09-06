@@ -138,7 +138,7 @@ usage: collapse_isoforms_by_sam.py [-h] [--input INPUT] [--fq] -s SAM -o
                                    [--dun-merge-5-shorter]
 ```
 
-Test data is available in the [cupcake/tofu/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) subdirectory. The input we will need is [hq_isoforms.fastq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq), which is the output from running Iso-Seq. 
+Test data is available in the [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) subdirectory. The input we will need is [hq_isoforms.fastq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq), which is the output from running Iso-Seq. 
 
 I've already provided the aligned, sorted sam file [hq_isoforms.fastq.sorted.sam](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq.sorted.sam), but in case you want to try it for yourself, the GMAP command is:
 
