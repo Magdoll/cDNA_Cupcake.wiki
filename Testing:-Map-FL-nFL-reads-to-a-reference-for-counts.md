@@ -1,4 +1,4 @@
-Last Updated: 03/09/2017
+Last Updated: 09/11/2017
 
 **THIS IS A TEST WIKI THE CONTENTS OF THIS PAGE IS NOT READY FOR PUBLIC CONSUMPTION**
 
@@ -13,7 +13,6 @@ source activate anaCogent # or whatever environment name you built earlier
 
 conda install numpy
 conda install biopython
-pip install fire
 
 cd cDNA_Cupcake
 python setup.py build
@@ -39,7 +38,7 @@ blasr nfl.fasta ref.fasta --bestn 100 --nCandidates 200 --nproc 30 \
 (3) Process the BLASR output to a text summary
 
 ```
-process_blasr_to_read_stat.py flnc.fasta flnc.fasta.blasr True flnc.fasta.blasr.txt
+process_blasr_to_read_stat.py --is_fl flnc.fasta flnc.fasta.blasr flnc.fasta.blasr.txt
 process_blasr_to_read_stat.py nfl.fasta nfl.fasta.blasr False nfl.fasta.blasr.txt
 ```
 
@@ -57,7 +56,7 @@ Usage:       process_blasr_to_read_stat.py --fasta-filename FASTA_FILENAME \
 
 ```
 cat flnc.fasta.blasr.txt nfl.fasta.blasr.txt > test.blasr.txt
-process_read_stats_to_count.py test.blasr.txt test.count.txt
+process_read_stats_to_count.py ref.fasta test.blasr.txt test.count.txt
 ```
 
 The output is `test.count.txt`.
