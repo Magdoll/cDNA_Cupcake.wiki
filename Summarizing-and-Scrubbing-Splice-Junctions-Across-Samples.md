@@ -8,6 +8,8 @@ This tutorial describes two scripts:
 If you are chaining large number of samples, it would be a good idea to run through this tutorial and clean up the splice junctions before running `chain_samples.py`.
 
 
+***
+
 ### Prerequisite
 
 * Cupcake (must have it compiled and installed)
