@@ -1,5 +1,13 @@
 Last Updated: 09/14/2017
 
+This tutorial describes two scripts:
+
+* <a href="#summarize">Summarizing splice junctions over multiple samples</a>
+* <a href="#scrube">Scrubbng splice junctions over multiple samples</a>
+
+If you are chaining large number of samples, it would be a good idea to run through this tutorial and clean up the splice junctions before running `chain_samples.py`.
+
+
 ### Prerequisite
 
 * Cupcake (must have it compiled and installed)
