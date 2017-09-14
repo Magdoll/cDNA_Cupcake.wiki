@@ -1,4 +1,4 @@
-Last Updated: 08/10/2017
+Last Updated: 09/14/2017
 
 ### Prerequisite
 
@@ -36,6 +36,12 @@ left and right are 0-based coordinates, and specify the last character of the le
 Be extra careful about the coordinates! Note that the junction.bed file is expected to be in 0-based coordinates for both the left and the right. However, the report script generates [BED output using 0-based left and 1-based right](http://genome.ucsc.edu/FAQ/FAQformat#format1) because that is the standard BED format expected by UCSC and IGV browsers.
 
 I'm providing the [Gencode v25 junction.bed](https://www.dropbox.com/s/8pmmosmf2iv5smg/gencode.v25.junctions.bed?dl=0) here for convenience.
+
+The script `summarize_sample_GFF_junctions.py` has the usage below:
+
+```
+usage: summarize_sample_GFF_junctions.py [-h] config output_prefix
+```
 
 To run the report, 
 
