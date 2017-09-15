@@ -12,6 +12,7 @@ Using Cupcake ToFU scripts:
 * <a href="#filtersubset">Filter away 5' degraded isoforms</a>
 * <a href="#chain">Chaining samples together</a>
 * <a href="#fusion">Finding fusion genes</a>
+* <a href="#sum">Summarizing junction and scrubbing junctions across multiple samples</a>
 
 ***
 
@@ -288,6 +289,8 @@ Test data available in Cupcake at [cupcake/test_data-chaining](https://github.co
 
 If you run multiple Iso-Seq jobs, after mapping them back to the genome and getting the non-redundant, collapsed transcripts, each sample will have its own set of unique IDs, such as `PB.1.1`, `PB.1.2`, `PB.2.1`, and so on.
 
+**NOTE:** Before chaining, you may want to first summarize and scrub splice junctions. See [this tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Summarizing-and-Scrubbing-Splice-Junctions-Across-Samples).
+
 This tutorial shows how to chain samples together to display the correspondence between the different IDs.
 
 You will need to first make a config file:
@@ -474,3 +477,9 @@ fusion_finder.py --input hq_isoforms.fastq --fq -s hq_isoforms.fastq.sorted.sam 
 The output GFF file `hq_isoforms.fasta.fusion.gff` contains the information for fusion candidates. Each candidate will have two or more "fusion components". For example, you may see GFF entries for `PBfusion.1.1`, `PBfusion.1.2`, `PBfusion.2.1`, and `PBfusion.2.2`. The pair (`PBfusion.1.1`, `PBfusion.1.2`) denotes the two fusion component of the transcript `PBfusion.1`. This naming system is a little different from the output of `collapse_isoforms_by_sam.py` where `PB.1.1` and `PB.1.2` mean two separate transcripts mapping to the same locus.
 
 `cluster_report.csv` is optional. You can find this file in your SMRTLink job directory `<jobid>/tasks/pbtranscript.tasks.combine_cluster_bins-0/cluster_report.csv`. If provided, it will generate an abundance file `hq_isoforms.fasta.fusion.abundance.txt`.
+
+<a name="sum"/>
+
+## Summarizing junction and scrubbing junctions across multiple samples
+
+To summarize splice junction information and scrub junctions across multiple samples, see [Summarizing and Scrubbing Splice Junctions Across Samples](https://github.com/Magdoll/cDNA_Cupcake/wiki/Summarizing-and-Scrubbing-Splice-Junctions-Across-Samples). 
