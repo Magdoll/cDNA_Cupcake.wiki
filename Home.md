@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 08/15/2017
+Last Updated: 09/15/2017
 
 ## What is cDNA_Cupcake
 
@@ -67,6 +67,8 @@ See [[Sequence Simulation Wiki]] for usage details.
 * `filter_away_subset.py`: Filter away 5' degraded isoforms.
 * `chain_samples.py`: Chaining together multiple samples.
 * `fusion_finder.py`: Finding fusion genes.
+* `summarize_sample_GFF_junctions.py`: Summarizing splice junctions over multiple samples
+* `scrub_sample_GFF_junctions.py`: Scrubbing splice junctions over multiple samples
 
 See [[Cupcake ToFU: supporting scripts for Iso Seq after clustering step]] for usage details.
 
