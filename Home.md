@@ -69,3 +69,5 @@ See [[Sequence Simulation Wiki]] for usage details.
 * `fusion_finder.py`: Finding fusion genes.
 
 See [[Cupcake ToFU: supporting scripts for Iso Seq after clustering step]] for usage details.
+
+See [[Summarizing and Scrubbing Splice Junctions Across Samples]] for summarizing and scrubbing splice junction from multiple samples.
