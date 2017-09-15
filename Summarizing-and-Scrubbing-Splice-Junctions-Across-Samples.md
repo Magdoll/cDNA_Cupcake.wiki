@@ -60,7 +60,7 @@ usage: summarize_sample_GFF_junctions.py [-h] config output_prefix
 To run the report, 
 
 ```
-python summarize_sample_GFF_junctions.py summarize.config test
+$ summarize_sample_GFF_junctions.py summarize.config test
 ```
 
 There are two output files, `test.junction_detail.txt` which shows the detail of every junction observed. Note that here the junction is 0-based left, 0-based right:
