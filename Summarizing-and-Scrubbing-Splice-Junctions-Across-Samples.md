@@ -14,7 +14,7 @@ Sample test data can be found in the [cupcake/test_data/scrubbing](https://githu
 
 ### Prerequisite
 
-* Cupcake (must have it compiled and installed)
+* Cupcake (must have it compiled and installed), version 3.4 and up
 * BioPython
 * numpy 
 * [scikit-learn](http://scikit-learn.org/) (do `pip install scikit-learn`)
