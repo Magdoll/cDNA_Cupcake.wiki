@@ -6,7 +6,8 @@ Last Updated: 09/15/2017
 
 Using Cupcake ToFU scripts:
 
-* <a href="#collapse">Collapse identical isoforms</a>
+* <a href="#collapse">Collapse redundant isoforms (has genome)</a>
+* <a href="#collapse1">Collapse redundant isoforms (no genome)</a>
 * <a href="#count">Obtain associated count information</a>
 * <a href="#filtercount">Filter collapse results by minimum FL count support</a>
 * <a href="#filtersubset">Filter away 5' degraded isoforms</a>
@@ -127,7 +128,7 @@ I can see that the Cupcake ToFU script `collapse_isoforms_by_sam.py` is now prop
 
 <a name="collapse"/>
 
-## Collapse identical isoforms
+## Collapse redundant isoforms (has genome)
 
 The collapse script usage is:
 ```
@@ -174,6 +175,8 @@ We can verify this redundancy and subsequent collapse by visualizing the uncolla
 <a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png)</a>
 
 By the way, the naming system for the post-collapse isoform is `PB.<loci_index>.<isoform_index>`. Each loci consists of a strand-specific locus with isoforms that overlap by at least 1 bp. So `PB.11.1` and `PB.11.2` means this loci has two isoforms. 
+
+
 
 
 <a name="count"/>
