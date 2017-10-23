@@ -1,4 +1,4 @@
-Last Updated: 08/03/2016
+Last Updated: 10/23/2017
 
 ## Python Requirement
 * Biopython
@@ -21,6 +21,7 @@ export PATH=$PATH:<path_to_Cupcake>/sequence
 * <a href="#get"> `get_seqs_from_list.py`: extract list of sequences given a fasta file and a list of IDs.</a>
 * <a href="#errgenome"> `err_correct_w_genome.py`: generate fasta sequences given genome and SAM file.</a>
 * <a href="#sumsam"> `summarize_gmap_sam.py`: Summarize SAM file.</a>
+* <a href="#expacc"> `calc_expected_accuracy_from_fastq.py`: Calculate expected accuracy from FASTQ file.</a>
 
 ## Detailed Documentation
 
@@ -165,3 +166,30 @@ i1_HQ_sample1|c14559/f3p0/1177   1074    1.0000  0.9991  Y
 ```
 
 where `qLength` is the length of the sequence, `qCoverage` is how much of the sequence was aligned, `identity` is the alignment identity, and `unique` is if the read is uniquely aligned. If there are multiple alignments for that read, each alignment will be reported on a separate line (but not necessarily sorted, unless the SAM file itself is sorted).
+
+<a name="expacc"/> 
+
+#### `calc_expected_accuracy_from_fastq.py`: Calculate expected accuracy from FASTQ file.
+
+This is for calculating expected accuracy based on FASTQ QV. Useful for looking at expected accuracy in low-quality (LQ) isoforms. 
+
+```
+usage: calc_expected_accuracy_from_fastq.py [-h] [--qv_trim_5 QV_TRIM_5]
+                                            [--qv_trim_3 QV_TRIM_3]
+                                            fastq_filename output_filename
+```
+
+An example usage would be:
+``` 
+python calc_expected_accuracy_from_fastq.py lq_isoforms.fastq lq_isoforms.with_exp_acc.fastq
+```
+
+This would add an extra field at the end of the sequence header, for example:
+```
+i0_LQ_sample32f89e|c21/f13p0/373 isoform=c21; \
+full_length_coverage=13; \
+non_full_length_coverage=0; \
+isoform_length=373; \
+expected_accuracy=0.365
+```
+
