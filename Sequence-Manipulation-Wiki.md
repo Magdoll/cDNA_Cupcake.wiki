@@ -22,6 +22,7 @@ export PATH=$PATH:<path_to_Cupcake>/sequence
 * <a href="#errgenome"> `err_correct_w_genome.py`: generate fasta sequences given genome and SAM file.</a>
 * <a href="#sumsam"> `summarize_gmap_sam.py`: Summarize SAM file.</a>
 * <a href="#expacc"> `calc_expected_accuracy_from_fastq.py`: Calculate expected accuracy from FASTQ file.</a>
+* <a href="#lq"> `filter_lq_isoforms.py`: Filter LQ isoforms using customized FL count and expected accuracy cutoff.</a>
 
 ## Detailed Documentation
 
@@ -194,3 +195,30 @@ isoform_length=373; \
 expected_accuracy=0.365
 ```
 
+<a name="lq"/>
+
+#### Filter LQ isoforms using customized FL count and expected accuracy cutoff
+
+**IMPORTANT: The FASTQ sequence IDs must already have `expected_accuracy=`. If not, please run `calc_expected_accuracy_from_fastq.py` first to modify the sequence IDs.**
+
+Usage:
+```
+usage: filter_lq_isoforms.py [-h] [--min_fl_count MIN_FL_COUNT]
+                             [--min_exp_acc MIN_EXP_ACC]
+                             fastq_filename output_filename
+```
+
+An example usage is:
+```
+python filter_lq_isoforms.py lq_isoforms.with_exp_acc.fastq lq_filtered.fastq --min_fl_count=1 --min_exp_acc=0.95
+```
+
+
+While running, you will see messages like:
+```
+Including i10_LQ_sample32f89e|c526/f1p0/10181 into output file (FL: 1, acc: 0.968).
+Including i10_LQ_sample32f89e|c545/f1p35/10190 into output file (FL: 1, acc: 0.993).
+Including i10_LQ_sample32f89e|c550/f1p0/10108 into output file (FL: 1, acc: 0.97).
+Including i11_LQ_sample32f89e|c204/f1p0/11961 into output file (FL: 1, acc: 0.994).
+Including i11_LQ_sample32f89e|c313/f1p0/11313 into output file (FL: 1, acc: 0.989).
+```
