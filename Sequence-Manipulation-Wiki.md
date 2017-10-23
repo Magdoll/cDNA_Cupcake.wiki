@@ -169,7 +169,8 @@ where `qLength` is the length of the sequence, `qCoverage` is how much of the se
 
 <a name="expacc"/> 
 
-#### `calc_expected_accuracy_from_fastq.py`: Calculate expected accuracy from FASTQ file.
+
+#### Calculate expected accuracy from FASTQ file.
 
 This is for calculating expected accuracy based on FASTQ QV. Useful for looking at expected accuracy in low-quality (LQ) isoforms. 
 
