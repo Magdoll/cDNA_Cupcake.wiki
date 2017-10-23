@@ -176,7 +176,11 @@ We can verify this redundancy and subsequent collapse by visualizing the uncolla
 
 By the way, the naming system for the post-collapse isoform is `PB.<loci_index>.<isoform_index>`. Each loci consists of a strand-specific locus with isoforms that overlap by at least 1 bp. So `PB.11.1` and `PB.11.2` means this loci has two isoforms. 
 
+<a name="collapse1"/>
 
+## Collapse redundant isoforms (no genome)
+
+If you do not have a reference genome, please look at the [tutorial here for using either CD-HIT or Cogent for collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Tutorial:-Collapse-redundant-isoforms-without-genome).
 
 
 <a name="count"/>
