@@ -1,4 +1,4 @@
-Last Updated: 09/11/2017
+Last Updated: 2017/10/25
 
 **THIS IS A TEST WIKI THE CONTENTS OF THIS PAGE IS NOT READY FOR PUBLIC CONSUMPTION**
 
@@ -44,12 +44,16 @@ process_blasr_to_read_stat.py nfl.fasta nfl.fasta.blasr False nfl.fasta.blasr.tx
 
 
 ```
-Usage:       process_blasr_to_read_stat.py --fasta-filename FASTA_FILENAME \
---blasr-filename BLASR_FILENAME --is-fl IS_FL --output-filename OUTPUT_FILENAME \
-[--is-pbid IS_PBID] [--output-mode OUTPUT_MODE] \
-[--max-missed-qstart MAX_MISSED_QSTART] [--max-missed-qend MAX_MISSED_QEND] \
-[--max-missed-5 MAX_MISSED_5] [--max-missed-3 MAX_MISSED_3] \
-[--ece-penalty ECE_PENALTY] [--ece-min-len ECE_MIN_LEN]
+usage: process_blasr_to_read_stat.py [-h] [--is_fl] [--is_pbid]
+                                     [--output_mode {w,r,a}]
+                                     [--max_missed_qstart MAX_MISSED_QSTART]
+                                     [--max_missed_qend MAX_MISSED_QEND]
+                                     [--max_missed_rstart MAX_MISSED_RSTART]
+                                     [--max_missed_rend MAX_MISSED_REND]
+                                     [--ece_penalty ECE_PENALTY]
+                                     [--ece_min_len ECE_MIN_LEN]
+                                     fasta_filename blasr_filename
+                                     output_filename
 ```
 
 (4) concatenate the FL+nFL BLASR text file and process it to counts
