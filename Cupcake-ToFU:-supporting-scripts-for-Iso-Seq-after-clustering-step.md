@@ -1,4 +1,4 @@
-Last Updated: 09/15/2017
+Last Updated: 10/27/2017
 
 
 * <a href="#what">What is Cupcake ToFU?</a>
@@ -235,6 +235,27 @@ The next file is [test.collapsed.abundance.txt](https://github.com/Magdoll/cDNA_
 
 Note that `count_fl` and `norm_fl` gives you absolute and normalized number of FL reads associated with an unique isoform. However, `count_nfl` and `norm_nfl` gives you the absolute and normalized number of FL **and** unique nFL reads associated with an unique isoform. `count_nfl_amb` and `norm_nfl_amb` further adds in ambiguous (multi-mapped) nFL reads, where their contributed is weighted inversely by the number of isoforms they are associated with.
 
+Note: The expected prefix for your HQ isoforms should be like `i0_ICE_sample03146a|c[cid]/f10p2/123` and the expected cluster_report.csv file should look like:
+```
+cluster_id,read_id,read_type (FL or NonFL)
+i0_ICE_sample03146a|c4,m54026_161015_230744/74318463/31_970_CCS,FL
+i0_ICE_sample03146a|c16,m54026_161015_230744/12058759/31_898_CCS,FL
+i0_ICE_sample03146a|c16,m54026_161015_230744/72614264/935_61_CCS,FL
+i0_ICE_sample03146a|c16,m54026_161015_230744/54395715/911_54_CCS,FL
+```
+
+If you have an older version of Iso-Seq/ToFU run that is lacking the prefix and only has the `c[cid]`, you can modify collapsed result and cluster_report.csv as below:
+
+```
+$ mkdir modified/
+$ cd modified/
+$ cp -rf ../hq_isoforms.fastq.no5merge.collapsed* .
+$ cp ../cluster_report.csv
+$ sed -i 's/c/i0_HQ_sample1|c/g' hq_isoforms.fastq.no5merge.collapsed.group.txt 
+$ head -n 1 cluster_report.csv >> test.csv
+$ sed -n '1!p' cluster_report.csv |sed 's/c/i0_ICE_sample1|c/' >> test.csv
+$ mv test.csv cluster_report.csv
+```
 
 <a name="filtercount"/>
 
