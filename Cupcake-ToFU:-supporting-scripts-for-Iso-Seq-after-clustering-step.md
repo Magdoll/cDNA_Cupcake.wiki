@@ -235,6 +235,8 @@ The next file is [test.collapsed.abundance.txt](https://github.com/Magdoll/cDNA_
 
 Note that `count_fl` and `norm_fl` gives you absolute and normalized number of FL reads associated with an unique isoform. However, `count_nfl` and `norm_nfl` gives you the absolute and normalized number of FL **and** unique nFL reads associated with an unique isoform. `count_nfl_amb` and `norm_nfl_amb` further adds in ambiguous (multi-mapped) nFL reads, where their contributed is weighted inversely by the number of isoforms they are associated with.
 
+#### What to do if you have older cluster_report.csv and HQ isoforms FASTQ files that are lacking proper prefix?
+
 Note: The expected prefix for your HQ isoforms should be like `i0_ICE_sample03146a|c[cid]/f10p2/123` and the expected cluster_report.csv file should look like:
 ```
 cluster_id,read_id,read_type (FL or NonFL)
