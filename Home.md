@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 09/15/2017
+Last Updated: 11/29/2017
 
 ## What is cDNA_Cupcake
 
@@ -51,6 +51,7 @@ See [Targeted Iso-Seq Wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Targete
 * `sort_fasta_by_len.py`: sort fasta file by length (increasing or decreasing).
 * `get_seqs_from_list.py`: extract list of sequences given a fasta file and a list of IDs.
 * `err_correct_w_genome.py`: generate fasta sequences given genome and SAM file.
+* `calc_expected_accuracy_from_fastq.py`: calculate expected accuracy from FASTQ file. Can be used to calculate expected accuracies in Quiver/Arrow-polished low-quality isoform sequences.
 
 See [[Sequence Manipulation Wiki]] for usage details.
 
