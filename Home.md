@@ -1,3 +1,5 @@
+**NOTE: UPCOMING EVENT** SMRT Informatics Developers Conference at PAG (Jan 17, 2018) is [open for registration](http://programs.pacificbiosciences.com/l/1652/2017-11-20/3vvp1l)!  
+
 Welcome to the cDNA_Cupcake wiki!
 
 Last Updated: 11/29/2017
