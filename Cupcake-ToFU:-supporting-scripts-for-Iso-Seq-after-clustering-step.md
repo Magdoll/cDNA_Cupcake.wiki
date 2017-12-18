@@ -1,4 +1,4 @@
-Last Updated: 10/27/2017
+Last Updated: 12/18/2017
 
 
 * <a href="#what">What is Cupcake ToFU?</a>
@@ -9,6 +9,7 @@ Using Cupcake ToFU scripts:
 * <a href="#collapse">Collapse redundant isoforms (has genome)</a>
 * <a href="#collapse1">Collapse redundant isoforms (no genome)</a>
 * <a href="#count">Obtain associated count information</a>
+* <a href="#barcode">Obtain associated count information by barcode</a>
 * <a href="#filtercount">Filter collapse results by minimum FL count support</a>
 * <a href="#filtersubset">Filter away 5' degraded isoforms</a>
 * <a href="#chain">Chaining samples together</a>
@@ -258,6 +259,31 @@ $ head -n 1 cluster_report.csv >> test.csv
 $ sed -n '1!p' cluster_report.csv |sed 's/c/i0_ICE_sample1|c/' >> test.csv
 $ mv test.csv cluster_report.csv
 ```
+
+
+<a name="barcode"/>
+
+## Obtain associated count information by barcode
+
+If you barcoded your samples and ran IsoSeq with the barcodes pooled (which the default case in SMRTAnalysis), you can get the per-barcode counts for each isoform in a similar way you obtained the total counts for each isoform.
+
+After running the collapse step, run the `get_counts_by_barcode.py` script while providing the collapse prefix, the classify output CSV and the cluster output CSV:
+
+```
+get_counts_by_barcode.py hq_isoforms.fastq.no5merge.collapsed isoseq_classify.primer_info.csv cluster_report.csv
+```
+
+The classify output CSV may have slightly different names in different version of SMRTAnalysis, but the content should always look like below. Where `id` is the read ID, and `primer` indicates which barcode the read was identified with. 
+
+```
+id,strand,fiveseen,polyAseen,threeseen,fiveend,polyAend,threeend,primer,chimera
+m54119_170713_231222/13828310/29_242_CCS,+,1,1,1,29,242,275,5,0
+m54119_170713_231222/13828311/30_797_CCS,+,1,1,1,30,797,826,7,0
+m54119_170713_231222/13828314/1070_72_CCS,-,1,1,1,31,1029,1060,10,0
+```
+
+Note that barcode identification only works for full-length reads, so the output from `get_counts_by_barcode.py` only shows FL counts for each unique isoform. 
+
 
 <a name="filtercount"/>
 
