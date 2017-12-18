@@ -270,7 +270,24 @@ If you barcoded your samples and ran IsoSeq with the barcodes pooled (which the 
 After running the collapse step, run the `get_counts_by_barcode.py` script while providing the collapse prefix, the classify output CSV and the cluster output CSV:
 
 ```
-get_counts_by_barcode.py hq_isoforms.fastq.no5merge.collapsed isoseq_classify.primer_info.csv cluster_report.csv
+bash-4.1$ get_counts_by_barcode.py --help
+usage: get_counts_by_barcode.py [-h] collapse_prefix classify_csv cluster_csv
+
+positional arguments:
+  collapse_prefix  Collapse prefix (ex: hq_isoforms.fastq.no5merge.collapsed)
+  classify_csv     Classify output CSV (ex: classify.primer_info.csv)
+  cluster_csv      Cluster output CSV (ex: cluster_report.csv)
+
+optional arguments:
+  -h, --help       show this help message and exit
+```
+
+For example, run:
+
+```
+get_counts_by_barcode.py hq_isoforms.fastq.no5merge.collapsed \
+                         isoseq_classify.primer_info.csv \
+                         cluster_report.csv
 ```
 
 The classify output CSV may have slightly different names in different version of SMRTAnalysis, but the content should always look like below. Where `id` is the read ID, and `primer` indicates which barcode the read was identified with. 
