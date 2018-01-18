@@ -75,32 +75,7 @@ The default STAR parameters do not work well for PacBio. We have recently done s
 
 While [BLAT](http://genome.ucsc.edu/cgi-bin/hgBlat?command=start) is not really designed to align spliced transcripts to the genome, its speed and immediate visualization through the UCSC genome browser make it a useful tool for hands-on inspection.
 
-Here, I randomly select the the first two reads from the [sample FASTA file](https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/Tyson_human_brain_3to6k.29seqs.fa) and run BLAT through the UCSC genome browser website:
 
-The two reads have the IDs:
-
-```
->m140220_110624_42141_c100633500150000001823121009121491_s1_p0/654/2900_66_CCS strand=-;fiveseen=1;polyAseen=1;threeseen=1;fiveend=30;polyAend=2864;threeend=2888;primer=1;chimera=0
->m140220_110624_42141_c100633500150000001823121009121491_s1_p0/667/3194_55_CCS strand=-;fiveseen=1;polyAseen=1;threeseen=1;fiveend=31;polyAend=3170;threeend=3196;primer=1;chimera=0
-```
-
-I copy and paste the sequences into BLAT and search against the genome "hg19". 
-
-The hits results page show that both reads are fully aligned to the genome, with accuracies of 97% and 94%.
-
-![](https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/screenshots/Screenshot%202014-10-14%2011.21.49.png)
-
-Clicking the "details" link displays the alignment detail:
-
-![BLAT_alignment](https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/screenshots/Screenshot%202014-10-14%2011.22.23.png)
-
-Blue indicates a match, light blue a mismatch, and black an insertion w.r.t the genome. Since ReadsOfInsert usually already have decent accuracy, the alignment is quite good here.
-
-Going back to the previous page and clicking the "browser" link:
-
-![BLAT browser](https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/screenshots/Screenshot%202014-10-14%2011.23.08.png)
-
-Both reads map to known transcripts. 
 
 
 <a name="samtobam"/>
