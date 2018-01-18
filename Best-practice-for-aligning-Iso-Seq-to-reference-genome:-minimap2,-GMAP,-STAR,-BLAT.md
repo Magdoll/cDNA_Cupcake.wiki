@@ -13,6 +13,9 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 * <a href="#samtobam">Converting mapped SAM to BAM</a>
 ***
 
+
+
+
 <a name="refminimap2"/>
 
 ## Using minimap2 to align reads to a genome
