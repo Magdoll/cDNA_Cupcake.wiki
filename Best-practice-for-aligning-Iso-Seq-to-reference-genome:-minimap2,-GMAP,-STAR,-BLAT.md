@@ -5,44 +5,44 @@ Last Updated: 01/08/2018
 Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome. This includes full-length CCS reads (`isoseq_flnc.fasta`) which generally have 90-100% accuracy and high-quality isoforms (`hq_isoforms.fastq`) which have >= 99% accuracy. Our second recommendation would be GMAP or STAR. We recommend using BLAT only for quick checks especially in the case of using it in the UCSC genome browser.
 
 
-Last Updated: 10/6/2015
-
 ***
-
-* <a href="#refgmap">Example 1: Using GMAP to align reads to a genome</a>
-* <a href="#refstar">Example 2: Using STAR to align reads to a genome</a>
-* <a href="#refblasr">Example 3: Using BLASR to align reads to known transcripts</a>
+* <a href="#refminimap>Using minimap2 to align reads to a genome</a>
+* <a href="#refgmap">Using GMAP to align reads to a genome</a>
+* <a href="#refstar">Using STAR to align reads to a genome</a>
 * <a href="#refblat">Less Recommended: Using BLAT to align reads to a genome</a>
-* <a href="#get">References and Download Links</a>
-
 ***
 
-This page provides some quick examples of how you might use BLAT, BLASR, and GMAP to quickly check that your sequences are valid and good. 
+<a name="refminimap2"/>
 
-Though BLASR and GMAP are supported by SMRT Portal, there are times when you don't want to go through the entire SMRT Portal job procedure again, or just want to align a handful of sequences for a quick check.
+## Using minimap2 to align reads to a genome
 
-Recently we did some [in-house testing](https://github.com/PacificBiosciences/cDNA_primer/wiki/Bioinfx-study:-Optimizing-STAR-aligner-for-Iso-Seq-data) and found that STAR has a higher specificity than GMAP and would have less false positives (what appears to be novel isoforms when they are just alignment artifacts). Therefore, we highly recommend users try out STAR!
+[minimap2](https://github.com/lh3/minimap2) supports both spliced and unspliced mapping to a reference genome. 
 
+A usage example would be:
+```
+minimap2 -t 30 -ax splice -uf -N 0 hg38.fasta hq_isoforms.fasta > hq_isoforms.fasta.sam 
+```
 
-## Dataset
+which would use 30 CPUs, spliced alignment, SAM output, and trust the orientation of the provided sequence (since Iso-Seq data is already orientated using primers and polyA tails). The `-N 0` option means only the best alignment will be output, which is required for [running the Cupcake `collapse_isoforms_by_sam.py` script later](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step).
 
-For this tutorial, we will use [some full-length ReadsOfInsert (ROI) sequences] (https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/Tyson_human_brain_2to3k.2seqs.fa) generated from a human brain sample using the Iso-Seq™ protocol. The sequences were obtained after running the ``RS_IsoSeq`` protocol which classifies ReadsOfInsert sequences into full-length and non-full-length.
+minimap2 supports both an unindex reference fasta (ex: `hg38.fasta`) or you can prebuilt an index to speed up alignment:
 
+```
+minimap2 -d hg38.mmi hg38.fasta
+```
+
+Note that strand is encoded using the FLAG field (see [minimap2 issue:88](https://github.com/lh3/minimap2/issues/88)) which is already properly handled by the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step).
 
 
 <a name="refgmap"/>
-## Example 1: Using GMAP to align reads to a genome
-GMAP is specifically designed to align spliced transcripts back to the genome. It works very well with ReadsOfInsert/CCS read accuracy, and from experience at least 80% of full-length subreads are mappable by GMAP, though at this point we do not recommend using subreads anymore.
 
-GMAP is optionally run in the ``RS_IsoSeq`` protocol if the reference genome is specified. Here we show how to run GMAP from the command-line instead.
+## Using GMAP to align reads to a genome
 
-To run GMAP on the sample dataset:
+[GMAP](http://research-pub.gene.com/gmap/) supports spliced alignments to a reference genome. The reference genome must already be indexed.
 
 ```
 gmap -D ~/share/gmap_db_new/ -d hg19 -f samse -n 0 -t 16 \
-Tyson_human_brain_2to3k.2seqs.fa \
-> Tyson_human_brain_2to3k.2seqs.fa.sam \
-2> Tyson_human_brain_2to3k.2seqs.fa.sam.log
+
 ```
 
 where `~/share/gmap_db_new` is where the GMAP databases are and `hg19` is the database name. Read the [GMAP README](http://research-pub.gene.com/gmap/src/README) for how to use GMAP. If you have SMRT Portal, GMAP indices for common reference genomes are likely already in the ``references/`` folder; tracking it down can save you significant build time.
@@ -174,8 +174,4 @@ and you can open up [match.BLASR.txt](https://dl.dropboxusercontent.com/u/478420
 * Splice-aware. Use to align to genomes.
 * Download from [here](https://github.com/alexdobin/STAR/releases)
 * Need special parameters for PacBio. Please see the <a href="#refstar">section above</a>.
-
-***
-
-For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 
