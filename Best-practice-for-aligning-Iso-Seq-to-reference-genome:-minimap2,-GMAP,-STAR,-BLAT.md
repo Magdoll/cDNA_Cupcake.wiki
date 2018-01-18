@@ -60,6 +60,7 @@ Processed 2 queries in XXXX seconds (XXXX queries/sec)
 
 If you did not see the "Processed...in...seconds" on the last line, GMAP did not complete properly and may have crashed.
 
+It is recommended to follow up with the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to filter out low quality alignments and obtain non-redundant genes and transcript isoforms.
 
 <a name="refstar"/>
 
@@ -67,6 +68,7 @@ If you did not see the "Processed...in...seconds" on the last line, GMAP did not
 
 The default STAR parameters do not work well for PacBio. We have recently done some in-house testing and recommend using the [latest STAR from GitHub and using some modified parameters](https://github.com/PacificBiosciences/cDNA_primer/wiki/Bioinfx-study:-Optimizing-STAR-aligner-for-Iso-Seq-data). 
 
+It is recommended to follow up with the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to filter out low quality alignments and obtain non-redundant genes and transcript isoforms.
 
 
 <a name="refblat"/>
