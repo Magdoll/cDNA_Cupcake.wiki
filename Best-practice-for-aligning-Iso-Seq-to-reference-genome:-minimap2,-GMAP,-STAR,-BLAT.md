@@ -2,7 +2,7 @@ Last Updated: 01/08/2018
 
 **IMPORTANT:** This page is constantly updated given the constant improvements of splice aligners, please check back often.
 
-Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome. This includes full-length CCS reads (`isoseq_flnc.fasta`) which generally have 90-100% accuracy and high-quality isoforms (`hq_isoforms.fastq`) which have >= 99% accuracy. Our second recommendation would be GMAP or STAR. We recommend using BLAT only for quick checks especially in the case of using it in the UCSC genome browser.
+Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome. This includes full-length CCS reads (`isoseq_flnc.fasta`) which generally have 90-100% accuracy and high-quality isoforms (`hq_isoforms.fastq`) which have >= 99% accuracy. Our second recommendation would be GMAP or STAR, which sometimes have better alignments but is much slower. We recommend using BLAT only for quick checks especially in the case of using it in the UCSC genome browser.
 
 
 ***
