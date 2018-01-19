@@ -105,7 +105,7 @@ The .bam/.bam.bai tracks can be added to UCSC genome browser following [these in
 
 ## Compare minimap2 to GMAP
 
-Data: 17256 high-quality isoform sequences from a human UHRR sample spiked in with [Lexogen SIRV synthetic RNA](https://www.lexogen.com/sirvs/). 
+Data: 17256 high-quality isoform sequences from a human UHRR sample spiked in with [Lexogen SIRV synthetic RNA](https://www.lexogen.com/sirvs/). You may [download the dataset here](https://www.dropbox.com/sh/dsd7e3ubo5devvv/AADdapeiM6avskEjqb-vAkJGa?dl=0).
 
 minimap2 command:
 ```
