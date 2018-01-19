@@ -122,3 +122,14 @@ In terms of runtime, minimap2 was faster than GMAP.
 | ------------- |:---------:| -----:|
 | Runtime      | 96 sec | 201 sec |
 
+We compared the alignments against Gencode v25 annotation using [matchAnnot](https://github.com/TomSkelly/MatchAnnot). score=5 means perfect match to a Gencode annotation. score=3 means minor internal junctions differences against a reference. score=2 means potential novel isoforms. score=0 means novel genes.
+
+
+| Stats/Aligner | minimap2  | GMAP  |
+| ------------- |:---------:| -----:|
+| score=5 (perfect match)      | 8642      | 8867     |
+| score=3 (minor junction difference)      | 676      | 654     |
+| score=2 (novel isoform)    | 1952      | 1904   |
+| score=0 (novel gene)      | 1952      | 202    |
+
+
