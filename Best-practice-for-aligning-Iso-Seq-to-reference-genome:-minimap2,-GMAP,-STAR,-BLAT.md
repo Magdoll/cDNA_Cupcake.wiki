@@ -11,6 +11,7 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 * <a href="#refstar">Using STAR to align reads to a genome</a>
 * <a href="#refblat">Less Recommended: Using BLAT to align reads to a genome</a>
 * <a href="#samtobam">Converting mapped SAM to BAM</a>
+* <a href="#compare">Compare minimap2 to GMAP</a>
 ***
 
 
@@ -98,3 +99,26 @@ samtools index hq_isoforms.fasta.sorted.bam
 This creates the BAM file and the index, both of which are needed for importing into visualization tools.
 
 The .bam/.bam.bai tracks can be added to UCSC genome browser following [these instructions](http://genome.ucsc.edu/goldenPath/help/bam.html). 
+
+
+<a name="compare"/>
+
+## Compare minimap2 to GMAP
+
+Data: 17256 high-quality isoform sequences from a human UHRR sample spiked in with [Lexogen SIRV synthetic RNA](https://www.lexogen.com/sirvs/). 
+
+minimap2 command:
+```
+minimap2 -t 12 -ax splice -uf -N 0 hg38.mmi hq_isoforms.fastq
+```
+
+GMAP command:
+```
+```
+
+In terms of runtime, minimap2 was faster than GMAP.
+
+| Stats/Aligner | minimap2  | GMAP  |
+| ------------- |:---------:| -----:|
+| Runtime      | 96 sec | 201 sec |
+
