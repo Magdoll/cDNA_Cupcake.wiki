@@ -114,6 +114,7 @@ minimap2 -t 12 -ax splice -uf -N 0 hg38.mmi hq_isoforms.fastq
 
 GMAP command:
 ```
+gmap -d hg38 -f samse -n 0 -t 12 -z sense_force hq_isoforms.fastq
 ```
 
 In terms of runtime, minimap2 was faster than GMAP.
@@ -122,14 +123,16 @@ In terms of runtime, minimap2 was faster than GMAP.
 | ------------- |:---------:| -----:|
 | Runtime      | 96 sec | 201 sec |
 
-We compared the alignments against Gencode v25 annotation using [matchAnnot](https://github.com/TomSkelly/MatchAnnot). score=5 means perfect match to a Gencode annotation. score=3 means minor internal junctions differences against a reference. score=2 means potential novel isoforms. score=0 means novel genes.
+
+The aligned HQ isoforms were then collapsed using the [`collapse_isoforms_by_sam.py` script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) and the resulting unique transcripts were then re-aligned and compared against Gencode v25 annotation using [matchAnnot](https://github.com/TomSkelly/MatchAnnot). score=5 means perfect match to a Gencode annotation. score=3 means minor internal junctions differences against a reference. score=2 means potential novel isoforms. score=0 means novel genes.
 
 
 | Stats/Aligner | minimap2  | GMAP  |
 | ------------- |:---------:| -----:|
+| Unique transcripts (unique.rep.fq) | 11822  | 11678 |
 | score=5 (perfect match)      | 8642      | 8867     |
 | score=3 (minor junction difference)      | 676      | 654     |
 | score=2 (novel isoform)    | 1952      | 1904   |
-| score=0 (novel gene)      | 1952      | 202    |
+| score=0 (novel gene)      | 199      | 202    |
 
 
