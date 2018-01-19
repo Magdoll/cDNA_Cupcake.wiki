@@ -1,4 +1,4 @@
-Last Updated: 01/08/2018
+Last Updated: 01/09/2018
 
 **IMPORTANT:** This page is constantly updated given the constant improvements of splice aligners, please check back often.
 
@@ -25,12 +25,12 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 
 A usage example would be:
 ```
-minimap2 -t 30 -ax splice -uf -N 0 hg38.fasta hq_isoforms.fasta \
+minimap2 -t 30 -ax splice -uf --secondary=no hg38.fasta hq_isoforms.fasta \
    > hq_isoforms.fasta.sam \
   2> hq_isoforms.fasta.sam.log
 ```
 
-which would use 30 CPUs, spliced alignment, SAM output, and trust the orientation of the provided sequence (since Iso-Seq data is already orientated using primers and polyA tails). The `-N 0` option means only the best alignment will be output, which is required for [running the Cupcake `collapse_isoforms_by_sam.py` script later](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step).
+which would use 30 CPUs, spliced alignment, SAM output, and trust the orientation of the provided sequence (since Iso-Seq data is already orientated using primers and polyA tails). The `--secondary=no` option means only the best alignment will be output, which is required for [running the Cupcake `collapse_isoforms_by_sam.py` script later](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step).
 
 minimap2 supports both an unindex reference fasta (ex: `hg38.fasta`) or you can prebuilt an index to speed up alignment:
 
@@ -109,7 +109,7 @@ Data: 17256 high-quality isoform sequences from a human UHRR sample spiked in wi
 
 minimap2 command:
 ```
-minimap2 -t 12 -ax splice -uf -N 0 hg38.mmi hq_isoforms.fastq
+minimap2 -t 12 -ax splice -uf --secondary=no hg38.mmi hq_isoforms.fastq
 ```
 
 GMAP command:
