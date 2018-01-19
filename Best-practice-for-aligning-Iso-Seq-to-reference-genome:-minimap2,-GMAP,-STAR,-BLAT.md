@@ -1,4 +1,4 @@
-Last Updated: 01/09/2018
+Last Updated: 01/19/2018
 
 **IMPORTANT:** This page is constantly updated given the constant improvements of splice aligners, please check back often.
 
@@ -22,6 +22,8 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 ## Using minimap2 to align reads to a genome
 
 [minimap2](https://github.com/lh3/minimap2) supports both spliced and unspliced mapping to a reference genome. 
+
+NOTE: please use version 2.7 and above so it will support the `--secondary=no` option.
 
 A usage example would be:
 ```
@@ -121,7 +123,7 @@ In terms of runtime, minimap2 was faster than GMAP.
 
 | Stats/Aligner | minimap2  | GMAP  |
 | ------------- |:---------:| -----:|
-| Runtime      | 96 sec | 201 sec |
+| Runtime      | 90 sec | 201 sec |
 
 
 The aligned HQ isoforms were then collapsed using the [`collapse_isoforms_by_sam.py` script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) and the resulting unique transcripts were then re-aligned and compared against Gencode v25 annotation using [matchAnnot](https://github.com/TomSkelly/MatchAnnot). score=5 means perfect match to a Gencode annotation. score=3 means minor internal junctions differences against a reference. score=2 means potential novel isoforms. score=0 means novel genes.
@@ -129,10 +131,10 @@ The aligned HQ isoforms were then collapsed using the [`collapse_isoforms_by_sam
 
 | Stats/Aligner | minimap2  | GMAP  |
 | ------------- |:---------:| -----:|
-| Unique transcripts (unique.rep.fq) | 11822  | 11678 |
-| score=5 (perfect match)      | 8642      | 8867     |
-| score=3 (minor junction difference)      | 676      | 654     |
-| score=2 (novel isoform)    | 1952      | 1904   |
-| score=0 (novel gene)      | 199      | 202    |
+| Unique transcripts (unique.rep.fq) | 11856  | 11678 |
+| score=5 (perfect match)      | 8450      | 8867     |
+| score=3 (minor junction difference)      | 968      | 654     |
+| score=2 (novel isoform)    | 1939     | 1904   |
+| score=0 (novel gene)      | 201      | 202    |
 
 
