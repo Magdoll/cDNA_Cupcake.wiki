@@ -35,7 +35,7 @@ minimap2 -t 30 -ax splice -uf --secondary=no [--splice-flank=no] \
 
 which would use 30 CPUs, spliced alignment, SAM output, and trust the orientation of the provided sequence (since Iso-Seq data is already orientated using primers and polyA tails). The `--secondary=no` option means only the best alignment will be output, which is required for [running the Cupcake `collapse_isoforms_by_sam.py` script later](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step).
 
-For organisms that may use non-canonical GT/AG splice junctions, considering using `--splice-flank=no`. See this [minimap2 GitHub issue](https://github.com/lh3/minimap2/issues/99) for more explanation.
+For organisms that may use non-canonical GT/AG splice junctions, consider using `--splice-flank=no`. See this [minimap2 GitHub issue](https://github.com/lh3/minimap2/issues/99) for more explanation.
 
 minimap2 supports both an un-indexed reference fasta (ex: `hg38.fasta`) or you can prebuilt an index to speed up alignment:
 
