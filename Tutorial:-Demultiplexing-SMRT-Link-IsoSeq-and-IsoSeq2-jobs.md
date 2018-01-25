@@ -99,9 +99,16 @@ $ python demux_isoseq_with_genome.py --mapped_fastq mapped.fastq \
 
 You can either directly identify and symbolically link the files from the unix path:
 ```
+## For IsoSeq1 with mapping jobs
 $ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.gff mapped.gff
 $ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.fastq mapped.fastq
 $ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.no5merge.collapsed.read_stat.txt mapped.read_stat.txt
+$ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
+
+## For IsoSeq2 with mapping jobs
+$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.post_mapping_to_genome-0/output_mapped.gff mapped.gff
+$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.post_mapping_to_genome-0/output_mapped.fastq mapped.fastq
+$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.post_mapping_to_genome-0/output_mapped.no5merge.collapsed.read_stat.txt mapped.read_stat.txt
 $ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
 ```
 
