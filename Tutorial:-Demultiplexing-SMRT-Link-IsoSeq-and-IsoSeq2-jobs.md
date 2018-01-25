@@ -30,7 +30,8 @@ $ export PATH=$PATH:~/github/cDNA_cupcake/post_isoseq_cluster/
 
 You can find the Unix path for your SMRT Link IsoSeq and IsoSeq2 job by going to the "Analysis Overview" page and copying the "Path" value. In this example, the path is `/pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256`.
 
-![](images_public/smrtlink_screenshots/screenshot_smrtlink_isoseq2_for_path.png)
+
+![](https://github.com/Magdoll/images_public/blob/master/smrtlink_screenshots/screenshot_smrtlink_isoseq2_for_path.png)
 
 ## Demultiplexing IsoSeq and IsoSeq2 jobs without a reference genome
 
