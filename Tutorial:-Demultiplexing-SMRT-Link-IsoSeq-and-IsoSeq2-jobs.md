@@ -7,4 +7,34 @@ This tutorial is for demultiplexing IsoSeq and IsoSeq2 jobs in SMRT Link 5.1. Th
 * Python (2.7.x)
 * [BioPython](http://biopython.org/)
 
-##
+## How to use the scripts
+
+No installation is required. You can directly copy the scripts to your local folder:
+
+```
+$ mkdir ~/github
+$ cd ~/github/
+$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+$ mkdir ~/test_dir/
+$ cd ~/test_dir
+$ cp ~/github/cDNA_cupcake/post_isoseq_cluster/demux*py .
+```
+
+Or add them to your `PATH` variable:
+
+```
+$ export PATH=$PATH:~/github/cDNA_cupcake/post_isoseq_cluster/
+```
+
+## Identifying the Unix path for your SMRT Link job
+
+You can find the Unix path for your SMRT Link IsoSeq and IsoSeq2 job by going to the "Analysis Overview" page and copying the "Path" value. In this example, the path is `/pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256`.
+
+![](images_public/smrtlink_screenshots/screenshot_smrtlink_isoseq2_for_path.png)
+
+## Demultiplexing IsoSeq and IsoSeq2 jobs without a reference genome
+
+If you ran SMRT Link "IsoSeq" or "IsoSeq2" without a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each HQ isoform.
+
+
+
