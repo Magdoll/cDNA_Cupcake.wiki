@@ -37,5 +37,18 @@ You can find the Unix path for your SMRT Link IsoSeq and IsoSeq2 job by going to
 
 If you ran SMRT Link "IsoSeq" or "IsoSeq2" without a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each HQ isoform.
 
+```
+$ ln -s /pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256 job31256
+$ python demux_isoseq_no_genome.py -j job31256 -o job31256.hq_isoform_fl_count.txt
+```
 
+The output `job31256.hq_isoform_fl_count.txt` will show the associated FL count for each HQ isoform:
+```
+id,primer0,primer1
+i0_HQ_MySample|c5/f6p0/878,0,25
+i0_HQ_MySample|c34/f4p0/939,0,12
+i0_HQ_MySample|c38/f9p0/924,0,17
+i0_HQ_MySample|c58/f5p0/798,0,8
+i0_HQ_MySample|c66/f5p0/834,0,11
+```
 
