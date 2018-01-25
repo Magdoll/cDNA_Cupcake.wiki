@@ -156,3 +156,5 @@ $ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.c
 
 Or download through SMRT Link web page:
 ![](https://github.com/Magdoll/images_public/blob/master/smrtlink_screenshots/screenshot_smrtlink_download.png)
+
+**NOTE:** We've noticed that direct download of the "Primer Info" CSV file using Chrome results in corrupted files. We suggest instead either copying from the unix path, or using `wget <link>`. The link can be found by right clicking on "Primer Info" and selecting "Copy Link Address".
