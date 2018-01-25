@@ -42,13 +42,46 @@ $ ln -s /pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdat
 $ python demux_isoseq_no_genome.py -j job31256 -o job31256.hq_isoform_fl_count.txt
 ```
 
+The associated HQ isoform will be symbolically linked to the current directory as `hq_isoforms.fastq`.
+
 The output `job31256.hq_isoform_fl_count.txt` will show the associated FL count for each HQ isoform:
 ```
 id,primer0,primer1
-i0_HQ_MySample|c5/f6p0/878,0,25
-i0_HQ_MySample|c34/f4p0/939,0,12
-i0_HQ_MySample|c38/f9p0/924,0,17
-i0_HQ_MySample|c58/f5p0/798,0,8
-i0_HQ_MySample|c66/f5p0/834,0,11
+i0_HQ_MySample|c5/f6p0/878,0,6
+i0_HQ_MySample|c34/f4p0/939,0,4
+i0_HQ_MySample|c38/f9p0/924,0,9
+i0_HQ_MySample|c58/f5p0/798,0,5
 ```
 
+For IsoSeq2 jobs, the `id` format will be slightly different:
+```
+id,primer0,primer1
+HQ_sampleAZxhBguy|cb1063_c22/f3p0/6697,0,3
+HQ_sampleAZxhBguy|cb10997_c4/f5p0/1607,0,5
+HQ_sampleAZxhBguy|cb10997_c1/f3p0/1647,3,0
+HQ_sampleAZxhBguy|cb10997_c0/f5p0/1596,5,0
+HQ_sampleAZxhBguy|cb10361_c5/f6p0/2158,0,6
+```
+
+## Demultiplexing IsoSeq and IsoSeq2 jobs with a reference genome
+
+
+If you ran SMRT Link "IsoSeq" or "IsoSeq2" with a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each mapped, unique, isoform. Each isoform will have the ID format `PB.X.Y`.
+
+```
+$ ln -s /pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256 job31256
+$ python demux_isoseq_with_genome.py -j job31256 -o job31256.mapped_fl_count.txt
+```
+
+The associated mapped isoform will be symbolically linked to the current directory as `mapped.fastq`. The mapped GFF file will be linked as `mapped.gff`.
+
+The output will look like:
+```
+id,primer0,primer1
+PB.1.2,0,35
+PB.2.4,3,1
+PB.2.2,0,5
+PB.2.3,0,6
+PB.2.5,0,3
+PB.3.1,0,2
+```
