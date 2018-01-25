@@ -85,3 +85,25 @@ PB.2.3,0,6
 PB.2.5,0,3
 PB.3.1,0,2
 ```
+
+### Providing files directly instead of job dir
+
+Instead of providing a job directory, you can also directly provide the required input files to demultiplex.
+
+```
+$ python demux_isoseq_with_genome.py --mapped_fastq mapped.fastq \
+    --read_stat mapped.read_stat.txt \
+    --classify_csv classify_report.csv \
+    -o job31256.mapped_fl_count.txt
+```
+
+You can either directly identify and symbolically link the files from the unix path:
+```
+$ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.gff mapped.gff
+$ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.fastq mapped.fastq
+$ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.no5merge.collapsed.read_stat.txt mapped.read_stat.txt
+$ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
+```
+
+Or download through SMRT Link web page:
+![](https://github.com/Magdoll/images_public/blob/master/smrtlink_screenshots/screenshot_smrtlink_download.png)
