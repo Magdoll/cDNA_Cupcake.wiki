@@ -43,7 +43,7 @@ You can find the Unix path for your SMRT Link IsoSeq and IsoSeq2 job by going to
 
 ![](https://github.com/Magdoll/images_public/blob/master/smrtlink_screenshots/screenshot_smrtlink_isoseq2_for_path.png)
 
-<a name="nomap"/>
+<a name="noref"/>
 
 ## Demultiplexing IsoSeq and IsoSeq2 jobs without a reference genome
 
