@@ -2,6 +2,14 @@ Last Updated: 01/25/2018
 
 This tutorial is for demultiplexing IsoSeq and IsoSeq2 jobs in SMRT Link 5.1. The scripts offered below are standalone --- no installation required, however you will need to have Python and also [BioPython library](http://biopython.org/) installed.
 
+
+***
+* <a href="#job">Identifying the Unix path for your SMRT Link job</a>
+* <a href="#noref">Demultiplexing IsoSeq and IsoSeq2 jobs without a reference genome</a>
+* <a href="#mapped">Demultiplexing IsoSeq and IsoSeq2 jobs with a reference genome</a>
+***
+
+
 ## Prerequisite
 
 * Python (2.7.x)
@@ -26,12 +34,16 @@ Or add them to your `PATH` variable:
 $ export PATH=$PATH:~/github/cDNA_cupcake/post_isoseq_cluster/
 ```
 
+<a name="job"/>
+
 ## Identifying the Unix path for your SMRT Link job
 
 You can find the Unix path for your SMRT Link IsoSeq and IsoSeq2 job by going to the "Analysis Overview" page and copying the "Path" value. In this example, the path is `/pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256`.
 
 
 ![](https://github.com/Magdoll/images_public/blob/master/smrtlink_screenshots/screenshot_smrtlink_isoseq2_for_path.png)
+
+<a name="nomap"/>
 
 ## Demultiplexing IsoSeq and IsoSeq2 jobs without a reference genome
 
@@ -62,6 +74,36 @@ HQ_sampleAZxhBguy|cb10997_c1/f3p0/1647,3,0
 HQ_sampleAZxhBguy|cb10997_c0/f5p0/1596,5,0
 HQ_sampleAZxhBguy|cb10361_c5/f6p0/2158,0,6
 ```
+
+### Providing files directly instead of job dir
+
+Instead of providing a job directory, you can also directly provide the required input files to demultiplex.
+
+```
+$ python demux_isoseq_no_genome.py --hq_fastq hq_isoforms.fastq \
+    --cluster_csv cluster_report.csv \
+    --classify_csv classify_report.csv \
+    -o job31256.mapped_fl_count.txt
+```
+
+You can either directly identify and symbolically link the files from the unix path:
+```
+## For IsoSeq1 jobs
+$ ln -s <jobdir>/tasks/pbtranscript.tasks.combine_cluster_bins-0/hq_isoforms.fastq hq_isoforms.fastq
+$ ln -s <jobdir>/tasks/pbtranscript.tasks.combine_cluster_bins-0/cluster_report.csv cluster_report.csv
+$ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
+
+## For IsoSeq2 jobs
+$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.collect_polish-0/all_arrowed_hq.fastq hq_isoforms.fastq
+$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.collect_polish-0/report.csv cluster_report.csv
+$ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
+```
+
+Or download through SMRT Link web page:
+![](https://github.com/Magdoll/images_public/blob/master/smrtlink_screenshots/screenshot_smrtlink_download_no_mapping.png)
+
+
+<a name="mapped"/>
 
 ## Demultiplexing IsoSeq and IsoSeq2 jobs with a reference genome
 
