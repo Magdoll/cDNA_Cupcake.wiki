@@ -1,8 +1,8 @@
-Last Updated: 01/19/2018
+Last Updated: 03/22/2018
 
 **IMPORTANT:** This page is constantly updated given the constant improvements of splice aligners, please check back often.
 
-Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome. This includes full-length CCS reads (`isoseq_flnc.fasta`) which generally have 90-100% accuracy and high-quality isoforms (`hq_isoforms.fastq`) which have >= 99% accuracy. Our second recommendation would be GMAP or STAR, which sometimes have better alignments but is much slower. We recommend using BLAT only for quick checks especially in the case of using it in the UCSC genome browser.
+Currently, we recommend GMAP (please update to 2018-03-20 version or later!) or minimap2 for mapping Iso-Seq data to a reference genome. This includes full-length CCS reads (`isoseq_flnc.fasta`) which generally have 90-100% accuracy and high-quality isoforms (`hq_isoforms.fastq`) which have >= 99% accuracy. Our second recommendation would be STAR, which sometimes have better alignments but is much slower. We recommend using BLAT only for quick checks especially in the case of using it in the UCSC genome browser.
 
 
 ***
@@ -11,7 +11,7 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 * <a href="#refstar">Using STAR to align reads to a genome</a>
 * <a href="#refblat">Less Recommended: Using BLAT to align reads to a genome</a>
 * <a href="#samtobam">Converting mapped SAM to BAM</a>
-* <a href="#compare">Compare minimap2 to GMAP</a>
+
 ***
 
 
@@ -23,7 +23,7 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 
 [minimap2](https://github.com/lh3/minimap2) supports both spliced and unspliced mapping to a reference genome. 
 
-NOTE: please use version 2.7 and above so it will support the `--secondary=no` option.
+NOTE: please use version 2.9 and above so it will support the `--secondary=no` option.
 
 A usage example would be:
 ```
@@ -50,10 +50,11 @@ Note that strand is encoded using the FLAG field (see [minimap2 issue:88](https:
 
 ## Using GMAP to align reads to a genome
 
-[GMAP](http://research-pub.gene.com/gmap/) supports spliced alignments to a reference genome. The reference genome must already be indexed.
+[GMAP](http://research-pub.gene.com/gmap/) supports spliced alignments to a reference genome. The reference genome must already be indexed. Please use version 2018-03-20 or later!
 
 ```
 gmap -D ~/share/gmap_db_new/ -d hg38 -f samse -n 0 -t 16 \
+  --cross-species --max-intronlength-ends 200000 -z sense_force
   hq_isoforms.fasta > hq_isoforms.fasta.sam \
   2> hq_isoforms.fasta.sam.log
 
@@ -106,38 +107,7 @@ This creates the BAM file and the index, both of which are needed for importing 
 The .bam/.bam.bai tracks can be added to UCSC genome browser following [these instructions](http://genome.ucsc.edu/goldenPath/help/bam.html). 
 
 
-<a name="compare"/>
-
-## Compare minimap2 to GMAP
-
-Data: 17256 high-quality isoform sequences from a human UHRR sample spiked in with [Lexogen SIRV synthetic RNA](https://www.lexogen.com/sirvs/). You may [download the dataset here](https://www.dropbox.com/sh/dsd7e3ubo5devvv/AADdapeiM6avskEjqb-vAkJGa?dl=0).
-
-minimap2 command:
-```
-minimap2 -t 12 -ax splice -uf --secondary=no hg38.mmi hq_isoforms.fastq
-```
-
-GMAP command:
-```
-gmap -d hg38 -f samse -n 0 -t 12 -z sense_force hq_isoforms.fastq
-```
-
-In terms of runtime, minimap2 was faster than GMAP.
-
-| Stats/Aligner | minimap2  | GMAP  |
-| ------------- |:---------:| -----:|
-| Runtime      | 90 sec | 201 sec |
 
 
-The aligned HQ isoforms were then collapsed using the [`collapse_isoforms_by_sam.py` script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) and the resulting unique transcripts were then re-aligned and compared against Gencode v25 annotation using [matchAnnot](https://github.com/TomSkelly/MatchAnnot). score=5 means perfect match to a Gencode annotation. score=3 means minor internal junctions differences against a reference. score=2 means potential novel isoforms. score=0 means novel genes.
-
-
-| Stats/Aligner | minimap2  | GMAP  |
-| ------------- |:---------:| -----:|
-| Unique transcripts (unique.rep.fq) | 11856  | 11678 |
-| score=5 (perfect match)      | 8450      | 8867     |
-| score=3 (minor junction difference)      | 968      | 654     |
-| score=2 (novel isoform)    | 1939     | 1904   |
-| score=0 (novel gene)      | 201      | 202    |
 
 
