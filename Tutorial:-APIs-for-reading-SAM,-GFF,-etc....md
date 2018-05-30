@@ -1,4 +1,4 @@
-Last Updated: 03/18/2015
+Last Updated: 05/30/2018
 
 You can download the [demo data](https://github.com/PacificBiosciences/cDNA_primer/blob/master/pbtranscript-tofu/demo_data/isoseq_webinar_demo.tar.gz) here to try out the following python modules included with TOFU.
 
@@ -14,13 +14,14 @@ You can download the [demo data](https://github.com/PacificBiosciences/cDNA_prim
 ***
 
 <a name="readsam"/>
+
 ## Reading SAM files
 
 The following SAM reader is designed to work with GMAP SAM output or any SAM output that has the same structure as GMAP SAM outputs.
 
 ```python
->>> import pbtools.pbtranscript.BioReaders as BioReaders
->>> reader = BioReaders.GMAPSAMReader('demo.quivered_hq.fastq.sam', \
+>>> from cupcake.io.BioReaders import GMAPSAMReader
+>>> reader = GMAPSAMReader('demo.quivered_hq.fastq.sam', \
 has_header=True)
 >>> r = reader.next()
 
@@ -38,7 +39,7 @@ has_header=True)
 
 >>> from Bio import SeqIO
 >>> query_len_dict = dict((r.id, len(r.seq)) for r in SeqIO.parse(open('demo.quivered_hq.fastq'),'fastq'))
->>> reader = BioReaders.GMAPSAMReader('demo.quivered_hq.fastq.sam', \
+>>> reader = GMAPSAMReader('demo.quivered_hq.fastq.sam', \
 has_header=True, \
 query_len_dict=query_len_dict)
 >>> r = reader.next()
@@ -63,58 +64,10 @@ query_len_dict=query_len_dict)
 ```
 
 
-<a name="getcount"/>
-### Getting count information from SMRT Analysis (not TOFU) Iso-Seq™ jobs
-
-If you ran the current SMRT Analysis (v2.3.0) Iso-Seq™, it does **not** provide read count information for each non-redundant transcript. If you ran TOFU, the information is automatically created (see [here](https://github.com/PacificBiosciences/cDNA_primer/wiki/tofu-Tutorial-%232.-Isoform-level-clustering-(ICE-and-Quiver)#count) for more details).
-
-The following commands help you get the count information from the Iso-Seq™ **cluster** output.
-
-First, go into the cluster directory (likely `<job>/clusterOutDir/`) where the Quivered HQ/LQ file names are:
-
-```                        
-all_quivered_hq.100_30_0.99.fastq                                                               
-all_quivered_lq.fastq                 
-```
-
-Make sure that the following files are also present:
-
-* `output/final.pickle` **and**
-* `output/map_noFL/nfl.all.partial_uc.pickle`
-
-
-You need to have a GMAP index built for your specie's reference genome.
-
-Then invoke Python and enter the following:
-
-
-```python
->>> import tofu_wrap
->>> hq,lq,hq_dict,lq_dict = tofu_wrap.combine_quiver_results(['.'], '.', \
-'all_quivered_hq.100_30_0.99.fastq', 'all_quivered_lq.fastq', \
-tofu_prefix='TEST')
->>> tofu_wrap.run_collapse_sam(hq, \
-'/home/UNIXHOME/etseng/share/gmap_db_new/', 'hg19', \
-cpus=12, min_coverage=0.99, min_identity=0.85, \
-dun_merge_5_shorter=True)
-```
-
-Replace `/home/UNIXHOME/etseng/share/gmap_db_new/` with your GMAP DB location and `hg19` with your GMAP DB name. You can also modify the minimum coverage and identity as needed.
-
-The output of running the above commands is either `all_sizes.quivered_hq.fastq.5merge.collapsed.XXX` or `all_sizes.quivered_hq.fastq.no5merge.collapsed.XXX` (depending on whether `dun_merge_5_shorter` was set to `True` or `False`). Run the following command accordingly:
-
-```python
->>> tofu_wrap.get_abundance('all_sizes.quivered_hq.fastq.5merge.collapsed', \
-hq_dict, 'all_sizes.quivered_hq.fastq.5merge.collapsed')
-```
-
-The output file `all_sizes.quivered_hq.fastq.5merge.collapsed.abundance.txt` contains the FL/nFL read information aggregated for each non-redundant transcript isoform. (See [here](https://github.com/PacificBiosciences/cDNA_primer/wiki/tofu-Tutorial-%232.-Isoform-level-clustering-(ICE-and-Quiver)#count) for more details.)
-
-
 <a name="comparejunction"/>
+
 ## Comparing two isoforms
 
-available since: ToFU version 2.0.0 
 
 ![](https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/compare_junction_example/Screenshot%202015-08-31%2010.37.35.png)
 
@@ -133,8 +86,8 @@ Note that `compare_junctions.compare_junctions` does not care about the differen
 You can download the test1.gff and test2.gff and test the following.
 
 ```shell
-from pbtools.pbtranscript.io import GFF
-from pbtools.pbtranscript.counting import compare_junctions
+from cupcake.io import GFF
+from cupcake.tofu.compare_junctions import compare_junctions
 
 reader1 = GFF.collapseGFFReader('test1.gff')
 reader2 = GFF.collapseGFFReader('test2.gff')
