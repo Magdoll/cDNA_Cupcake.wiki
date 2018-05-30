@@ -8,7 +8,6 @@ You can download the [demo data](https://github.com/PacificBiosciences/cDNA_prim
 ***
 
 * <a href="#readsam">Reading SAM files</a>
-* <a href="#getcount">Getting count information from SMRT Analysis (not TOFU) Iso-Seq™ jobs</a>
 * <a href="#comparejunction">Comparing two isoforms</a>
 
 ***
@@ -73,7 +72,7 @@ query_len_dict=query_len_dict)
 
 Test data: <a href="https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/compare_junction_example/test1.gff">test1.gff</a> and <a href="https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/compare_junction_example/test2.gff">test2.gff</a>
 
-This is the underlying API used for the [chaining sample script](https://github.com/PacificBiosciences/cDNA_primer/wiki/tofu-Tutorial-(optional).-Chaining-samples-together). The script compares two spliced isoforms `r1` and `r2` (must be of the same chromosome) and compares the splice junctions of the two and categorizes the match as:
+This is the underlying API used for the [chaining sample script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#chain). The script compares two spliced isoforms `r1` and `r2` (must be of the same chromosome) and compares the splice junctions of the two and categorizes the match as:
 
 * exact --- there is a one-to-one match for each splice junction between `r1` and `r2` 
 * super --- `r1` has more junctions than `r2` but for those that are shared, they agree
