@@ -1,6 +1,6 @@
 Last Updated: 05/30/2018
 
-You can download the [demo data](https://github.com/PacificBiosciences/cDNA_primer/blob/master/pbtranscript-tofu/demo_data/isoseq_webinar_demo.tar.gz) here to try out the following python modules included with TOFU.
+You can download the [demo data](https://github.com/PacificBiosciences/cDNA_primer/blob/master/pbtranscript-tofu/demo_data/isoseq_webinar_demo.tar.gz) here to try out the following Cupcake modules.
 
 **NOTE**: The tutorials use `BioPython`, which can you install using the command `pip install biopython` if you don't already have it. 
 
