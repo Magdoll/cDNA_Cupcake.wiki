@@ -68,9 +68,9 @@ query_len_dict=query_len_dict)
 ## Comparing two isoforms
 
 
-![](https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/compare_junction_example/Screenshot%202015-08-31%2010.37.35.png)
+![](https://github.com/Magdoll/images_public/blob/master/demo_data/compare_junction_screenshot.png)
 
-Test data: <a href="https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/compare_junction_example/test1.gff">test1.gff</a> and <a href="https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/compare_junction_example/test2.gff">test2.gff</a>
+Test data: <a href="https://github.com/Magdoll/images_public/blob/master/demo_data/test1.gff">test1.gff</a> and <a href="https://github.com/Magdoll/images_public/blob/master/demo_data/test2.gff">test2.gff</a>
 
 This is the underlying API used for the [chaining sample script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#chain). The script compares two spliced isoforms `r1` and `r2` (must be of the same chromosome) and compares the splice junctions of the two and categorizes the match as:
 
