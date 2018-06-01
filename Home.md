@@ -76,6 +76,9 @@ See [[Cupcake ToFU: supporting scripts for Iso Seq after clustering step]] for u
 See [[Summarizing and Scrubbing Splice Junctions Across Samples]] for summarizing and scrubbing splice junction from multiple samples.
 
 
-### List of Useful File Convertors 
+## List of Other Useful Tools
+
+
+A list of useful tools that complements Cupcake:
 
 * [gffread/gffcompare](http://ccb.jhu.edu/software/stringtie/gff.shtml): Convert between GFF/GTF, extract sequences. Combine, merge, compare, annotate between different GFFs.
