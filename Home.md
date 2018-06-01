@@ -74,3 +74,8 @@ See [[Sequence Simulation Wiki]] for usage details.
 See [[Cupcake ToFU: supporting scripts for Iso Seq after clustering step]] for usage details.
 
 See [[Summarizing and Scrubbing Splice Junctions Across Samples]] for summarizing and scrubbing splice junction from multiple samples.
+
+
+### List of Useful File Convertors 
+
+* [gffread/gffcompare](http://ccb.jhu.edu/software/stringtie/gff.shtml): Convert between GFF/GTF, extract sequences. Combine, merge, compare, annotate between different GFFs.
