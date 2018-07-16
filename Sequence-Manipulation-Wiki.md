@@ -33,7 +33,7 @@ export PATH=$PATH:<path_to_Cupcake>/sequence
 
 <a name="sumlen"/>
  
-#### Summarize sequence lengths in fasta/fastq files
+### Summarize sequence lengths in fasta/fastq files
 
 Usage:
 ```
@@ -61,7 +61,7 @@ Length Breakdown by kb range:
 
 <a name="convert"/>
 
-#### Convert between fasta and fastq format
+### Convert between fasta and fastq format
 
 Usage:
 ```
