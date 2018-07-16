@@ -1,7 +1,8 @@
-Last Updated: 10/23/2017
+Last Updated: 07/16/2018
 
 ## Python Requirement
-* Biopython
+* Biopython (used by many scripts in this subrepo)
+* [BCBio](https://biopython.org/wiki/GFF_Parsing) (used only by `sam_to_gff3.py`)
 
 ## How to Use this Repo
 
@@ -23,6 +24,9 @@ export PATH=$PATH:<path_to_Cupcake>/sequence
 * <a href="#sumsam"> `summarize_gmap_sam.py`: Summarize SAM file.</a>
 * <a href="#expacc"> `calc_expected_accuracy_from_fastq.py`: Calculate expected accuracy from FASTQ file.</a>
 * <a href="#lq"> `filter_lq_isoforms.py`: Filter LQ isoforms using customized FL count and expected accuracy cutoff.</a>
+* <a href="#sam2bam"> `sam_to_bam.py`: Convert SAM to BAM using [samtools](https://github.com/samtools/samtools).
+* <a href="#sam2gff3"> `sam_to_gff3.py`: Convert SAM to [GFF3](https://uswest.ensembl.org/info/website/upload/gff3.html) format using BioPython and [BCBio](https://biopython.org/wiki/GFF_Parsing) GFF library. 
+
 
 ## Detailed Documentation
 
@@ -221,4 +225,25 @@ Including i10_LQ_sample32f89e|c545/f1p35/10190 into output file (FL: 1, acc: 0.9
 Including i10_LQ_sample32f89e|c550/f1p0/10108 into output file (FL: 1, acc: 0.97).
 Including i11_LQ_sample32f89e|c204/f1p0/11961 into output file (FL: 1, acc: 0.994).
 Including i11_LQ_sample32f89e|c313/f1p0/11313 into output file (FL: 1, acc: 0.989).
+```
+
+
+<a name="sam2bam"/>
+
+#### Convert SAM to BAM 
+
+```
+usage: sam_to_bam.py sam_filename
+```
+
+Uses [samtools](https://github.com/samtools/samtools) to convert SAM to BAM file.
+
+<a name="sam2gff3"/>
+
+#### Convert SAM to GFF3
+
+Convert SAM file to [GFF3](https://uswest.ensembl.org/info/website/upload/gff3.html) format using [BCBio](https://biopython.org/wiki/GFF_Parsing) GFF library. Requires installing BCBio first.
+
+```
+usage: sam_to_gff3.py  [-i INPUT_FASTA]  sam_filename
 ```
