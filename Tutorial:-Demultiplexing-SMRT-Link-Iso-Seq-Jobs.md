@@ -1,12 +1,12 @@
-Last Updated: 06/29/2018
+Last Updated: 08/21/2018
 
-This tutorial is for demultiplexing IsoSeq and IsoSeq2 jobs in SMRT Link 5.1. This script will also work with developers version of [Iso-Seq3 following this tutorial](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/%5BDraft%5D-Installing-and-Running-Iso-Seq-3-through-Conda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
+This tutorial is for demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs in SMRT Link 6.0. This script will also work with developers version of [Iso-Seq3 following this tutorial](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/%5BDraft%5D-Installing-and-Running-Iso-Seq-3-through-Conda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
 
 
 ***
 * <a href="#job">Identifying the Unix path for your SMRT Link job</a>
-* <a href="#noref">Demultiplexing IsoSeq and IsoSeq2 jobs without a reference genome</a>
-* <a href="#mapped">Demultiplexing IsoSeq and IsoSeq2 jobs with a reference genome</a>
+* <a href="#noref">Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs without a reference genome</a>
+* <a href="#mapped">Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs with a reference genome</a>
 ***
 
 
@@ -38,16 +38,16 @@ $ export PATH=$PATH:~/github/cDNA_cupcake/post_isoseq_cluster/
 
 ## Identifying the Unix path for your SMRT Link job
 
-You can find the Unix path for your SMRT Link IsoSeq and IsoSeq2 job by going to the "Analysis Overview" page and copying the "Path" value. In this example, the path is `/pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256`.
+You can find the Unix path for your SMRT Link Iso-Seq 1 or Iso-Seq 3 job by going to the "Analysis Overview" page and copying the "Path" value. In this example, the path is `/pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256`.
 
 
 ![](https://github.com/Magdoll/images_public/blob/master/smrtlink_screenshots/screenshot_smrtlink_isoseq2_for_path.png)
 
 <a name="noref"/>
 
-## Demultiplexing IsoSeq and IsoSeq2 jobs without a reference genome
+## Demultiplexing Iso-Se 1 and Iso-Seq 3 jobs without a reference genome
 
-If you ran SMRT Link "IsoSeq" or "IsoSeq2" without a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each HQ isoform.
+If you ran SMRT Link "Iso-Seq 1" or "Iso-Seq 3" without a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each HQ isoform.
 
 ```
 $ ln -s /pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256 job31256
@@ -65,10 +65,10 @@ i0_HQ_MySample|c38/f9p0/924,0,9
 i0_HQ_MySample|c58/f5p0/798,0,5
 ```
 
-For IsoSeq2 jobs, the `id` format will be slightly different:
+For Iso-Seq 3 jobs, the `id` format will be slightly different:
 ```
 id,primer0,primer1
-HQ_sampleAZxhBguy|cb1063_c22/f3p0/6697,0,3
+transcript/7,0,3
 HQ_sampleAZxhBguy|cb10997_c4/f5p0/1607,0,5
 HQ_sampleAZxhBguy|cb10997_c1/f3p0/1647,3,0
 HQ_sampleAZxhBguy|cb10997_c0/f5p0/1596,5,0
