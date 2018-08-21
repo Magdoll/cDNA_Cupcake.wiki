@@ -1,6 +1,6 @@
 Last Updated: 08/21/2018
 
-This tutorial is for demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs in SMRT Link 6.0. This script will also work with developers version of [Iso-Seq3 following this tutorial](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/%5BDraft%5D-Installing-and-Running-Iso-Seq-3-through-Conda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
+This tutorial is for demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs in SMRT Link 6.0. This script will also work with developers version of [Iso-Seq3 following this tutorial](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/Tutorial:-Installing-and-Running-Iso-Seq-3-using-Conda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
 
 
 ***
