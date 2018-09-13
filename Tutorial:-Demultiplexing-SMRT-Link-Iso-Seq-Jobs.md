@@ -71,11 +71,9 @@ i0_HQ_MySample|c58/f5p0/798,0,5
 For Iso-Seq 3 jobs, the `id` format will be slightly different:
 ```
 id,primer0,primer1
-transcript/7,0,3
-HQ_sampleAZxhBguy|cb10997_c4/f5p0/1607,0,5
-HQ_sampleAZxhBguy|cb10997_c1/f3p0/1647,3,0
-HQ_sampleAZxhBguy|cb10997_c0/f5p0/1596,5,0
-HQ_sampleAZxhBguy|cb10361_c5/f6p0/2158,0,6
+transcript/1,0,3
+transcript/4,10,3
+tanscript/11,3,5
 ```
 
 ### Providing files directly instead of job dir
