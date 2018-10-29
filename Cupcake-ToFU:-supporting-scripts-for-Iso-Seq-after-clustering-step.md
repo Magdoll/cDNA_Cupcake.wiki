@@ -390,16 +390,16 @@ usage: chain_samples.py [-h] [--fuzzy_junction FUZZY_JUNCTION]
                         {norm_fl,norm_nfl,norm_nfl_amb,count_fl,count_nfl,count_nfl_amb}
 ```
 
-where `--fuzzy_junction` is the maximum number of base differences allowed in junction sites to still be chained together (default is 5 bp). `--allow_5merge` will chain a truncated 5' isoform in sample A with a longer, compatible isoform in sample B.
+where `--fuzzy_junction` is the maximum number of base differences allowed in junction sites to still be chained together (default is 5 bp). `--dun-merge-5-shorter` will chain a truncated 5' isoform in sample A with a longer, compatible isoform in sample B.
 
 Try running the test data with two sets of params to see the difference:
 
 ```
-## case 1: treat 5' truncated isoforms as different
+## case 1: treat 5' truncated isoforms as same
 chain_samples.py sample.config norm_nfl
 
-## case 2: treat 5' truncated isoforms as same
-chain_samples.py sample.config norm_nfl --allow_5merge
+## case 2: treat 5' truncated isoforms as different
+chain_samples.py sample.config norm_nfl --dun-merge-5-shorter
 ```
 
 The first command will generate a (chained) set of 3 isoforms. The latter will generate 2. This is because `PB.2.1` in sample A is a truncated form of `PB.2.1` in sample B.
