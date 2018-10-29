@@ -1,4 +1,4 @@
-Last Updated: 08/21/2018
+Last Updated: 10/29/2018
 
 DISCLAIMER: ALL CODE AND TUTORIAL IN THIS REPOSITORY IS DEVELOPER WORK AND NOT PACBIO OFFICIAL SOFTWARE. UPDATES AND CHANGES CAN HAPPEN ANYTIME. USE AT YOUR OWN RISK.
 
@@ -10,6 +10,7 @@ This tutorial is for demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs in SMRT Link 6.
 * <a href="#job">Identifying the Unix path for your SMRT Link job</a>
 * <a href="#noref">Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs without a reference genome</a>
 * <a href="#mapped">Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs with a reference genome</a>
+* <a href="#demux">Creating demultiplexed GFF and FASTA/FASTQ files after demultiplexing</a>
 ***
 
 
@@ -160,3 +161,54 @@ Or download through SMRT Link web page:
 ![](https://github.com/Magdoll/images_public/blob/master/smrtlink_screenshots/screenshot_smrtlink_download_mapped.png)
 
 **NOTE:** We've noticed that if you directly click on the "Primer Info" link it results in corrupted files. We suggest instead either copying from the unix path, or right click on the link and choose "Open Link In New Tab". You can also use `wget` which will download the whole file (which is often 100MB+) successfully.
+
+
+<a name="demux"/>
+
+## Creating demultiplexed GFF and FASTA/FASTQ files after demultiplexing
+
+After you have a demultiplexed FL count file, you can create a demultiplexed GFF (and optionally, FASTA or FASTQ) files for each barcode group.
+
+You can use `demux_by_barcode_groups.py`, providing a mapped SAM file (if you don't already have it, you can always run minimap2 or GMAP to create one), the demux FL count file you obtained from running the demux scripts above, and list of tuples (surrounded by double quote) to indicate the grouping of each barcode.
+
+```
+usage: demux_by_barcode_groups.py [-h] [--pooled_fastx POOLED_FASTX]
+                                  pooled_sam demux_count_file output_prefix
+                                  outgroup_dict
+```
+
+For example, using the following, each barcode is separated into a different output:
+
+```
+python demux_by_barcode_groups.py --pooled_fastx mapped.fastq mapped.fastq.sam mapped_fl_count.txt output_demux 
+"('primer0','primer0'),('primer1','primer1'),('primer2','primer2'),('primer3','primer3')"
+```
+
+From this we will get output:
+
+```
+output_demux_primer0_only.gff
+output_demux_primer0_only.fastq
+output_demux_primer1_only.gff
+output_demux_primer1_only.fastq
+output_demux_primer2_only.gff
+output_demux_primer2_only.fastq
+output_demux_primer3_only.gff
+output_demux_primer3_only.fastq
+```
+
+Alternatively, say primer0 and primer1 is actually two samples from the same condition, and primer2 and primer3 belongs to another condition. We can run:
+
+```
+python demux_by_barcode_groups.py --pooled_fastx mapped.fastq mapped.fastq.sam mapped_fl_count.txt output_demux 
+"('primer0','ConditionA'),('primer1','ConditionA'),('primer2','ConditionB'),('primer3','ConditionB')"
+```
+
+From this we will get output:
+
+```
+output_demux_ConditionA_only.gff
+output_demux_ConditionA_only.fastq
+output_demux_ConditionB_only.gff
+output_demux_ConditionB_only.fastq
+```
