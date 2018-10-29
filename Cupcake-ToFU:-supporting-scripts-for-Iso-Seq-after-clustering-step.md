@@ -402,7 +402,7 @@ chain_samples.py sample.config norm_nfl
 chain_samples.py sample.config norm_nfl --dun-merge-5-shorter
 ```
 
-The first command will generate a (chained) set of 3 isoforms. The latter will generate 2. This is because `PB.2.1` in sample A is a truncated form of `PB.2.1` in sample B.
+The first command will generate a (chained) set of 2 isoforms. The latter will generate 3. This is because `PB.2.1` in sample A is a truncated form of `PB.2.1` in sample B.
 
 <a name="itchain"/>
 
