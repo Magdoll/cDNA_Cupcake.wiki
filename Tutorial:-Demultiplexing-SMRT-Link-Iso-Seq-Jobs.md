@@ -49,7 +49,7 @@ You can find the Unix path for your SMRT Link Iso-Seq 1 or Iso-Seq 3 job by goin
 
 <a name="noref"/>
 
-## Demultiplexing Iso-Se 1 and Iso-Seq 3 jobs without a reference genome
+## Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs without a reference genome
 
 If you ran SMRT Link "Iso-Seq 1" or "Iso-Seq 3" without a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each HQ isoform.
 
