@@ -68,10 +68,10 @@ i0_HQ_MySample|c58/f5p0/798,0,5
 
 For Iso-Seq 3 jobs, the `id` format will be slightly different:
 ```
-id,primer0,primer1
-transcript/1,0,3
-transcript/4,10,3
-tanscript/11,3,5
+id,Clontech_5p--barcode1_3p,Clontech_5p--barcode2_3p
+MyRun_HQ_transcript/1,0,3
+MyRun_HQ_transcript/4,10,3
+MyRun_HQ_transcript/11,3,5
 ```
 
 ### Providing files directly instead of job dir
@@ -85,16 +85,12 @@ $ python demux_isoseq_no_genome.py --hq_fastq hq_isoforms.fastq \
     -o job31256.mapped_fl_count.txt
 ```
 
-You can either directly identify and symbolically link the files from the unix path:
+For Iso-Seq 1, you can directly identify and symbolically link the files from the unix path. 
+
 ```
 ## For IsoSeq1 jobs
 $ ln -s <jobdir>/tasks/pbtranscript.tasks.combine_cluster_bins-0/hq_isoforms.fastq hq_isoforms.fastq
 $ ln -s <jobdir>/tasks/pbtranscript.tasks.combine_cluster_bins-0/cluster_report.csv cluster_report.csv
-$ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
-
-## For IsoSeq2 jobs
-$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.collect_polish-0/all_arrowed_hq.fastq hq_isoforms.fastq
-$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.collect_polish-0/report.csv cluster_report.csv
 $ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
 ```
 
@@ -103,12 +99,13 @@ Or download through SMRT Link web page:
 
 **NOTE:** We've noticed that if you directly click on the "Primer Info" link it results in corrupted files. We suggest instead either copying from the unix path, or right click on the link and choose "Open Link In New Tab". You can also use `wget` which will download the whole file (which is often 100MB+) successfully.
 
+
 <a name="mapped"/>
 
-## Demultiplexing IsoSeq and IsoSeq2 jobs with a reference genome
+## Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs with a reference genome
 
 
-If you ran SMRT Link "IsoSeq" or "IsoSeq2" with a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each mapped, unique, isoform. Each isoform will have the ID format `PB.X.Y`.
+If you ran SMRT Link "Iso-Seq 1" or "Iso-Seq 3" with a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each mapped, unique, isoform. Each isoform will have the ID format `PB.X.Y`.
 
 ```
 $ ln -s /pbi/dept/secondary/siv/smrtlink/smrtlink-alpha/smrtsuite_170220/userdata/jobs_root/031/031256 job31256
@@ -119,7 +116,7 @@ The associated mapped isoform will be symbolically linked to the current directo
 
 The output will look like:
 ```
-id,primer0,primer1
+id,Clontech_5p--barcode1_3p,Clontech_5p--barcode2_3p
 PB.1.2,0,35
 PB.2.4,3,1
 PB.2.2,0,5
@@ -139,18 +136,12 @@ $ python demux_isoseq_with_genome.py --mapped_fastq mapped.fastq \
     -o job31256.mapped_fl_count.txt
 ```
 
-You can either directly identify and symbolically link the files from the unix path:
+For Iso-Seq 1, you can directly identify and symbolically link the files from the unix path:
 ```
 ## For IsoSeq1 with mapping jobs
 $ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.gff mapped.gff
 $ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.fastq mapped.fastq
 $ ln -s <jobdir>/tasks/pbtranscript.tasks.post_mapping_to_genome-0/output_mapped.no5merge.collapsed.read_stat.txt mapped.read_stat.txt
-$ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
-
-## For IsoSeq2 with mapping jobs
-$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.post_mapping_to_genome-0/output_mapped.gff mapped.gff
-$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.post_mapping_to_genome-0/output_mapped.fastq mapped.fastq
-$ ln -s <jobdir>/tasks/pbtranscript2tools.tasks.post_mapping_to_genome-0/output_mapped.no5merge.collapsed.read_stat.txt mapped.read_stat.txt
 $ ln -s <jobdir>/tasks/pbcoretools.tasks.gather_csv-1/file.csv classify_report.csv
 ```
 
@@ -178,27 +169,27 @@ For example, using the following, each barcode is separated into a different out
 
 ```
 python demux_by_barcode_groups.py --pooled_fastx mapped.fastq mapped.fastq.sam mapped_fl_count.txt output_demux 
-"('primer0','primer0'),('primer1','primer1'),('primer2','primer2'),('primer3','primer3')"
+"('Clontech_5p--barcode1_3p','barcode1'),('Clontech_5p--barcode2_3p','barcode2'),('Clontech_5p--barcode3_3p','barcode3'),('Clontech_5p--barcode4_3p','barcode4')"
 ```
 
 From this we will get output:
 
 ```
-output_demux_primer0_only.gff
-output_demux_primer0_only.fastq
-output_demux_primer1_only.gff
-output_demux_primer1_only.fastq
-output_demux_primer2_only.gff
-output_demux_primer2_only.fastq
-output_demux_primer3_only.gff
-output_demux_primer3_only.fastq
+output_demux_barcode1_only.gff
+output_demux_barcode1_only.fastq
+output_demux_barcode2_only.gff
+output_demux_barcode2_only.fastq
+output_demux_barcode3_only.gff
+output_demux_barcode3_only.fastq
+output_demux_barcode4_only.gff
+output_demux_barcode4_only.fastq
 ```
 
-Alternatively, say primer0 and primer1 is actually two samples from the same condition, and primer2 and primer3 belongs to another condition. We can run:
+Alternatively, say barcode 1 and 2 are actually two samples from the same condition, and barcode 3 and 4 belongs to another condition. We can run:
 
 ```
 python demux_by_barcode_groups.py --pooled_fastx mapped.fastq mapped.fastq.sam mapped_fl_count.txt output_demux 
-"('primer0','ConditionA'),('primer1','ConditionA'),('primer2','ConditionB'),('primer3','ConditionB')"
+"('Clontech_5p--barcode1_3p','ConditionA'),('Clontech_5p--barcode2_3p','ConditionA'),('Clontech_5p--barcode3_3p','ConditionB'),('Clontech_5p--barcode4_3p','ConditionB')"
 ```
 
 From this we will get output:
