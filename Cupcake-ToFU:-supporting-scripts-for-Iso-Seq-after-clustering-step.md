@@ -1,4 +1,4 @@
-Last Updated: 12/18/2017
+Last Updated: 10/29/2018
 
 
 * <a href="#what">What is Cupcake ToFU?</a>
@@ -385,7 +385,7 @@ In each sample `<path>`, the script expects the following three files to exist: 
 Full usage is:
 ```
 usage: chain_samples.py [-h] [--fuzzy_junction FUZZY_JUNCTION]
-                        [--allow_5merge]
+                        [--dun-merge-5-shorter]
                         config_file
                         {norm_fl,norm_nfl,norm_nfl_amb,count_fl,count_nfl,count_nfl_amb}
 ```
