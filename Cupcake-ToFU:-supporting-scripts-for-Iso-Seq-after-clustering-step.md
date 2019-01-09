@@ -29,16 +29,12 @@ Using Cupcake ToFU scripts:
 
 Cupcake ToFU is a set of supporting scripts for processing Iso-Seq data that have gone through the CCS -> classify -> cluster process. The expected input is HQ (high-quality) isoform sequences, usually with the filename `hq_isoforms.fastq` or `all_quivered.hq.fastq`.
 
-Cupcake ToFU is not Iso-Seq! If you have raw movie files and need access to Iso-Seq, please refer to the [Iso-Seq SA3 wiki](https://github.com/Magdoll/IsoSeq_SA3).
+Cupcake ToFU is not Iso-Seq! If you have raw movie files and need access to Iso-Seq, please refer to the [Iso-Seq SA3 wiki](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki).
 
 
 ### Do you need SMRTAnalysis/SMRTLink to run Cupcake ToFU?
 
 No! Cupcake ToFU is not Iso-Seq. It is a set of downstream supporting scripts. You will need to compile and install it, but it only requires other scripts in the same repository and BioPython.
-
-#### How is Cupcake ToFU different from the scripts provided in the old [cDNA_primer](https://github.com/pacificbiosciences/cDNA_primer) repo?
-
-The old [cDNA_primer](https://github.com/pacificbiosciences/cDNA_primer) was designed to work for data coming out of SMRTAnalysis 2.x (SMRTPortal, RS2 data) and is no longer being actively developed. This new set of scripts is designed to work for data coming out of SMRTAnalysis 3.x+ (SMRTLink, Sequel or RS2 P6-C4 data that have been converted to BAM). It is currently in active development.
 
 #### What does Cupcake ToFU scripts do?
 
@@ -48,7 +44,7 @@ Understand that, after running through the Iso-Seq pipeline, you should now have
 * Supported by 2 or more FL reads (unless you changed the default or are using older versions).
 
 But it is possible that **some sequences represent identical/redundant isoforms**, so the number of sequences in `hq_isoforms.fastq` is not necessarily an accurate estimate of the number of unique isoforms. There are two main reasons for this:
-* Clustering algorithm (ICE) tradeoff between sensitivity and specificity. 
+* Clustering algorithm tradeoff between sensitivity and specificity. 
 * Natural 5' degradation in RNA. 
 
 So, the recommended next steps are:
