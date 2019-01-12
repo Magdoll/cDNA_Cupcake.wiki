@@ -24,7 +24,7 @@ The following tools are required to run Iso-Phase.
 
 ## Install Iso-Phase
 
-Follow the [install steps](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for installing Cupcake tofu. I will be using the Anaconda environment for the remainder of this tutorial.
+Follow the [install steps](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for installing Cupcake. I will be using the Anaconda environment for the remainder of this tutorial.
 
 ```
 # activate anaconda environment, here I assume it's called anaCogent
@@ -55,7 +55,7 @@ This is the full-length (CCS/HiFi) reads. It must be in fastq format.
 When you run Iso-Seq 3 through either [Bioconda](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/Tutorial:-Installing-and-Running-Iso-Seq-3-using-Conda) or [SMRT Link](http://pacb.com/software), it will generate the full-length, non-concatemer read file, usually with the filename `unpolished.flnc.bam`. This BAM file can be converted to FASTQ using:
 
 ```
-bamtools convert -format fastq -in unpolished.flnc.bam > flnc.fastq`
+bamtools convert -format fastq -in unpolished.flnc.bam > flnc.fastq
 ```
 
 **NOTE: By default, Iso-Seq 3 is run with CCS QV=OFF! Hence, all QVs will be 0. In order to run Iso-Phase, you must run CCS with QV=ON!**
@@ -86,12 +86,12 @@ The association file must have at least two fields, `id` and `pbid` where `id` i
 For example:
 ```
 id      length  is_fl   stat    pbid
-m54033_171101_101105/52102116/ccs       4369    Y       unique  PB.7393.2
-m54033_171101_101105/15073981/ccs       4468    Y       unique  PB.7393.2
-m54033_171101_035054/42533716/ccs       4392    Y       unique  PB.7393.2
-m54033_171101_101105/21889610/ccs       4374    Y       unique  PB.7393.2
-m54033_171101_101105/6422907/ccs        4366    Y       unique  PB.7393.2
-m54033_171101_035054/15860654/ccs       4426    Y       unique  PB.7393.2
+m54033_171101_101105/52102116/ccs       4369    Y       unique  PB.1.1
+m54033_171101_101105/15073981/ccs       4468    Y       unique  PB.1.1
+m54033_171101_035054/42533716/ccs       4392    Y       unique  PB.1.1
+m54033_171101_101105/21889610/ccs       4374    Y       unique  PB.1.2
+m54033_171101_101105/6422907/ccs        4366    Y       unique  PB.1.2
+m54033_171101_035054/15860654/ccs       4426    Y       unique  PB.1.2
 ```
 
 <a name="run"/>
