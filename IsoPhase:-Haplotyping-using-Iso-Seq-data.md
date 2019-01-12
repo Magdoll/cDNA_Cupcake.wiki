@@ -3,10 +3,10 @@ Last Updated: 01/12/2019
 ***
 
 1. <a href="#pre">Prerequisite</a>
-2. <a href="#install">Install Iso-Phase</a>
+2. <a href="#install">Install IsoPhase</a>
 3. <a href="#need">What you will need for phasing</a>
-4. <a href="#run">Running Iso-Phase</a>
-5. <a href="#out">Summarizing Iso-Phase output</a>
+4. <a href="#run">Running IsoPhase</a>
+5. <a href="#out">Summarizing IsoPhase output</a>
 
 ***
 
@@ -14,7 +14,7 @@ Last Updated: 01/12/2019
 
 ## Prerequisite
 
-The following tools are required to run Iso-Phase.
+The following tools are required to run IsoPhase.
 
 1. [minimap2](https://github.com/lh3/minimap2)
 2. samtools
@@ -22,7 +22,7 @@ The following tools are required to run Iso-Phase.
 
 <a name="install"/>
 
-## Install Iso-Phase
+## Install IsoPhase
 
 Follow the [install steps](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for installing Cupcake. I will be using the Anaconda environment for the remainder of this tutorial.
 
@@ -58,7 +58,7 @@ When you run Iso-Seq 3 through either [Bioconda](https://github.com/PacificBiosc
 bamtools convert -format fastq -in unpolished.flnc.bam > flnc.fastq
 ```
 
-**NOTE: By default, Iso-Seq 3 is run with CCS QV=OFF! Hence, all QVs will be 0. In order to run Iso-Phase, you must run CCS with QV=ON!**
+**NOTE: By default, Iso-Seq 3 is run with CCS QV=OFF! Hence, all QVs will be 0. In order to run IsoPhase, you must run CCS with QV=ON!**
 
 #### Annotation GFF file
 
@@ -76,7 +76,7 @@ chr1     PacBio  exon    229163  229394  .       -       .       gene_id "PB.1";
 chr1     PacBio  exon    232706  232874  .       -       .       gene_id "PB.1"; transcript_id "PB.1.2";
 ```
 
-Here, `PB.1.1` and `PB.1.2` are two isoforms of the same gene (`PB.1`). It is important to know which isoforms belong to the same genes since Iso-Phase combines all FL reads from the same gene for SNP calling and phasing.
+Here, `PB.1.1` and `PB.1.2` are two isoforms of the same gene (`PB.1`). It is important to know which isoforms belong to the same genes since IsoPhase combines all FL reads from the same gene for SNP calling and phasing.
 
 
 #### Association file linking FL reads to isoforms
@@ -96,11 +96,11 @@ m54033_171101_035054/15860654/ccs       4426    Y       unique  PB.1.2
 
 <a name="run"/>
 
-## Running Iso-Phase
+## Running IsoPhase
 
 ### Selecting gene loci with sufficient coverage for phasing
 
-**NOTE: Iso-Phase currently only calls substitution SNPs. It also will only call SNPs at positions with > 40-fold coverage.**
+**NOTE: IsoPhase currently only calls substitution SNPs. It also will only call SNPs at positions with > 40-fold coverage.**
 
 First we will generate a `by_loci` directory where each `by_loci/PB.X_sizeN` contains information about the locus `PB.X` and `N` is the number of full-length reads associated with transcript isoforms `PB.X.Y`.
 
@@ -129,7 +129,7 @@ python <path_to>/cDNA_Cupcake/phasing/utils/select_loci_to_phase.py \
    -c 40
 ```
 
-### Generate and run Iso-Phase commands 
+### Generate and run IsoPhase commands 
 
 We first modify the template bash script `run_phasing_in_dir.sh` by making a local copy and editing it.
 
@@ -138,7 +138,7 @@ cp <path_to>/cDNA_Cupcake/phasing/utils/run_phasing_in_dir.sh .
 ```
 
 Change `PLOIDY` to suit your data. `PLODIY=2` means diploid and `PLOIDY=4` means tetraploid, for example.
-`MIN_BQ` is the minimum QV used by Iso-Phase for SNP calling.
+`MIN_BQ` is the minimum QV used by IsoPhase for SNP calling.
 
 ```
 PLOIDY=2
@@ -175,7 +175,7 @@ You can split up `cmd2` into chunks to run each of them in parallel.
 
 <a name="out"/>
 
-## Summarizing Iso-Phase output
+## Summarizing IsoPhase output
 
 The two VCF output files in each subdirectory are:
 
