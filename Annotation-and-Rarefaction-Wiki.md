@@ -60,17 +60,36 @@ Requirement: You must have run Iso-Seq cluster and post-processed it with the co
 
 The subsampling will always be done using the number of full-length (FL) reads associated with each isoform. Therefore, the abundance file must contain the field `count_fl`. 
 
+
 To prepare the file to run subsampling, use the command below:
+
+```
+usage: Make subsample-ready file from ToFU/Iso-Seq collapsed output
+       [-i INPUT_PREFIX] [-o OUTPUT_FILENAME] [-m1 MATCHANNOT_PARSED]
+       [-m2 SQANTI_CLASS] [--include_single_exons]
+```
+
+For example:
 ```
 make_file_for_subsampling_from_collapsed.py -i test -o test.for_subsampling.txt
 ```
 
-It will automatically look for `test.abundance.txt` and `test.rep.fq`, so make sure the two files exist.
+By default, single exons are excluded. If you want to include it, use `--include_single_exons`.
+
+It will automatically look for `test.gff`, `test.abundance.txt` and `test.rep.fq`, so make sure the three files exist.
 
 In addition, the script can also add on the matchAnnot parsed result, should you want to subsample based on the number of known isoforms/genes. 
 
 ```
-make_file_for_subsampling_from_collapsed.py -i test -o test.for_submsampling.txt -m test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt
+make_file_for_subsampling_from_collapsed.py -i test -o test.for_subsampling.txt \
+   -m1 test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt
+```
+
+Or if you have run SQANTI/SQANTI2 and want to use the classified gene/isoform annotation:
+
+```
+make_file_for_subsampling_from_collapsed.py -i test -o test.for_subsampling.txt 
+   -m2 test.rep.fq.classification.txt
 ```
 
 The output [test.for_subsampling.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.for_submsampling.txt) will look like this:
