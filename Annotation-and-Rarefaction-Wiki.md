@@ -1,4 +1,4 @@
-Last Updated: 09/02/2016
+Last Updated: 01/19/2019
 
 ## Python Requirement
 
@@ -62,10 +62,10 @@ The subsampling will always be done using the number of full-length (FL) reads a
 
 To prepare the file to run subsampling, use the command below:
 ```
-make_file_for_subsampling_from_collapsed.py -i test -o test.for_submsampling.txt
+make_file_for_subsampling_from_collapsed.py -i test -o test.for_subsampling.txt
 ```
 
-It will automatically look for `test.abundance.txt and `test.rep.fq`, so make sure the two files exist.
+It will automatically look for `test.abundance.txt` and `test.rep.fq`, so make sure the two files exist.
 
 In addition, the script can also add on the matchAnnot parsed result, should you want to subsample based on the number of known isoforms/genes. 
 
