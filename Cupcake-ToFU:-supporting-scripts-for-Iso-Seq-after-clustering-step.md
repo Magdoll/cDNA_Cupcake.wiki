@@ -49,7 +49,7 @@ But it is possible that **some sequences represent identical/redundant isoforms*
 
 So, the recommended next steps are:
 
-1. <a href="https://github.com/PacificBiosciences/cDNA_primer/wiki/Aligner-tutorial:-GMAP,-STAR,-BLAT,-and-BLASR">Map isoforms to reference genome using GMAP or STAR</a>
+1. <a href="https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT">Best practice for aligning Iso Seq to reference genome: minimap2, GMAP, STAR, BLAT</a>
 2. <a href="#collapse">Collapse identical isoforms to obtain final set of unique, full-length, high-quality isoforms</a>
 3. <a href="#filtercount">Obtain associated count information for each unique isoform</a>
 4. [Robust ORF prediction using ANGEL](https://github.com/PacificBiosciences/ANGEL)
@@ -105,11 +105,11 @@ usage: collapse_isoforms_by_sam.py [-h] [--input INPUT] [--fq] -s SAM -o
 
 Test data is available in the [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) subdirectory. The input we will need is [hq_isoforms.fastq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq), which is the output from running Iso-Seq. 
 
-I've already provided the aligned, sorted sam file [hq_isoforms.fastq.sorted.sam](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq.sorted.sam), but in case you want to try it for yourself, the GMAP command is:
+I've already provided the aligned, sorted sam file [hq_isoforms.fastq.sorted.sam](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq.sorted.sam), but in case you want to try it for yourself, the minimap2 command is:
 
 ```
-gmap -D <gmap_db_location> -d hg38 -f samse -n 0 -t 12 \
-   -z sense_force hq_isoforms.fastq > hq_isoforms.fastq.sam
+minimap2 -ax splice -t 30 -uf --secondary=no -C5 \
+   hg38.fa hq_isoforms.fastq > hq_isoforms.fastq.sam
 
 sort -k 3,3 -k 4,4n hq_isoforms.fastq.sam > hq_isoforms.fastq.sorted.sam
 ```
@@ -122,7 +122,7 @@ collapse_isoforms_by_sam.py --input hq_isoforms.fastq --fq \
 
 The output files are [test.collapsed.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.gff), [test.collapsed.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.rep.fq), and [test.collapsed.group.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.group.txt). 
 
-There's also [test.ignored_ids.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.ignored_ids.txt), which shows us which sequences were ignored because they were unmapped by GMAP, have too low coverage (you can change cutoff using `-c` option, default is 0.99), too low identity (`-i` option, default is 0.85). 
+There's also [test.ignored_ids.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.ignored_ids.txt), which shows us which sequences were ignored because they were unmapped or have too low coverage (you can change cutoff using `-c` option, default is 0.99), too low identity (`-i` option, default is 0.85). 
 
 We can also look at [test.group.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.group.txt) to see how much collapse/merging of identical isoforms there is. For example,
 
@@ -490,16 +490,16 @@ The thresholds (5% mapping, 99% total mapping, 10 kb apart) are rather **ad hoc*
 
 #### Example Usage
 
-If you don't already have a GMAP SAM alignment, create one using the following commands:
+If you don't already have a SAM alignment, create one using the following commands:
 
 ```
-gmap -D <gmap_db_location> -d hg38 -f samse -n 0 -t 12 \
-   -z sense_force hq_isoforms.fastq > hq_isoforms.fastq.sam
+minimap2 -ax splice -t 30 -uf --secondary=no -C5 \
+   hg38.fa hq_isoforms.fastq > hq_isoforms.fastq.sam
 
 sort -k 3,3 -k 4,4n hq_isoforms.fastq.sam > hq_isoforms.fastq.sorted.sam
 ```
 
-**IMPORTANT**: You MUST RUN GMAP with the `-n 0` option!!!!!! You cannot use `n` with other numbers, because that will create multiple alignments even when they are not chimeric. If you have already run GMAP once with a different `n`, please re-run it again with `-n 0`.
+**IMPORTANT**: You MUST RUN minimap2 with the `--secondary=no` so there are no secondary alignments! 
 
 Next run `fusion_finder.py`:
 
