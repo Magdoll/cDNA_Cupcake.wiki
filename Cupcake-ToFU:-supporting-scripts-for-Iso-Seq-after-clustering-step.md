@@ -131,13 +131,13 @@ PB.11.1	i1_HQ_sample2fa9d6|c14115/f2p0/1786,i1_HQ_sample2fa9d6|c63/f4p1/1764,i1_
 PB.11.2	i0_HQ_sample2fa9d6|c17773/f3p1/678,i0_HQ_sample2fa9d6|c17662/f2p0/783
 ```
 
-shows that the unique isoform `PB.11.1 collapsed 17 identical isoforms (it would be nice if ICE could generate less redundancy than this! I'm working on it...), while `PB.11.2` collapsed two identical isoforms.
+shows that the unique isoform `PB.11.1` collapsed 17 identical isoforms, while `PB.11.2` collapsed two identical isoforms.
 
 We can verify this redundancy and subsequent collapse by visualizing the uncollapsed input (`hq_isoforms.fastq.bam`) and collapse output (`test.collapsed.gff`) through IGV:
 
 <a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png)</a>
 
-By the way, the naming system for the post-collapse isoform is `PB.<loci_index>.<isoform_index>`. Each loci consists of a strand-specific locus with isoforms that overlap by at least 1 bp. So `PB.11.1` and `PB.11.2` means this loci has two isoforms. 
+The naming system for the post-collapse isoform is `PB.<loci_index>.<isoform_index>`. Each locus consists of a strand-specific locus with isoforms that overlap by at least 1 bp. So `PB.11.1` and `PB.11.2` means this locus has two isoforms. 
 
 <a name="collapse1"/>
 
