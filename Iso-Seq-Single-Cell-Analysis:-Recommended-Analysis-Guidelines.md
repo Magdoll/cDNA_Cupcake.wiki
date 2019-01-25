@@ -256,3 +256,5 @@ python <path_to>/cDNA_Cupcake/singlecell/UMI_BC_error_correct.py \
 ```
 
 This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file.
+
+At this point, the output `my_output.trimmed.annotated.corrected.csv` can be imported into tools like R for manipulation. Happy analyzing!
