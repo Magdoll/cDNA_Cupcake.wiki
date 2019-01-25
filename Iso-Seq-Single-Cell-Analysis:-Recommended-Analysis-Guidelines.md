@@ -16,7 +16,7 @@ Last Updated: 01/25/2019
 
 If you have SMRTAnalysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam and pbcore through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
-The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell] subdirectory (https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and does not require installation. You can execute the scripts directly.
+The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell subdirectory](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and does not require installation. You can execute the scripts directly.
 
 Here is an example of installing BioPython, pysam and pbcore through BioConda then downloading cDNA_Cupcake.
 
@@ -45,4 +45,17 @@ For this tutorial, we will assume that the UMIs and cell barcodes (BCs) are on t
 
 
 ![single_cell_workflow](https://github.com/Magdoll/images_public/blob/master/github_isoseq3_wiki_figures/single_cell_tutorial_fig1.png)
+
+
+
+### 1. Generate CCS Reads
+
+Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). The suggested parameters are:
+
+* Minimum Number of Passes  = 1
+* Minimum Predicted Accuracy  = 0.8
+* Minimum Subread Length = 50
+* Maximum Subread Length = 21000
+* Polish CCS = ON
+* Emit individual QVs = ON
 
