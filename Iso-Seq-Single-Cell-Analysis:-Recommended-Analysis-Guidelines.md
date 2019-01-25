@@ -59,3 +59,18 @@ Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through
 * Polish CCS = ON
 * Emit individual QVs = ON
 
+The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS bams can be combined into a single ConsensusReadSet dataset.
+
+
+### 2. Detect and Remove 5' and 3' Primers
+
+We will use the [lima tool](https://github.com/PacificBiosciences/barcoding) to remove the 5' and 3' cDNA primers. 
+
+Note that the primers must contain both the primers and potential 5' overhang. For example, for the Clontech SMARTer cDNA kit, the 5' overhang is `ATGGG` and should be included as part of the primer sequence. See below:
+
+```
+>5p
+AAGCAGTGGTATCAACGCAGAGTGAATGGG
+>3p
+GTACTCTGCGTTGATACCACTGCTT
+```
