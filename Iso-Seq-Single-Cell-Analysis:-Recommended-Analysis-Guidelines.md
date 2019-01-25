@@ -11,6 +11,9 @@ Last Updated: 01/25/2019
 * <a href="#refine">4. Remove polyA tail and artificial concatemers</a>
 * <a href="#align">5. Align to Genome</a>
 * <a href="#collapse">6. Collapse into Unique Transcripts</a>
+* <a href="#sqanti">7. Compare against Annotation</a>
+* <a href="#filter">8. Filter artifacts</a>
+* <a href="#collate"></a>
 
 ***
 
@@ -198,4 +201,20 @@ To run SQANTI, you must provide a GTF annotation and a reference genome fasta.
 python sqanti_qc2.py -t 30 flnc.5merge.collapsed.rep.fa \
     gencode.v28.annotation.gtf hg38.fa
 ```
+
+The output from SQANTI/SQANTI2 are `flnc.5merge.collapsed.rep_classification.txt`, `flnc.5merge.collapsed.rep_junctions.txt`, and a PDF file `flnc.5merge.collapsed.rep_sqanti_report.pdf`.
+
+
+<a name="filter"/>
+
+### 8. Filter artifacts
+
+This step is optional, but I recommend using SQANTI/SQANTI2 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mis-mapping to non-canonical junctions.
+
+```
+python sqanti_filter2.py \
+     flnc.5merge.collapsed.rep_classification.txt \
+     flnc.5merge.collapsed.rep.renamed.fasta 
+```
+
 
