@@ -13,7 +13,7 @@ Last Updated: 01/25/2019
 * <a href="#collapse">6. Collapse into Unique Transcripts</a>
 * <a href="#sqanti">7. Compare against Annotation</a>
 * <a href="#filter">8. Filter artifacts</a>
-* <a href="#collate"></a>
+* <a href="#collate">9. Process into CSV report and UMI/BC error correction</a>
 
 ***
 
@@ -217,4 +217,42 @@ python sqanti_filter2.py \
      flnc.5merge.collapsed.rep.renamed.fasta 
 ```
 
+The output filtered fasta file is `flnc.5merge.collapsed.rep_classification.filtered_lite.fasta`, which we can run through SQANTI/SQANTI2 again to generate an annotation report:
 
+```
+python sqanti_qc2.py -t 30 \
+     flnc.5merge.collapsed.rep_classification.filtered_lite.fasta \ 
+     gencode.v28.annotation.gtf hg38.fa
+```
+
+<a name="collate"/>
+
+### 9. Process into CSV report and UMI/BC error correction
+
+We will now use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI/SQANTI2's output.
+
+```
+python <path_to>/cDNA_Cupcake/singlecell/collate_FLNC_gene_info.py \
+       flnc.5merge.collapsed.group.txt \
+       my_output.trimmed.csv \
+       flnc.5merge.collapsed.rep_classification.filtered_lite_classification.txt \
+       my_output.trimmed.annotated.csv
+```
+
+Here is an example output CSV:
+```
+id      pbid    transcript      gene    category        ontarget        UMI     BC
+m54119_190116_222551/32703269/ccs PB.19948.2 ENST00000614502.4 PDLIM2 full-splice_match NA TGAACCCG TGTAATGTGGGG
+m54119_190116_222551/71304002/ccs PB.21392.2 ENST00000497825.5 RPL12 full-splice_match NA GCCTTACC GCTCAAAGGCGT
+m54119_190116_222551/57868370/ccs PB.3342.5 ENST00000301935.9 UBXN1 full-splice_match NA TATGTTAA TACGTATTCCTC
+```
+
+You can then optionally apply a simple error correction to the UMIs and BCs:
+
+```
+python <path_to>/cDNA_Cupcake/singlecell/UMI_BC_error_correct.py \
+        my_output.trimmed.annotated.csv \
+        my_output.trimmed.annotated.corrected.csv
+```
+
+This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file.
