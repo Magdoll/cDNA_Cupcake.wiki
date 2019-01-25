@@ -8,14 +8,34 @@ Last Updated: 01/25/2019
 ## Prerequisite
 
 * BioPython
+* bamtools
 * pysam
 * PacBio's pbcore libary (from [SMRTAnalysis](https://www.pacb.com/software) or through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda))
 * cDNA_Cupcake (this repository)
 
 
-If you have SMRTAnalysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using BioConda to install pysam and pbcore through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
+If you have SMRTAnalysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam and pbcore through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
-The Cupcake scripts for single cell are all in [singlecell](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and does not require installation. You can execute the scripts directly.
+The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell] subdirectory (https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and does not require installation. You can execute the scripts directly.
+
+Here is an example of installing BioPython, pysam and pbcore through BioConda then downloading cDNA_Cupcake.
+
+```
+# First, launch Conda environment 
+$ source activate anaCogent5.2
+(anaCogent5.2)-bash-4.1$
+
+# Install BioPython
+(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 biopython
+
+# Install pysam, bamtools and pbcore
+(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda pbcore
+(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda bamtools    
+(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda pysam       
+
+# Download cDNA_Cupcake from GitHub
+(anaCogent5.2)-bash-4.1$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+```
 
 
 ## Detecting UMIs and Cell Barcodes
