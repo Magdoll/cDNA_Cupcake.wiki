@@ -103,11 +103,8 @@ This will generate a `my_output.trimmed.csv` report file as shown below:
 
 ```
 id      clip_len        extra   UMI     BC      BC_rev  BC_match        BC_top_rank
-m54119_190116_020610/71566268/ccs       21      C       CCCACGTT        ATGTCGTGGGAC    GTCCCACGACAT    N       N
-m54119_190116_020610/71566270/ccs       22      GA      TGGCAGAC        AGCTTAAATCGG    CCGATTTAAGCT    N       N
-m54119_190116_020610/71566271/ccs       22      CT      ACCACCCC        AACTCGGAACTC    GAGTTCCGAGTT    N       N
-m54119_190116_020610/71566273/ccs       21      C       CTCAGTCA        GCTGGGTAGGTA    TACCTACCCAGC    N       N
-m54119_190116_020610/71566276/ccs       22      CA      ATGGAGTT        GAGATGTTGAAG    CTTCAACATCTC    N       N
+m54119_190116_020610/71566268/ccs       21      NA       CCCCACGTT        ATGTCGTGGGAC    GTCCCACGACAT    N       N
+m54119_190116_020610/71566273/ccs       21      NA       CCTCAGTCA        GCTGGGTAGGTA    TACCTACCCAGC    N       N
 m54119_190116_020610/71566294/ccs       20      NA      TTACTCAC        CCTGTATTCCAA    TTGGAATACAGG    N       N
 ```
 
