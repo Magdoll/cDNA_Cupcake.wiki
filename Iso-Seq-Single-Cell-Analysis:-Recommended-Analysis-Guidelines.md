@@ -5,6 +5,16 @@ Last Updated: 01/25/2019
 
 ***
 
+* <a href="#ccs">1. Generate CCS Reads</a>
+* <a href="#lima">2. Detect and Remove 5' and 3' Primers</a>
+* <a href="#umi">3. Detect UMIs and Cell Barcodes</a>
+* <a href="#refine">4. Remove polyA tail and artificial concatemers</a>
+* <a href="#align">5. Align to Genome</a>
+
+***
+
+***
+
 ## Prerequisite
 
 * BioPython
@@ -46,7 +56,7 @@ $ source activate anaCogent5.2
 ```
 
 
-## Detecting UMIs and Cell Barcodes
+## Tutorial
 
 
 For this tutorial, we will assume that the UMIs and cell barcodes (BCs) are on the 3' end, between the polyA tail and 3' primer. The UMIs and BCs can be of any length.
@@ -55,6 +65,9 @@ For this tutorial, we will assume that the UMIs and cell barcodes (BCs) are on t
 ![single_cell_workflow](https://github.com/Magdoll/images_public/blob/master/github_isoseq3_wiki_figures/single_cell_tutorial_fig1.png)
 
 
+
+
+<a name="ccs"/>
 
 ### 1. Generate CCS Reads
 
@@ -69,6 +82,7 @@ Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through
 
 The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS bams can be combined into a single ConsensusReadSet dataset.
 
+<a name="lima"/>
 
 ### 2. Detect and Remove 5' and 3' Primers
 
@@ -91,6 +105,8 @@ lima --isoseq --dump-clips ccs.bam primers.fasta output.bam
 
 The output files will be `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include all primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
 
+
+<a name="umi"/>
 
 ### 3. Detect UMIs and Cell Barcodes
 
@@ -120,6 +136,8 @@ This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.c
 `clip_len` is the length of sequence between the polyA tail and (trimmed) 3' primer end. Usually `clip_len = UMI length + BC length`, but in the case where the polyA tail signal isn't clean or the 3' primer wasn't trimmed properly, the length may vary as you can see here. The `extra` column shows any additional base that is between the polyA tail end and the expected UMI sequence. The `UMI` and `BC` columns show the clipped UMI and cell BC sequence, respectively. For now, you may ignore the `BC_match` and `BC_top_rank` columns.
 
 
+<a name="refine"/>
+
 ### 4. Remove polyA tail and artificial concatemers
 
 We will use `isoseq3 refine` to remove polyA tail and artificial concatemers.
@@ -140,6 +158,9 @@ Now, `flnc.fasta` is the full-length, non-concatemer FASTA file you can use to a
 The following steps are optional. 
 
 ![](https://github.com/Magdoll/images_public/blob/master/github_isoseq3_wiki_figures/single_cell_tutorial_fig2.png) 
+
+
+<a name="align"/>
 
 ## 5. Align to Genome
 
