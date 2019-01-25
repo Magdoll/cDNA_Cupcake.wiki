@@ -10,6 +10,7 @@ Last Updated: 01/25/2019
 * <a href="#umi">3. Detect UMIs and Cell Barcodes</a>
 * <a href="#refine">4. Remove polyA tail and artificial concatemers</a>
 * <a href="#align">5. Align to Genome</a>
+* <a href="#collapse">6. Collapse into Unique Transcripts</a>
 
 ***
 
@@ -173,4 +174,15 @@ minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
   2> flnc.fasta.sam.log
 ```
 
+<a name="collapse"/>
+
+## 6. Collapse into Unique Transcripts
+
+We will use [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to collapse the mapped FLNC reads into unique transcripts. You can read the [Cupcake ToFU wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
+
+```
+sort -k 3,3 -k 4,4n flnc.sam > flnc.sorted.sam
+collapse_isoforms_by_sam.py --input flnc.fasta \
+      -s flnc.sorted.sam -c 0.99 -i 0.95 -o flnc.5merge
+```
 
