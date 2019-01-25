@@ -101,12 +101,13 @@ python <path_to>/cDNA_Cupacke/singlecell/clip_out_UMI_cellBC.py \
 
 This will generate a `my_output.trimmed.csv` report file as shown below:
 
-```
-id      clip_len        extra   UMI     BC      BC_rev  BC_match        BC_top_rank
-m54119_190116_020610/71566268/ccs       21      NA       CCCCACGTT        ATGTCGTGGGAC    GTCCCACGACAT    N       N
-m54119_190116_020610/71566273/ccs       21      NA       CCTCAGTCA        GCTGGGTAGGTA    TACCTACCCAGC    N       N
-m54119_190116_020610/71566294/ccs       20      NA      TTACTCAC        CCTGTATTCCAA    TTGGAATACAGG    N       N
-```
+
+| id | clip_len | extra | UMI | BC | BC_rev | BC_match | BC_top_rank |
+| -- | -------- | ----- | --- | -- | ------ | -------- | ----------- |
+| m54119_190116_020610/71566268/ccs | 21 | NA | CCCCACGTT | ATGTCGTGGGAC | GTCCCACGACAT | N | N |
+| m54119_190116_020610/71566273/ccs | 21 | NA | CCTCAGTCA | GCTGGGTAGGTA | TACCTACCCAGC | N | N |
+| m54119_190116_020610/71566294/ccs | 22 | T | TTACTCACA | CCTGTATTCCAA | TTGGAATACAGG | N | N |
+
 
 `clip_len` is the length of sequence between the polyA tail and (trimmed) 3' primer end. Usually `clip_len = UMI length + BC length`, but in the case where the polyA tail signal isn't clean or the 3' primer wasn't trimmed properly, the length may vary as you can see here. The `extra` column shows any additional base that is between the polyA tail end and the expected UMI sequence. The `UMI` and `BC` columns show the clipped UMI and cell BC sequence, respectively. For now, you may ignore the `BC_match` and `BC_top_rank` columns.
 
