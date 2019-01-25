@@ -163,7 +163,7 @@ The following steps are optional.
 
 <a name="align"/>
 
-## 5. Align to Genome
+### 5. Align to Genome
 
 Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2), which comes with SMRTAnalysis (version 6.0+) or can be installed via [GitHub](https://github.com/lh3/minimap2).
 
@@ -176,7 +176,7 @@ minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
 
 <a name="collapse"/>
 
-## 6. Collapse into Unique Transcripts
+### 6. Collapse into Unique Transcripts
 
 We will use [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to collapse the mapped FLNC reads into unique transcripts. You can read the [Cupcake ToFU wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
 
@@ -184,5 +184,18 @@ We will use [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-
 sort -k 3,3 -k 4,4n flnc.sam > flnc.sorted.sam
 collapse_isoforms_by_sam.py --input flnc.fasta \
       -s flnc.sorted.sam -c 0.99 -i 0.95 -o flnc.5merge
+```
+
+<a name="sqanti"/>
+
+### 7. Compare against Annotation
+
+We will use SQANTI to annotate each unique transcript against an annotation. I personally use [SQANTI2](https://github.com/Magdoll/SQANTI2) but you can also use the original [SQANTI](https://bitbucket.org/ConesaLab/sqanti) since the output files are identical. The difference is SQANTI2 allows the use of `minimap2` for alignment whereas SQANTI uses the slower GMAP. I'm also actively developing SQANTI2 to include more bells and whistles.
+
+To run SQANTI, you must provide a GTF annotation and a reference genome fasta.
+
+```
+python sqanti_qc2.py -t 30 flnc.5merge.collapsed.rep.fa \
+    gencode.v28.annotation.gtf hg38.fa
 ```
 
