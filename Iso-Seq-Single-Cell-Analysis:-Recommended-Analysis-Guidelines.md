@@ -37,6 +37,12 @@ $ source activate anaCogent5.2
 
 # Download cDNA_Cupcake from GitHub
 (anaCogent5.2)-bash-4.1$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+
+# Installation of cDNA_Cupcake is optional, 
+# only if you are doing further processing after mapping to genome
+(anaCogent5.2)-bash-4.1$ cd cDNA_Cupcake
+(anaCogent5.2)-bash-4.1$ python setup.py build
+(anaCogent5.2)-bash-4.1$ python setup.py install
 ```
 
 
@@ -128,5 +134,22 @@ Now we can convert the `flnc.bam` output into fasta:
 bamtools convert -format fasta -in flnc.bam > flnc.fasta
 ```
 
-Now `flnc.fasta` is the full-length, non-concatemer FASTA file you can use to align back to the genome for analysis!
+Now, `flnc.fasta` is the full-length, non-concatemer FASTA file you can use to align back to the genome for analysis!
+
+
+The following steps are optional. 
+
+![](https://github.com/Magdoll/images_public/blob/master/github_isoseq3_wiki_figures/single_cell_tutorial_fig2.png) 
+
+## 5. Align to Genome
+
+Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2), which comes with SMRTAnalysis (version 6.0+) or can be installed via [GitHub](https://github.com/lh3/minimap2).
+
+```
+minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
+   hg38.fasta flnc.fasta \
+   > flnc.fasta.sam \
+  2> flnc.fasta.sam.log
+```
+
 
