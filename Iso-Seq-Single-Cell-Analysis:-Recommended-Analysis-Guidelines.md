@@ -81,4 +81,34 @@ The command is:
 lima --isoseq --dump-clips ccs.bam primers.fasta output.bam
 ```
 
-The output files will be `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include all primer pairs. Note that multiplexed barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
+The output files will be `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include all primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
+
+
+### 3. Detect UMIs and Cell Barcodes
+
+The script usage is:
+```
+usage: clip_out_UMI_cellBC.py [-u UMI_LEN] [-b BC_LEN]
+       [--umi_type {A3,G5}]
+       bam_filename output_prefix
+```
+where `-u` denotes the UMI length and `-b` denotes the cell BC length. For now, use `--umi_type A3` to indicate that the UMI and BC is on the 3' end after the polyA tail.
+
+```
+python <path_to>/cDNA_Cupacke/singlecell/clip_out_UMI_cellBC.py \
+    output.5p--3p.bam my_output -u 8 -b 12 --umi_type A3
+```
+
+This will generate a `my_output.trimmed.csv` report file as shown below:
+
+```
+id      clip_len        extra   UMI     BC      BC_rev  BC_match        BC_top_rank
+m54119_190116_020610/71566268/ccs       21      C       CCCACGTT        ATGTCGTGGGAC    GTCCCACGACAT    N       N
+m54119_190116_020610/71566270/ccs       22      GA      TGGCAGAC        AGCTTAAATCGG    CCGATTTAAGCT    N       N
+m54119_190116_020610/71566271/ccs       22      CT      ACCACCCC        AACTCGGAACTC    GAGTTCCGAGTT    N       N
+m54119_190116_020610/71566273/ccs       21      C       CTCAGTCA        GCTGGGTAGGTA    TACCTACCCAGC    N       N
+m54119_190116_020610/71566276/ccs       22      CA      ATGGAGTT        GAGATGTTGAAG    CTTCAACATCTC    N       N
+m54119_190116_020610/71566294/ccs       20      NA      TTACTCAC        CCTGTATTCCAA    TTGGAATACAGG    N       N
+```
+
+
