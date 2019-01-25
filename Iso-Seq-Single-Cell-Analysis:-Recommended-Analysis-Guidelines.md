@@ -11,10 +11,11 @@ Last Updated: 01/25/2019
 * bamtools
 * pysam
 * PacBio's pbcore libary (from [SMRTAnalysis](https://www.pacb.com/software) or through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda))
+* PacBio's [isoseq3](https://github.com/PacificBiosciences/isoseq3), must be version 3.1.0 and above!
 * cDNA_Cupcake (this repository)
 
 
-If you have SMRTAnalysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam and pbcore through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
+If you have SMRTAnalysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam, pbcore, isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
 The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell subdirectory](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and does not require installation. You can execute the scripts directly.
 
@@ -28,10 +29,11 @@ $ source activate anaCogent5.2
 # Install BioPython
 (anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 biopython
 
-# Install pysam, bamtools and pbcore
+# Install pysam, bamtools, pbcore, and isoseq3
 (anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda pbcore
 (anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda bamtools    
-(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda pysam       
+(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda pysam  
+(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda isoseq3      
 
 # Download cDNA_Cupcake from GitHub
 (anaCogent5.2)-bash-4.1$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
@@ -99,7 +101,7 @@ python <path_to>/cDNA_Cupacke/singlecell/clip_out_UMI_cellBC.py \
     output.5p--3p.bam my_output -u 9 -b 12 --umi_type A3
 ```
 
-This will generate a `my_output.trimmed.csv` report file as shown below:
+This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.csv` report file as shown below:
 
 
 | id | clip_len | extra | UMI | BC | BC_rev | BC_match | BC_top_rank |
@@ -110,4 +112,21 @@ This will generate a `my_output.trimmed.csv` report file as shown below:
 
 
 `clip_len` is the length of sequence between the polyA tail and (trimmed) 3' primer end. Usually `clip_len = UMI length + BC length`, but in the case where the polyA tail signal isn't clean or the 3' primer wasn't trimmed properly, the length may vary as you can see here. The `extra` column shows any additional base that is between the polyA tail end and the expected UMI sequence. The `UMI` and `BC` columns show the clipped UMI and cell BC sequence, respectively. For now, you may ignore the `BC_match` and `BC_top_rank` columns.
+
+
+### 4. Remove polyA tail and artificial concatemers
+
+We will use `isoseq3 refine` to remove polyA tail and artificial concatemers.
+
+```
+isoseq3 refine my_output.trimmed.bam primers.fasta flnc.bam --require-polya
+```
+
+Now we can convert the `flnc.bam` output into fasta:
+
+```
+bamtools convert -format fasta -in flnc.bam > flnc.fasta
+```
+
+Now `flnc.fasta` is the full-length, non-concatemer FASTA file you can use to align back to the genome for analysis!
 
