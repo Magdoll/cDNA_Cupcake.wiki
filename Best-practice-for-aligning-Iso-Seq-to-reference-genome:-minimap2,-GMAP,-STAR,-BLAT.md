@@ -1,8 +1,8 @@
-Last Updated: 03/27/2018
+Last Updated: 01/25/2019
 
 **IMPORTANT:** This page is constantly updated given the constant improvements of splice aligners, please check back often.
 
-Currently, we recommend GMAP (please update to 2018-03-20 version or later!) or minimap2 for mapping Iso-Seq data to a reference genome. This includes full-length CCS reads (`isoseq_flnc.fasta`) which generally have 90-100% accuracy and high-quality isoforms (`hq_isoforms.fastq`) which have >= 99% accuracy. Our second recommendation would be STAR, which sometimes have better alignments but is much slower. We recommend using BLAT only for quick checks especially in the case of using it in the UCSC genome browser.
+Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome. This includes full-length CCS reads (`isoseq_flnc.fasta`) which generally have 90-100% accuracy and high-quality isoforms (`hq_isoforms.fastq`) which have >= 99% accuracy. Our second recommendation would be GMAP, which sometimes has better alignments but is much slower. We recommend using BLAT only for quick checks especially in the case of using it in the UCSC genome browser.
 
 
 ***
@@ -43,7 +43,7 @@ minimap2 supports both an un-indexed reference fasta (ex: `hg38.fasta`) or you c
 minimap2 -d hg38.mmi hg38.fasta
 ```
 
-Note that strand is encoded using the FLAG field (see [minimap2 issue:88](https://github.com/lh3/minimap2/issues/88)) which is already properly handled by the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step).
+Note that the strand is encoded using the FLAG field (see [minimap2 issue:88](https://github.com/lh3/minimap2/issues/88)) which is already properly handled by the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step).
 
 
 <a name="refgmap"/>
@@ -70,7 +70,7 @@ Processed 2 queries in XXXX seconds (XXXX queries/sec)
 
 If you did not see the "Processed...in...seconds" on the last line, GMAP did not complete properly and may have crashed.
 
-It is recommended to follow up with the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to filter out low quality alignments and obtain non-redundant genes and transcript isoforms.
+It is recommended to follow up with the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to filter out low-quality alignments and obtain non-redundant genes and transcript isoforms.
 
 <a name="refstar"/>
 
