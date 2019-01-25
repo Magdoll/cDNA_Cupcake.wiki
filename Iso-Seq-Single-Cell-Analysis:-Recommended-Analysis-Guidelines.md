@@ -66,7 +66,7 @@ The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.con
 
 We will use the [lima tool](https://github.com/PacificBiosciences/barcoding) to remove the 5' and 3' cDNA primers. 
 
-Note that the primers must contain both the primers and potential 5' overhang. For example, for the Clontech SMARTer cDNA kit, the 5' overhang is `ATGGG` and should be included as part of the primer sequence. See below:
+Note that the primers must contain both the primers and potential 5' overhang. For example, for the Clontech SMARTer cDNA kit, the 5' overhang is `ATGGG` and should be included as part of the primer sequence. See the example `primers.fasta` below:
 
 ```
 >5p
@@ -74,3 +74,11 @@ AAGCAGTGGTATCAACGCAGAGTGAATGGG
 >3p
 GTACTCTGCGTTGATACCACTGCTT
 ```
+
+The command is:
+
+```
+lima --isoseq --dump-clips ccs.bam primers.fasta output.bam
+```
+
+The output files will be `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include all primer pairs. Note that multiplexed barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
