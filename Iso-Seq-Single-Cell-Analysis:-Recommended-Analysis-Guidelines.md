@@ -96,7 +96,7 @@ where `-u` denotes the UMI length and `-b` denotes the cell BC length. For now, 
 
 ```
 python <path_to>/cDNA_Cupacke/singlecell/clip_out_UMI_cellBC.py \
-    output.5p--3p.bam my_output -u 8 -b 12 --umi_type A3
+    output.5p--3p.bam my_output -u 9 -b 12 --umi_type A3
 ```
 
 This will generate a `my_output.trimmed.csv` report file as shown below:
@@ -111,4 +111,5 @@ m54119_190116_020610/71566276/ccs       22      CA      ATGGAGTT        GAGATGTT
 m54119_190116_020610/71566294/ccs       20      NA      TTACTCAC        CCTGTATTCCAA    TTGGAATACAGG    N       N
 ```
 
+`clip_len` is the length of sequence between the polyA tail and (trimmed) 3' primer end. Usually `clip_len = UMI length + BC length`, but in the case where the polyA tail signal isn't clean or the 3' primer wasn't trimmed properly, the length may vary as you can see here. The `extra` column shows any additional base that is between the polyA tail end and the expected UMI sequence. The `UMI` and `BC` columns show the clipped UMI and cell BC sequence, respectively. For now, you may ignore the `BC_match` and `BC_top_rank` columns.
 
