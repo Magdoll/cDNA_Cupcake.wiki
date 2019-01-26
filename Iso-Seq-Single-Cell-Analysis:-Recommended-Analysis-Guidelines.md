@@ -107,7 +107,7 @@ The command is:
 lima --isoseq --dump-clips ccs.bam primers.fasta output.bam
 ```
 
-The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include all primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
+The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include *all* primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
 
 
 <a name="umi"/>
