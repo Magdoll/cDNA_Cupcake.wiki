@@ -137,7 +137,10 @@ This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.c
 | m54119_190116_020610/71566294/ccs | 22 | T | TTACTCACA | CCTGTATTCCAA | TTGGAATACAGG | N | N |
 
 
-`clip_len` is the length of sequence between the polyA tail and (trimmed) 3' primer end. Usually `clip_len = UMI length + BC length`, but in the case where the polyA tail signal isn't clean or the 3' primer wasn't trimmed properly, the length may vary as you can see here. The `extra` column shows any additional base that is between the polyA tail end and the expected UMI sequence. The `UMI` and `BC` columns show the clipped UMI and cell BC sequence, respectively. For now, you may ignore the `BC_match` and `BC_top_rank` columns.
+* `clip_len` is the length of sequence between the polyA tail and (trimmed) 3' primer end. Usually `clip_len = UMI length + BC length`, but in the case where the polyA tail signal isn't clean or the 3' primer wasn't trimmed properly, the length may vary as you can see here. 
+* The `extra` column shows any additional base that is between the polyA tail end and the expected UMI sequence. 
+* The `UMI` and `BC` columns show the clipped UMI and cell BC sequence, respectively. 
+* For now, you may ignore the `BC_match` and `BC_top_rank` columns.
 
 
 <a name="refine"/>
