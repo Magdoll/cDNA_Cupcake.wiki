@@ -232,7 +232,7 @@ python sqanti_qc2.py -t 30 \
 
 ### 9. Process into CSV Report and UMI/BC Error Correction
 
-We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI/SQANTI2's output.
+We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI/SQANTI2's output:
 
 ```
 python <path_to>/cDNA_Cupcake/singlecell/collate_FLNC_gene_info.py \
