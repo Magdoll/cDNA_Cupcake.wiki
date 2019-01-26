@@ -19,7 +19,7 @@ Last Updated: 01/25/2019
 
 ***
 
-## Prerequisite
+## Prerequisites
 
 * BioPython
 * bamtools
