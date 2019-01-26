@@ -107,7 +107,7 @@ The command is:
 lima --isoseq --dump-clips ccs.bam primers.fasta output.bam
 ```
 
-The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include *all* primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
+The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include **all** primer pairs. Note that multiplexing barcodes, which are **known**, are treated differently from single cell barcodes, which are **unknown**.
 
 
 <a name="umi"/>
@@ -144,7 +144,7 @@ This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.c
 
 ### 4. Remove polyA tail and artificial concatemers
 
-We will use `isoseq3 refine` to remove polyA tail and artificial concatemers.
+We use `isoseq3 refine` to remove polyA tail and artificial concatemers.
 
 ```
 isoseq3 refine my_output.trimmed.bam primers.fasta flnc.bam --require-polya
@@ -168,7 +168,7 @@ The following steps are optional.
 
 ### 5. Align to Genome
 
-Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2), which comes with SMRTAnalysis (version 6.0+) or can be installed via [GitHub](https://github.com/lh3/minimap2).
+Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2), which comes with SMRT Analysis (v6.0.0 and later) or can be installed via [GitHub](https://github.com/lh3/minimap2).
 
 ```
 minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
@@ -181,7 +181,7 @@ minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
 
 ### 6. Collapse into Unique Transcripts
 
-We will use [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to collapse the mapped FLNC reads into unique transcripts. You can read the [Cupcake ToFU wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
+We use [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to collapse the mapped FLNC reads into unique transcripts. Read the [Cupcake ToFU wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
 
 ```
 sort -k 3,3 -k 4,4n flnc.sam > flnc.sorted.sam
@@ -193,9 +193,9 @@ collapse_isoforms_by_sam.py --input flnc.fasta \
 
 ### 7. Compare against Annotation
 
-We will use SQANTI to annotate each unique transcript against an annotation. I personally use [SQANTI2](https://github.com/Magdoll/SQANTI2) but you can also use the original [SQANTI](https://bitbucket.org/ConesaLab/sqanti) since the output files are identical. The difference is SQANTI2 allows the use of `minimap2` for alignment whereas SQANTI uses the slower GMAP. I'm also actively developing SQANTI2 to include more bells and whistles.
+We use SQANTI to annotate each unique transcript against an annotation. I personally use [SQANTI2](https://github.com/Magdoll/SQANTI2), but you can also use the original [SQANTI](https://bitbucket.org/ConesaLab/sqanti) since the output files are identical. The difference is SQANTI2 allows the use of `minimap2` for alignment while SQANTI uses the slower GMAP. I'm also actively developing SQANTI2 to include more bells and whistles.
 
-To run SQANTI, you must provide a GTF annotation and a reference genome fasta.
+To run SQANTI, you **must** provide a GTF annotation and a reference genome fasta.
 
 ```
 python sqanti_qc2.py -t 30 flnc.5merge.collapsed.rep.fa \
@@ -209,7 +209,7 @@ The output from SQANTI/SQANTI2 are `flnc.5merge.collapsed.rep_classification.txt
 
 ### 8. Filter artifacts
 
-This step is optional, but I recommend using SQANTI/SQANTI2 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mis-mapping to non-canonical junctions.
+This step is optional, but I recommend using SQANTI/SQANTI2 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mismapping to non-canonical junctions.
 
 ```
 python sqanti_filter2.py \
@@ -229,7 +229,7 @@ python sqanti_qc2.py -t 30 \
 
 ### 9. Process into CSV report and UMI/BC error correction
 
-We will now use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI/SQANTI2's output.
+We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI/SQANTI2's output.
 
 ```
 python <path_to>/cDNA_Cupcake/singlecell/collate_FLNC_gene_info.py \
