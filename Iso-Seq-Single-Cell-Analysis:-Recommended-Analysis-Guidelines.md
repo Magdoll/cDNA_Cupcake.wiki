@@ -147,7 +147,7 @@ This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.c
 
 ### 4. Remove polyA tail and artificial concatemers
 
-We use `isoseq3 refine` to remove polyA tail and artificial concatemers.
+We use `isoseq3 refine` to remove polyA tail and artificial concatemers:
 
 ```
 isoseq3 refine my_output.trimmed.bam primers.fasta flnc.bam --require-polya
