@@ -24,14 +24,14 @@ Last Updated: 01/25/2019
 * BioPython
 * bamtools
 * pysam
-* PacBio's pbcore libary (from [SMRTAnalysis](https://www.pacb.com/software) or through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda))
-* PacBio's [isoseq3](https://github.com/PacificBiosciences/isoseq3), must be version 3.1.0 and above!
+* PacBio's pbcore libary (from [SMRT Analysis](https://www.pacb.com/software) or through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda))
+* PacBio's [isoseq3](https://github.com/PacificBiosciences/isoseq3), which must be v3.1.0 or later!
 * cDNA_Cupcake (this repository)
 
 
-If you have SMRTAnalysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam, pbcore, isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
+If you have SMRT Analysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam, pbcore, isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
-The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell subdirectory](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and does not require installation. You can execute the scripts directly.
+The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell subdirectory](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and do *not* require installation. You can execute the scripts directly.
 
 Here is an example of installing BioPython, pysam and pbcore through BioConda then downloading cDNA_Cupcake.
 
@@ -63,7 +63,7 @@ $ source activate anaCogent5.2
 ## Tutorial
 
 
-For this tutorial, we will assume that the UMIs and cell barcodes (BCs) are on the 3' end, between the polyA tail and 3' primer. The UMIs and BCs can be of any length.
+For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3' end, between the polyA tail and 3' primer. The UMIs and BCs can be of any length.
 
 
 ![single_cell_workflow](https://github.com/Magdoll/images_public/blob/master/github_isoseq3_wiki_figures/single_cell_tutorial_fig1.png)
@@ -90,7 +90,7 @@ The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.con
 
 ### 2. Detect and Remove 5' and 3' Primers
 
-We will use the [lima tool](https://github.com/PacificBiosciences/barcoding) to remove the 5' and 3' cDNA primers. 
+We use the [lima tool](https://github.com/PacificBiosciences/barcoding) to remove the 5' and 3' cDNA primers. 
 
 Note that the primers must contain both the primers and potential 5' overhang. For example, for the Clontech SMARTer cDNA kit, the 5' overhang is `ATGGG` and should be included as part of the primer sequence. See the example `primers.fasta` below:
 
@@ -107,7 +107,7 @@ The command is:
 lima --isoseq --dump-clips ccs.bam primers.fasta output.bam
 ```
 
-The output files will be `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include all primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
+The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include all primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes which are *unknown*.
 
 
 <a name="umi"/>
