@@ -33,7 +33,7 @@ If you have SMRT Analysis installed, you already have pysam and pbcore. Otherwis
 
 The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell subdirectory](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and do **not** require installation. You can execute the scripts directly.
 
-Here is an example of installing BioPython, pysam and pbcore through BioConda, then downloading cDNA_Cupcake:
+Following is an example of installing BioPython, pysam and pbcore through BioConda, then downloading cDNA_Cupcake:
 
 ```
 # First, launch Conda environment 
@@ -242,7 +242,7 @@ python <path_to>/cDNA_Cupcake/singlecell/collate_FLNC_gene_info.py \
        my_output.trimmed.annotated.csv
 ```
 
-Here is an example output CSV:
+Following is an example output CSV:
 ```
 id      pbid    transcript      gene    category        ontarget        UMI     BC
 m54119_190116_222551/32703269/ccs PB.19948.2 ENST00000614502.4 PDLIM2 full-splice_match NA TGAACCCG TGTAATGTGGGG
