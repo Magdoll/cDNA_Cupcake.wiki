@@ -196,7 +196,7 @@ collapse_isoforms_by_sam.py --input flnc.fasta \
 
 ### 7. Compare against Annotation
 
-We use SQANTI to annotate each unique transcript against an annotation. I personally use [SQANTI2](https://github.com/Magdoll/SQANTI2), but you can also use the original [SQANTI](https://bitbucket.org/ConesaLab/sqanti) since the output files are identical. The difference is SQANTI2 allows the use of `minimap2` for alignment while SQANTI uses the slower GMAP. I'm also actively developing SQANTI2 to include more bells and whistles.
+We use SQANTI to annotate each unique transcript against an annotation. I personally use [SQANTI2](https://github.com/Magdoll/SQANTI2), but you can also use the original [SQANTI](https://bitbucket.org/ConesaLab/sqanti) as the output files are identical. The difference is that SQANTI2 allows the use of `minimap2` for alignment, while SQANTI uses the slower GMAP. I'm also actively developing SQANTI2 to include more bells and whistles.
 
 To run SQANTI, you **must** provide a GTF annotation and a reference genome fasta.
 
