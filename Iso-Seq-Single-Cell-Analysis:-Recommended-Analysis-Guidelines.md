@@ -29,7 +29,7 @@ Last Updated: 01/25/2019
 * cDNA_Cupcake (this repository)
 
 
-If you have SMRT Analysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam, pbcore, isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
+If you have SMRT Analysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam, pbcore, and isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
 The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell subdirectory](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and do *not* require installation. You can execute the scripts directly.
 
