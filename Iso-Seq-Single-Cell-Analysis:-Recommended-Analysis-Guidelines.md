@@ -5,15 +5,15 @@ Last Updated: 01/25/2019
 
 ***
 
-* <a href="#ccs">1. Generate CCS Reads</a>
-* <a href="#lima">2. Detect and Remove 5' and 3' Primers</a>
-* <a href="#umi">3. Detect UMIs and Cell Barcodes</a>
-* <a href="#refine">4. Remove polyA tail and artificial concatemers</a>
-* <a href="#align">5. Align to Genome</a>
-* <a href="#collapse">6. Collapse into Unique Transcripts</a>
-* <a href="#sqanti">7. Compare against Annotation</a>
-* <a href="#filter">8. Filter artifacts</a>
-* <a href="#collate">9. Process into CSV report and UMI/BC error correction</a>
+<a href="#ccs">1. Generate CCS Reads</a>
+<a href="#lima">2. Detect and Remove 5' and 3' Primers</a>
+<a href="#umi">3. Detect UMIs and Cell Barcodes</a>
+<a href="#refine">4. Remove polyA tail and artificial concatemers</a>
+<a href="#align">5. Align to Genome</a>
+<a href="#collapse">6. Collapse into Unique Transcripts</a>
+<a href="#sqanti">7. Compare against Annotation</a>
+<a href="#filter">8. Filter artifacts</a>
+<a href="#collate">9. Process into CSV report and UMI/BC error correction</a>
 
 ***
 
