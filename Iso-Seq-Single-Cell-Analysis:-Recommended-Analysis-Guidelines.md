@@ -11,7 +11,7 @@ Last Updated: 01/25/2019
 1. <a href="#refine">Remove polyA Tail and Artificial Concatemers</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
-1. <a href="#sqanti">Compare against Annotation</a>
+1. <a href="#sqanti">Compare Against Annotation</a>
 1. <a href="#filter">Filter Artifacts</a>
 1. <a href="#collate">Process into CSV Report and UMI/BC Error Correction</a>
 
@@ -194,7 +194,7 @@ collapse_isoforms_by_sam.py --input flnc.fasta \
 
 <a name="sqanti"/>
 
-### 7. Compare against Annotation
+### 7. Compare Against Annotation
 
 We use SQANTI to annotate each unique transcript against an annotation. I personally use [SQANTI2](https://github.com/Magdoll/SQANTI2), but you can also use the original [SQANTI](https://bitbucket.org/ConesaLab/sqanti) as the output files are identical. The difference is that SQANTI2 allows the use of `minimap2` for alignment, while SQANTI uses the slower GMAP. I'm also actively developing SQANTI2 to include more bells and whistles.
 
