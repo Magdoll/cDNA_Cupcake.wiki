@@ -8,12 +8,12 @@ Last Updated: 01/25/2019
 1. <a href="#ccs">Generate CCS Reads</a>
 1. <a href="#lima"> Detect and Remove 5' and 3' Primers</a>
 1. <a href="#umi">Detect UMIs and Cell Barcodes</a>
-1. <a href="#refine">Remove polyA tail and artificial concatemers</a>
+1. <a href="#refine">Remove polyA Tail and Artificial Concatemers</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
 1. <a href="#sqanti">Compare against Annotation</a>
-1. <a href="#filter">Filter artifacts</a>
-1. <a href="#collate">Process into CSV report and UMI/BC error correction</a>
+1. <a href="#filter">Filter Artifacts</a>
+1. <a href="#collate">Process into CSV Report and UMI/BC Error Correction</a>
 
 ***
 
@@ -145,7 +145,7 @@ This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.c
 
 <a name="refine"/>
 
-### 4. Remove polyA tail and artificial concatemers
+### 4. Remove polyA Tail and Artificial Concatemers
 
 We use `isoseq3 refine` to remove polyA tail and artificial concatemers:
 
@@ -210,7 +210,7 @@ The output from SQANTI/SQANTI2 are `flnc.5merge.collapsed.rep_classification.txt
 
 <a name="filter"/>
 
-### 8. Filter artifacts
+### 8. Filter Artifacts
 
 This step is optional, but I recommend using SQANTI/SQANTI2 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mismapping to non-canonical junctions.
 
@@ -230,7 +230,7 @@ python sqanti_qc2.py -t 30 \
 
 <a name="collate"/>
 
-### 9. Process into CSV report and UMI/BC error correction
+### 9. Process into CSV Report and UMI/BC Error Correction
 
 We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI/SQANTI2's output.
 
