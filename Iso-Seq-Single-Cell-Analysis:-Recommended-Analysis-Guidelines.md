@@ -1,4 +1,4 @@
-Last Updated: 01/26/2019
+Last Updated: 01/30/2019
 
 **NOTE: The guidelines on this wiki are NOT officially supported by PacBio and are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -118,13 +118,29 @@ The script usage is:
 ```
 usage: clip_out_UMI_cellBC.py [-u UMI_LEN] [-b BC_LEN]
        [--umi_type {A3,G5}]
+       [--bc_rank_file BC_RANK_FILE]
        bam_filename output_prefix
 ```
 where `-u` denotes the UMI length and `-b` denotes the cell BC length. For now, use `--umi_type A3` to indicate that the UMI and BC is on the 3' end after the polyA tail.
 
+If you have matching Illumina data, you can optionally provide a tab-delimited file with the following fields:
+
+```
+cell_barcode top_ranked
+CTGATCCTTGAC    Y
+GTGGCAAACCTA    Y
+GTCACGACAAAT    N
+CGCCAAAGTGAG    N
+```
+
+**NOTE:** Be aware of the orientation of the provided cell BCs. For `--bc_rank` they should be listed in 5' --> 3' orientation. For example, in [Dropseq](http://mccarrolllab.org/dropseq/) it would be the `JJJJJJJJJJJJ` portion in 5’–Bead–Linker-TTTTTTTAAGCAGTGGTATCAACGCAGAGTACJJJJJJJJJJJJNNNNNNNNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT-3’. In the output file you see later, that would be matched to the Iso-Seq extracted column `BC_rev` which is shown in 5'-3' orientation. 
+
+
 ```
 python <path_to>/cDNA_Cupacke/singlecell/clip_out_UMI_cellBC.py \
-    output.5p--3p.bam my_output -u 9 -b 12 --umi_type A3
+    output.5p--3p.bam my_output -u 9 -b 12 \
+    --umi_type A3 \
+    --bc_rank ShortRead.cell_rank.txt
 ```
 
 This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.csv` report file as shown below:
@@ -140,7 +156,7 @@ This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.c
 * `clip_len` is the length of sequence between the polyA tail and (trimmed) 3' primer end. Usually `clip_len = UMI length + BC length`, but in the case where the polyA tail signal isn't clean or the 3' primer wasn't trimmed properly, the length may vary as you can see here. 
 * The `extra` column shows any additional bases that are between the polyA tail end and the expected UMI sequence. 
 * The `UMI` and `BC` columns show the clipped UMI and cell BC sequence, respectively. 
-* For now, you may ignore the `BC_match` and `BC_top_rank` columns.
+* The `BC_match` and `BC_top_rank` columns indicate whether the cell BC matches the given short read BC file and whether that BC is top ranked. Both columns will be `N` if `--bc_rank` was not given.
 
 
 <a name="refine"/>
