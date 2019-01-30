@@ -133,7 +133,7 @@ GTCACGACAAAT    N
 CGCCAAAGTGAG    N
 ```
 
-**NOTE:** Be aware of the orientation of the provided cell BCs. For `--bc_rank` they should be listed in 5' --> 3' orientation. For example, in [Dropseq](http://mccarrolllab.org/dropseq/) it would be the `JJJJJJJJJJJJ` portion in 5’–Bead–Linker-TTTTTTTAAGCAGTGGTATCAACGCAGAGTACJJJJJJJJJJJJNNNNNNNNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT-3’. In the output file you see later, that would be matched to the Iso-Seq extracted column `BC_rev` which is shown in 5'-3' orientation. 
+**NOTE:** Be aware of the orientation of the provided cell BCs. For `--bc_rank` they should be listed in 5' --> 3' orientation. For example, in [Dropseq](http://mccarrolllab.org/dropseq/) it would be the `JJJJJJJJJJJJ` portion in `5’–Bead–Linker-TTTTTTTAAGCAGTGGTATCAACGCAGAGTACJJJJJJJJJJJJNNNNNNNNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT-3’`. In the output file you see later, that would be matched to the Iso-Seq extracted column `BC_rev` which is shown in 5'-3' orientation. 
 
 
 ```
@@ -148,8 +148,8 @@ This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.c
 
 | id | clip_len | extra | UMI | BC | BC_rev | BC_match | BC_top_rank |
 | -- | -------- | ----- | --- | -- | ------ | -------- | ----------- |
-| m54119_190116_020610/71566268/ccs | 21 | NA | CCCCACGTT | ATGTCGTGGGAC | GTCCCACGACAT | N | N |
-| m54119_190116_020610/71566273/ccs | 21 | NA | CCTCAGTCA | GCTGGGTAGGTA | TACCTACCCAGC | N | N |
+| m54119_190116_020610/71566268/ccs | 21 | NA | CCCCACGTT | ATGTCGTGGGAC | GTCCCACGACAT | Y | Y |
+| m54119_190116_020610/71566273/ccs | 21 | NA | CCTCAGTCA | GCTGGGTAGGTA | TACCTACCCAGC | Y | N |
 | m54119_190116_020610/71566294/ccs | 22 | T | TTACTCACA | CCTGTATTCCAA | TTGGAATACAGG | N | N |
 
 
