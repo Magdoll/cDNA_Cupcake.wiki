@@ -1,11 +1,11 @@
-Last Updated: 09/14/2017
+Last Updated: 01/31/2019
 
 This tutorial describes two scripts:
 
 * <a href="#summarize">Summarizing splice junctions over multiple samples</a>
 * <a href="#scrub">Scrubbng splice junctions over multiple samples</a>
 
-If you are chaining large number of samples, it would be a good idea to run through this tutorial and clean up the splice junctions before running `chain_samples.py`.
+If you are chaining a large number of samples, it would be a good idea to run through this tutorial and clean up the splice junctions before running `chain_samples.py`.
 
 Sample test data can be found in the [cupcake/test_data/scrubbing](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data/scrubbing) directory.
 
@@ -14,14 +14,11 @@ Sample test data can be found in the [cupcake/test_data/scrubbing](https://githu
 
 ### Prerequisite
 
-* Cupcake (must have it compiled and installed), version 3.4 and up
+* Cupcake (must have it compiled and installed), version 3.4 and up [tutorial here](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU%3A-supporting-scripts-for-Iso-Seq-after-clustering-step)
 * BioPython
 * numpy 
 * [scikit-learn](http://scikit-learn.org/) (do `pip install scikit-learn`)
 
-If you are already using [ToFU2](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/%5BBeta%5D-ToFU2:-running-and-installing-ToFU2), you will already have Cupcake, BioPython, numpy installed.
-
-Otherwise, you can [install just Cupcake following this tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU%3A-supporting-scripts-for-Iso-Seq-after-clustering-step). 
 
 <a name="summarize"/>
 
