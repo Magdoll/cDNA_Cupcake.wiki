@@ -5,7 +5,7 @@ This tutorial describes two scripts:
 * <a href="#summarize">Summarizing splice junctions over multiple samples</a>
 * <a href="#scrub">Scrubbng splice junctions over multiple samples</a>
 
-If you are chaining a large number of samples, it would be a good idea to run through this tutorial and clean up the splice junctions before running `chain_samples.py`.
+If you are chaining a large number of samples, it would be a good idea to run through this tutorial and clean up the splice junctions before running `chain_samples.py`. Alternatively, consider using [SQANTI](https://github.com/Magdoll/SQANTI2) to filter away unsupported or non-canonical junctions.
 
 Sample test data can be found in the [cupcake/test_data/scrubbing](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data/scrubbing) directory.
 
