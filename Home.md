@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 07/16/2018
+Last Updated: 04/30/2019
 
 ## What is cDNA_Cupcake
 
@@ -54,6 +54,7 @@ See [Targeted Iso-Seq Wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Targete
 * `calc_expected_accuracy_from_fastq.py`: calculate expected accuracy from FASTQ file. Can be used to calculate expected accuracies in Quiver/Arrow-polished low-quality isoform sequences.
 * `sam_to_bam.py`: quick script to run SAM to BAM conversion. Assumes `samtools` is installed.
 * `sam_to_gff3.py`: use BCBio and BioPython to convert SAM file into GFF3 format.
+* `group_ORF_sequences.py`: group identical ORF sequences from different isoforms.
 
 See [[Sequence Manipulation Wiki]] for usage details.
 
