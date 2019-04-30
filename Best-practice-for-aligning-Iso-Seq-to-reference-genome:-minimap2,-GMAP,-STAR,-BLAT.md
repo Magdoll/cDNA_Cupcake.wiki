@@ -1,4 +1,4 @@
-Last Updated: 01/25/2019
+Last Updated: 04/29/2019
 
 **IMPORTANT:** This page is constantly updated given the constant improvements of splice aligners, please check back often.
 
@@ -7,6 +7,7 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 
 ***
 * <a href="#refminimap">Using minimap2 to align reads to a genome</a>
+* <a href="#desalt">Using deSALT to align reads to a genome</a>
 * <a href="#refgmap">Using GMAP to align reads to a genome</a>
 * <a href="#refstar">Using STAR to align reads to a genome</a>
 * <a href="#refblat">Less Recommended: Using BLAT to align reads to a genome</a>
@@ -44,6 +45,22 @@ minimap2 -d hg38.mmi hg38.fasta
 ```
 
 Note that the strand is encoded using the FLAG field (see [minimap2 issue:88](https://github.com/lh3/minimap2/issues/88)) which is already properly handled by the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step).
+
+
+<a name="desalt"/>
+
+## Using deSALT to align reads to a genome
+
+[deSALT](https://github.com/hitbc/deSALT) ([preprint](https://www.biorxiv.org/content/10.1101/612176v2)) uses similar concepts to minimap2 and is also an ultra-fast spliced aligner made for long read transcriptome data. Based on preliminary testing, it performs slightly better than minimap2 at mapping very short (10-50 bp) exons in test human dataset.
+
+An example deSALT command usage is:
+
+```
+deSALT index hg38_noalt.fa hg38_noalt.deSALT.index
+deSALT aln hg38_noalt.deSALT.index/ flnc.fasta -t 30 -x ccs -o flnc.fasta.sam
+```
+
+Note that deSALT is a relatively new aligner (released Apr 2019) and we expect the parameters and performances will change frequently. Please always refer to deSALT's GitHub repo for latest versions and recommendations.
 
 
 <a name="refgmap"/>
