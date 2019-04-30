@@ -1,4 +1,4 @@
-Last Updated: 07/16/2018
+Last Updated: 04/30/2019
 
 ## Python Requirement
 * Biopython (used by many scripts in this subrepo)
@@ -26,7 +26,7 @@ export PATH=$PATH:<path_to_Cupcake>/sequence
 * <a href="#lq"> `filter_lq_isoforms.py`: Filter LQ isoforms using customized FL count and expected accuracy cutoff.</a>
 * <a href="#sam2bam"> `sam_to_bam.py`: Convert SAM to BAM using [samtools](https://github.com/samtools/samtools).
 * <a href="#sam2gff3"> `sam_to_gff3.py`: Convert SAM to [GFF3](https://uswest.ensembl.org/info/website/upload/gff3.html) format using BioPython and [BCBio](https://biopython.org/wiki/GFF_Parsing) GFF library. 
-
+* <a href="#ORFgroup"> `group_ORF_sequences.py`: Group identical ORF sequences.
 
 ## Detailed Documentation
 
@@ -247,3 +247,24 @@ Convert SAM file to [GFF3](https://uswest.ensembl.org/info/website/upload/gff3.h
 ```
 usage: sam_to_gff3.py  [-i INPUT_FASTA]  sam_filename
 ```
+
+<a name="ORFgroup"/>
+
+### Group identical ORF sequences
+
+
+You can predict ORF sequences using tools such as [GMST](https://www.ncbi.nlm.nih.gov/pubmed/25870408) and [ANGEL](https://github.com/PacificBiosciences/ANGEL). Different isoforms may encode for the same protein sequences. This script will group fully identical ORF sequences and de-duplicate them.
+
+```
+usage: group_ORF_sequences.py FAA_FILENAME OUTPUT_PREFIX [--is_pbid]
+```
+
+Use the optional parameter `--is_pbid` only if your .faa file have sequence IDs that have the format `PB.X.Y`.
+
+For example, if you run:
+
+```
+group_ORF_sequences.py test.faa test.dedup --is_pbid
+```
+
+This will generate two output files, `test.dedup.faa` and `test.dedup.group.txt`. The `.group.txt` file will tell you which sequences from the input file have identical ORFs. 
