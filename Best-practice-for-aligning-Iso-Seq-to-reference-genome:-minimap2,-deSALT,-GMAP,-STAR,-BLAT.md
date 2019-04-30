@@ -60,7 +60,7 @@ deSALT index hg38_noalt.fa hg38_noalt.deSALT.index
 deSALT aln hg38_noalt.deSALT.index/ flnc.fasta -t 30 -x ccs -o flnc.fasta.sam
 ```
 
-Note that deSALT is a relatively new aligner (released Apr 2019) and we expect the parameters and performances will change frequently. Please always refer to deSALT's GitHub repo for latest versions and recommendations.
+Note that deSALT is a relatively new aligner (released Apr 2019) and we expect the parameters and performances to change frequently. Please always refer to deSALT's GitHub repo for latest versions and recommendations.
 
 
 <a name="refgmap"/>
