@@ -6,7 +6,7 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 
 
 ***
-* <a href="#refminimap">Using minimap2 to align reads to a genome</a>
+* <a href="#minimap">Using minimap2 to align reads to a genome</a>
 * <a href="#desalt">Using deSALT to align reads to a genome</a>
 * <a href="#refgmap">Using GMAP to align reads to a genome</a>
 * <a href="#refstar">Using STAR to align reads to a genome</a>
@@ -18,7 +18,7 @@ Currently, we recommend minimap2 for mapping Iso-Seq data to a reference genome.
 
 
 
-<a name="refminimap2"/>
+<a name="minimap"/>
 
 ## Using minimap2 to align reads to a genome
 
