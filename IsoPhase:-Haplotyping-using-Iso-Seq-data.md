@@ -40,7 +40,7 @@ $ source activate anaCogent
 ## What you will need for phasing
 
 1. Reference genome, in fasta format
-2. Full-length (CCS/HiFi) reads, in fastq format
+2. Full-length (CCS/HiFi) reads, in fastq format (best if filtered for accuracy!, see below)
 3. Annotation GFF file using Iso-Seq data, where each isoform has ID format `PB.X.Y`
 4. Association file linking individual full-length reads to isoforms `PB.X.Y`
 
@@ -59,6 +59,19 @@ bamtools convert -format fastq -in unpolished.flnc.bam > flnc.fastq
 ```
 
 **NOTE: By default, Iso-Seq 3 is run with CCS QV=OFF! Hence, all QVs will be 0. In order to run IsoPhase, you must run CCS with QV=ON!**
+
+
+It is best if you provide the FLNC FASTQ with more than the (usual suggested) minimum accuracy of 80%. Lower accuracy FLNC is fine for the usual Iso-Seq clustering algorithm because low-quality isoforms are separated from high-quality isoforms at output.
+
+To filter the FLNCs, you can either re-run Iso-Seq Classify Only with QV=ON and min-accuracy=0.99, or, you can take the FLNC FASTQ and filter using the following scripts from Cupcake:
+
+```
+python <path_to_cupcake>/sequence/calc_expected_accuracy_from_fastq.py flnc.fastq flnc.exp_acc.fastq --qv_trim_5=0 --qv_trim_3=0
+
+python <path_to_cupcake>/sequence/filter_lq_isoforms.py --is_flnc --min_exp_acc=0.99 flnc.exp.fastq flnc.filtered_acc99.fastq
+```
+
+
 
 #### Annotation GFF file
 
