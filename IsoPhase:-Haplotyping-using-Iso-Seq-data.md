@@ -66,9 +66,12 @@ It is best if you provide the FLNC FASTQ with more than the (usual suggested) mi
 To filter the FLNCs, you can either re-run Iso-Seq Classify Only with QV=ON and min-accuracy=0.99, or, you can take the FLNC FASTQ and filter using the following scripts from Cupcake:
 
 ```
-python <path_to_cupcake>/sequence/calc_expected_accuracy_from_fastq.py flnc.fastq flnc.exp_acc.fastq --qv_trim_5=0 --qv_trim_3=0
+python <path_to_cupcake>/sequence/calc_expected_accuracy_from_fastq.py \
+     flnc.fastq flnc.exp_acc.fastq \
+     --qv_trim_5=0 --qv_trim_3=0
 
-python <path_to_cupcake>/sequence/filter_lq_isoforms.py --is_flnc --min_exp_acc=0.99 flnc.exp.fastq flnc.filtered_acc99.fastq
+python <path_to_cupcake>/sequence/filter_lq_isoforms.py --is_flnc --min_exp_acc=0.99 \
+     flnc.exp.fastq flnc.filtered_acc99.fastq
 ```
 
 
