@@ -1,4 +1,4 @@
-Last Updated: 05/22/2019
+Last Updated: 06/03/2019
 
 ***
 
@@ -218,3 +218,13 @@ by_loci/PB.12426_size82 82  5   2   2
 by_loci/PB.21892_size59 59  0   0   0
 by_loci/PB.21890_size531    531 2   2   2
 ```
+
+You can also collect all the VCFs from each separate directory into a single file using:
+
+```
+python ~/GitHub/cDNA_Cupcake/phasing/utils/collect_all_vcf.py
+```
+
+which generates a summarized SNP VCF file `IsoSeq_IsoPhase.vcf`. NOTE however, that this file only contains SNP information - but not isoform information, since that is specific to each gene locus.
+
+
