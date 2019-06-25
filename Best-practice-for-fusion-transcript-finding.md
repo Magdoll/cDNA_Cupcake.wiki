@@ -31,3 +31,24 @@ fusion_finder.py --input input.fasta -s input.fasta.minimap2.sorted.sam \
      --min_locus_coverage_bp 500 -d 1000000
 ```
 
+The output from `fusion_finder.py` will be:
+```
+output.fusion.gff
+output.fusion.rep.fq
+output.fusion.abundance.txt
+```
+
+
+## Classify Fusion Genes using SQANTI2
+
+[SQANTI2](https://github.com/Magdoll/SQANTI2/) now supports classifying fusion transcripts. You will need to use the `--is_fusion` parameter.
+
+Note, however, that SQANTI2 *will* re-align the transcripts and if you were using different alignment parameters, the results may differ slightly. You could make a copy of `sqanti_qc2.py` and [modify the aligner options](https://github.com/Magdoll/SQANTI2/blob/master/sqanti_qc2.py#L60) so the results are consistent.
+
+```
+python sqanti_qc2.py output.fusion.rep.fq gencode.v29.annotation.gtf hg38.fa \
+     --aligner_choice=minimap2 --is_fusion
+```
+
+The output from SQANTI2 includes the `.classification.txt` which will tell you which annotated (or novel) genes each component of a fusion maps to.
+
