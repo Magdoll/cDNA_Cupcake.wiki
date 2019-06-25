@@ -1,4 +1,4 @@
-Last Updated: 01/25/2019
+Last Updated: 06/25/2019
 
 
 * <a href="#what">What is Cupcake ToFU?</a>
@@ -478,7 +478,39 @@ FASTQ_FILENAME=optional.rep.fastq
 ## Finding fusion genes
 
 The usage of the script `fusion_finder.py` is pretty much identical to usage of the `collapse_isoforms_by_sam.py` script. 
+
 In fact, `collapse_isoforms_by_sam.py` by default **ignores** chimeric transcripts because it requires that a single continuous alignment has at least 99% coverage. (The 99% threshold can be lowered using the `-c` option.)
+
+
+```
+usage: fusion_finder.py [-h] [--input INPUT] [--fq] -s SAM -o PREFIX
+                        [--cluster_report_csv CLUSTER_REPORT_CSV]
+                        [--dun-merge-5-shorter] [-c MIN_LOCUS_COVERAGE]
+                        [--min_locus_coverage_bp MIN_LOCUS_COVERAGE_BP]
+                        [-t MIN_TOTAL_COVERAGE] [-d MIN_DIST_BETWEEN_LOCI]
+
+optional arguments:
+  --input INPUT         Input FA/FQ filename
+  --fq                  Input is a fastq file (default is fasta)
+  -s SAM, --sam SAM     Sorted GMAP SAM filename
+  -o PREFIX, --prefix PREFIX
+                        Output filename prefix
+  --cluster_report_csv CLUSTER_REPORT_CSV
+                        cluster_report.csv, optional, if given will generate
+                        count info.
+  --dun-merge-5-shorter
+                        Don't collapse shorter 5' transcripts (default: turned
+                        off)
+  -c MIN_LOCUS_COVERAGE, --min_locus_coverage MIN_LOCUS_COVERAGE
+                        Minimum per-locus coverage in percentage (default:
+                        0.05)
+  --min_locus_coverage_bp MIN_LOCUS_COVERAGE_BP
+                        Minimum per-locus coverage in bp (default: 1 bp)
+  -t MIN_TOTAL_COVERAGE, --min_total_coverage MIN_TOTAL_COVERAGE
+                        Minimum total coverage (default: 0.99)
+  -d MIN_DIST_BETWEEN_LOCI, --min_dist_between_loci MIN_DIST_BETWEEN_LOCI
+                        Minimum distance between loci, in bp (default: 10000)
+```
 
 The criteria for fusion candidates used in `fusion_finder.py` is currently that a single transcript must:
 
