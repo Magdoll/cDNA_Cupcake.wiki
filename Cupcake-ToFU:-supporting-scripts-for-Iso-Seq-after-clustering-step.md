@@ -294,7 +294,7 @@ PB.2.4  2
 which then allows you to run:
 
 ```
-filter_by_count.py output.collapsed
+filter_by_count.py output.collapsed --dun_use_group_count
 ```
 
 
