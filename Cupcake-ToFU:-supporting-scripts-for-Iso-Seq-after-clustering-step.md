@@ -1,4 +1,4 @@
-Last Updated: 06/25/2019
+Last Updated: 07/11/2019
 
 
 * <a href="#what">What is Cupcake ToFU?</a>
@@ -10,6 +10,7 @@ Using Cupcake ToFU scripts:
 * <a href="#collapse1">Collapse redundant isoforms (no genome)</a>
 * <a href="#count">Obtain associated count information</a>
 * <a href="#barcode">Obtain associated count information by barcode</a>
+* <a href="#countFL">Obtain associated count information if mapping FL reads</a>
 * <a href="#filtercount">Filter collapse results by minimum FL count support</a>
 * <a href="#filtersubset">Filter away 5' degraded isoforms</a>
 * <a href="#chain">Chaining samples together</a>
@@ -262,6 +263,41 @@ m54119_170713_231222/13828314/1070_72_CCS,-,1,1,1,31,1029,1060,10,0
 ```
 
 Note that barcode identification only works for full-length reads, so the output from `get_counts_by_barcode.py` only shows FL counts for each unique isoform. 
+
+
+<a name="countFL"/>
+
+## Obtain associated count information if mapping FL read
+
+If you mapped FLNC reads instead of HQ isoforms, there is no `cluster_report.csv` and you won't be able to run `get_abundance_post_collapsed.py`. Instead, you can make a "mock" abundance.txt file for the FLNC collapsed result using the Linux commands below. 
+
+Suppose your collapsed output prefix is `out.collapsed.*`. You need to generate the file `output.collapsed.abundance.txt`.
+
+```
+echo -e "pbid\tcount_fl" > output.collapsed.abundance.txt
+paste <(awk '{print $1}' output.collapsed.group.txt) <(awk -F , '{print NF}' output.collapsed.group.txt ) >> output.collapsed.abundance.txt
+```
+
+This will generate an output that has the format:
+
+```
+pbid    count_fl
+PB.1.1  1
+PB.1.2  2
+PB.1.3  2
+PB.2.1  26
+PB.2.2  1
+PB.2.3  37
+PB.2.4  2
+```
+
+which then allows you to run:
+
+```
+filter_by_count.py output.collapsed
+```
+
+
 
 
 <a name="filtercount"/>
