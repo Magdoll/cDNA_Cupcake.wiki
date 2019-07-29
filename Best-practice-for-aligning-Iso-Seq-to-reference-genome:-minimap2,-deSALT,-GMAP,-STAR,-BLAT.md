@@ -1,4 +1,4 @@
-Last Updated: 05/02/2019
+Last Updated: 07/29/2019
 
 **IMPORTANT:** This page is constantly updated given the constant improvements of splice aligners, please check back often.
 
@@ -95,7 +95,29 @@ It is recommended to follow up with the [Cupcake collapse_isoforms_by_sam.py scr
 
 ## Using STAR to align reads to a genome
 
-The default STAR parameters do not work well for PacBio. We have recently done some in-house testing and recommend using the [latest STAR from GitHub and using some modified parameters](https://github.com/PacificBiosciences/cDNA_primer/wiki/Bioinfx-study:-Optimizing-STAR-aligner-for-Iso-Seq-data). 
+The default STAR parameters do not work well for PacBio. We currently use:
+
+```
+STARlong --runMode alignReads \
+  --readNameSeparator space \
+  --outFilterMultimapScoreRange 1 \
+  --outFilterMismatchNmax 2000 \
+  --winAnchorMultimapNmax 200 \
+  --scoreGapNoncan -20 \
+  --scoreGapGCAG -4 \
+  --scoreGapATAC -8 \
+  --scoreDelBase -1 \
+  --scoreDelOpen -1 \
+  --scoreInsOpen -1 \
+  --scoreInsBase -1 \
+  --seedSearchLmax 30 \
+  --seedSearchStartLmax 50 \
+  --seedPerReadNmax 100000 \
+  --seedPerWindowNmax 1000 \
+  --alignTranscriptsPerReadNmax 100000 \
+  --alignTranscriptsPerWindowNmax 10000 \
+  --alignEndsType Local 
+```
 
 It is recommended to follow up with the [Cupcake collapse_isoforms_by_sam.py script](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to filter out low quality alignments and obtain non-redundant genes and transcript isoforms.
 
