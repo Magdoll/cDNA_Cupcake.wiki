@@ -14,8 +14,6 @@ All test data used in this wiki is available in the [annotation/test_data](https
 * <a href="#make">`make_file_for_subsampling_from_collapsed.py`: Prepare file for running subsampling (rarefaction curve).</a>
 * <a href="#subsample">`subsample.py`: Running subsamping. Results can be plotted with Excel graphics and R, etc.</a>
 
-* <a href="#flnc">Don't have Iso-Seq cluster output? Making it work with just FLNC reads.</a>
-
 ## Detailed Documentation
 
 <a name="make"/>
