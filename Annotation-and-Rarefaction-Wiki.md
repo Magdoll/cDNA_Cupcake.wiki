@@ -51,7 +51,7 @@ make_file_for_subsampling_from_collapsed.py -i test -o test.for_subsampling.txt 
    -m2 test.classification.txt
 ```
 
-The output [test.for_subsampling.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.for_submsampling.txt) will look like this:
+The output [test.for_subsampling.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.for_subsampling.txt) will look like this:
 
 
 | pbid | pbgene | length | refisoform | refgene | category | fl_count |
@@ -97,9 +97,6 @@ subsample.py --by pbgene --min_fl_count 2 --step 1000 --range "(1000,3000)" \
   test.for_subsampling.txt  > test.1to3k.by_pbgene.rarefaction.txt
 ```
 
-The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.1to3k.by_pbgene.rarefaction.txt).
-
-
 We will now run subsampling at the *gene* and *isoform* level, then plot them using R on the same figure.
 
 ```
@@ -127,3 +124,6 @@ The first plot shows rarefaction curve at the gene and isoform level.
 
 ![](https://github.com/Magdoll/images_public/blob/master/github_annotation_test_rarefaction/Rplot_test.all.gene_vs_isoform.min_fl_2.png)
 
+The second plot shows rarefaction curve at the isoform level, by SQANTI2 classification category.
+
+![](https://github.com/Magdoll/images_public/blob/master/github_annotation_test_rarefaction/Rplot_test.by_cat.isoforms.min_fl_2.png)
