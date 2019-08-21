@@ -12,7 +12,7 @@ All test data used in this wiki is available in the [annotation/test_data](https
 ## List of Scripts
 
 * <a href="#make">`make_file_for_subsampling_from_collapsed.py`: Prepare file for running subsampling (rarefaction curve).</a>
-* <a href="#subsample">`subsample.py`: Running subsamping. Results can be plotted with Excel graphics and R, etc.</a>
+* <a href="#subsample">`subsample.py` and `subsample_with_category`: Running subsampling.</a>
 
 ## Detailed Documentation
 
