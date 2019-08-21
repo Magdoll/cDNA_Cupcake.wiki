@@ -1,4 +1,4 @@
-Last Updated: 01/19/2019
+Last Updated: 08/21/2019
 
 ## Python Requirement
 
@@ -7,50 +7,16 @@ Last Updated: 01/19/2019
 ## Test Data
 
 All test data used in this wiki is available in the [annotation/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/annotation/test_data) directory.
-
-All scripts in this directory assume that you are working with Iso-Seq data after it has run through [Iso-Seq cluster](https://github.com/PacificBiosciences/cDNA_primer/wiki/RS_IsoSeq-%28v2.3%29-Tutorial-%232.-Isoform-level-clustering-%28ICE-and-Quiver%29) and [collapsed results to a genome](https://github.com/PacificBiosciences/cDNA_primer/wiki/tofu-Tutorial-(optional).-Removing-redundant-transcripts). It assumes the unique isoform IDs have format like `PB.1.1|chr1:1373734-1375198(-)|i0HQ_Alz|c1485/f9p8/746` like in the example [test.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq) FASTQ file. 
-
  
 
 ## List of Scripts
 
-* <a href="#matchannot">`parse_matchAnnot.py`: Parse matchAnnot results into summary format.</a>
 * <a href="#make">`make_file_for_subsampling_from_collapsed.py`: Prepare file for running subsampling (rarefaction curve).</a>
 * <a href="#subsample">`subsample.py`: Running subsamping. Results can be plotted with Excel graphics and R, etc.</a>
 
 * <a href="#flnc">Don't have Iso-Seq cluster output? Making it work with just FLNC reads.</a>
 
 ## Detailed Documentation
-
-<a name="matchannot"/>
-
-### Parse matchAnnot results into summary format
-
-Requirement: You must have run Iso-Seq cluster and post-processed it with the collapse script to get the unique isoform FASTQ file (ex: [test.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq)).
-
-You should already have [matchAnnot](https://github.com/TomSkelly/matchAnnot) installed according to instructions.
-
-Here we'll first describe an example of running matchAnnot. We will need to make a sorted SAM file first.
-```
-gmap -D /home/user/gmap_db -d hg38 -f samse -n 0 -t 12 -z sense_force test.fq > test.fq.sam
-sort -k 3,3 -k 4,4n test.fq.sam > test.fq.sorted.sam
-```
-
-Then we run matchAnnot to compare it against Gencode:
-```
-matchAnnot.py --gtf=gencode.v25.annotation.gtf test.fq.sorted.sam > \
-   test.fq.sorted.sam.matchAnnot.txt
-```
-
-You can see the [matchAnnot output here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq.sorted.sam.matchAnnot.txt). For detailed explanation of the output, refer to the matchAnnot GitHub page.
-
-We will now run the parse script to summarize matchAnnot's results. For each input sequence, the script outputs the highest scoring isoform/gene, or says `NA` if no matches were found.
-
-```
-parse_matchAnnot.py test.rep.fq test.rep.fq.sorted.sam.matchAnnot.txt
-```
-
-The output file is [test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt). 
 
 <a name="make"/>
 
@@ -78,31 +44,22 @@ By default, single exons are excluded. If you want to include it, use `--include
 
 It will automatically look for `test.gff`, `test.abundance.txt` and `test.rep.fq`, so make sure the three files exist.
 
-In addition, the script can also add on the matchAnnot parsed result, should you want to subsample based on the number of known isoforms/genes. 
+In addition, the script can also add on the [SQANTI2](https://github.com/Magdoll/SQANTI2/) classification result, should you want to subsample based on the number of known isoforms/genes. 
 
 ```
 make_file_for_subsampling_from_collapsed.py -i test -o test.for_subsampling.txt \
-   -m1 test.rep.fq.sorted.sam.matchAnnot.txt.parsed.txt
-```
-
-Or if you have run SQANTI/SQANTI2 and want to use the classified gene/isoform annotation:
-
-```
-make_file_for_subsampling_from_collapsed.py -i test -o test.for_subsampling.txt 
-   -m2 test.rep.fq.classification.txt
+   -m2 test.classification.txt
 ```
 
 The output [test.for_subsampling.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.for_submsampling.txt) will look like this:
 
-```
-pbid	pbgene	length	refisoform	refgene	fl_count
-PB.1.1	1	746	AURKAIP1-001	AURKAIP1	9
-PB.2.1	2	899	GNB1-201	GNB1	3
-PB.3.1	3	857	RPL22-001	RPL22	6
-PB.4.1	4	880	PARK7-004	PARK7	19
-PB.4.2	4	833	PARK7-001	PARK7	2
-PB.5.1	5	829	FBXO2-001	FBXO2	3
-```
+
+| pbid | pbgene | length | refisoform | refgene | category | fl_count |
+| ---- | ------ | ------ | ---------- | ------- | -------- | -------- |
+| PB.15650.14  |   15650  | 2627   | novel_PB.15650.14     |  TFDP2  | novel_in_catalog     |   3|
+| PB.19796.10  |   19796  | 2734   | novel_PB.19796.10     |  ZNF3   | novel_in_catalog     |   3|
+| PB.10034.17  |   10034  | 1959   | ENST00000457482.7     |  TCF4   | full-splice_match    |   3|
+| PB.18454.7   |   18454  | 2732   | ENST00000353205.5     |  NFYA   | full-splice_match    |   3 |
 
 And now we are ready to do subsampling!
 
