@@ -56,10 +56,10 @@ The output [test.for_subsampling.txt](https://github.com/Magdoll/cDNA_Cupcake/bl
 
 | pbid | pbgene | length | refisoform | refgene | category | fl_count |
 | ---- | ------ | ------ | ---------- | ------- | -------- | -------- |
-| PB.15650.14  |   15650  | 2627   | novel_PB.15650.14     |  TFDP2  | novel_in_catalog     |   3|
-| PB.19796.10  |   19796  | 2734   | novel_PB.19796.10     |  ZNF3   | novel_in_catalog     |   3|
-| PB.10034.17  |   10034  | 1959   | ENST00000457482.7     |  TCF4   | full-splice_match    |   3|
-| PB.18454.7   |   18454  | 2732   | ENST00000353205.5     |  NFYA   | full-splice_match    |   3 |
+| PB.15650.14  |   15650  | 2627   | xxxx     |  TFDP2  | novel_in_catalog     |   3|
+| PB.19796.10  |   19796  | 2734   | xxxx     |  ZNF3   | novel_in_catalog     |   3|
+| PB.10034.17  |   10034  | 1959   | xxxx     |  TCF4   | full-splice_match    |   3|
+| PB.18454.7   |   18454  | 2732   | xxxx     |  NFYA   | full-splice_match    |   3 |
 
 And now we are ready to do subsampling!
 
