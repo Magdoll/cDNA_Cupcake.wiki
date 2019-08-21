@@ -89,26 +89,41 @@ optional arguments:
   --step STEP           Step size (default: 10000)
 ``` 
 
-If you don't specify the `--range` option, it will use all the transcripts. For Iso-Seq data which often uses size selection, it is recommended that you plot rarefaction curves for each size bin individually to better understand sampling efforts in different bins. 
+If you don't specify the `--range` option, it will use all the transcripts. You can plot rarefaction curves for each size bin individually to better understand sampling efforts in different bins. 
 
-We can first subsample by the collapse script gene ID (which is determined solely based on genomic locus overlap) in the 0-1kb range of transcripts:
+We can subsample by the collapse script gene ID (which is determined solely based on genomic locus overlap) in the 1-3kb range of transcripts:
 ```
-subsample.py --by pbgene --min_fl_count 2 --step 100 --range "(0,1000)" \
-  test.for_submsampling.txt  > test.0to1k.by_pbgene.rarefaction.txt
-```
-
-The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.0to1k.by_pbgene.rarefaction.txt).
-
-Alternatively, we can use matchAnnot's results against Gencode to figure out our sampling efforts on the gene level based on known annotations:
-```
-subsample.py --by refgene --min_fl_count 2 --step 100 --range "(0,1000)" \
-  test.for_submsampling.txt  > test.0to1k.by_refgene.rarefaction.txt
+subsample.py --by pbgene --min_fl_count 2 --step 1000 --range "(1000,3000)" \
+  test.for_subsampling.txt  > test.1to3k.by_pbgene.rarefaction.txt
 ```
 
-The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.0to1k.by_refgene.rarefaction.txt).
+The output is [here](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.1to3k.by_pbgene.rarefaction.txt).
 
-We can import both results into an excel sheet and easily compare them side-by-side.
 
-For more realistic rarefaction curves, see [Iso-Seq wiki: Simulated rarefaction curves based on real data](https://github.com/PacificBiosciences/cDNA_primer/wiki/Bioinfx-study:-Sampling-depth%3F-Simulated-rarefaction-curves-based-on-real-data).
+We will now run subsampling at the *gene* and *isoform* level, then plot them using R on the same figure.
 
+```
+subsample.py --by refgene --min_fl_count 2 --step 1000 \
+   test.for_subsampling.txt > test.rarefaction.by_refgene.min_fl_2.txt 
+
+subsample.py --by refisoform --min_fl_count 2 --step 1000 \
+   test.for_subsampling.txt > test.rarefaction.by_refisoform.min_fl_2.txt 
+```
+
+Alternatively, we can use SQANTI2 classification results to subsample by category:
+
+```
+subsample_with_category.py --by refisoform --min_fl_count 2 --step 1000 \
+    test.for_subsampling.all.txt > \
+    test.rarefaction.by_refisoform.min_fl_2.by_category.txt
+```
+
+
+### Plotting Rarefaction Curves in R
+
+You can follow the [R script](https://github.com/Magdoll/cDNA_Cupcake/blob/master/annotation/test_data/test.plotRarefaction.Rhistory) in the test data directory to plot rarefaction curves.
+
+The first plot shows rarefaction curve at the gene and isoform level.
+
+![](https://github.com/Magdoll/images_public/blob/master/github_annotation_test_rarefaction/Rplot_test.all.gene_vs_isoform.min_fl_2.png)
 
