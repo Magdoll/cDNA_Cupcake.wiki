@@ -1,4 +1,4 @@
-Last Updated: 01/30/2019
+Last Updated: 09/16/2019
 
 **NOTE: The guidelines on this wiki are NOT officially supported by PacBio and are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -233,16 +233,13 @@ This step is optional, but I recommend using SQANTI/SQANTI2 filter to remove lib
 ```
 python sqanti_filter2.py \
      flnc.5merge.collapsed.rep_classification.txt \
-     flnc.5merge.collapsed.rep.renamed.fasta 
+     flnc.5merge.collapsed.rep.renamed.fasta \
+     flnc.5merge.collapsed.rep.fa.sam \
+     flnc.5merge.collapsed.gff
 ```
 
-The output filtered fasta file is `flnc.5merge.collapsed.rep_classification.filtered_lite.fasta`, which we can run through SQANTI/SQANTI2 again to generate an annotation report:
+The output filtered fasta file is `flnc.5merge.collapsed.rep_classification.filtered_lite.fasta`.
 
-```
-python sqanti_qc2.py -t 30 \
-     flnc.5merge.collapsed.rep_classification.filtered_lite.fasta \ 
-     gencode.v28.annotation.gtf hg38.fa
-```
 
 <a name="collate"/>
 
