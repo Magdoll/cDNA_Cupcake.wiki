@@ -1,8 +1,8 @@
-Last Updated: 04/30/2019
+Last Updated: 10/02/2019
 
 ## Python Requirement
-* Biopython (used by many scripts in this subrepo)
-* [BCBio](https://biopython.org/wiki/GFF_Parsing) (used only by `sam_to_gff3.py`)
+* [Biopython](https://anaconda.org/anaconda/biopython)
+* [BCBio](https://anaconda.org/bioconda/bcbiogff)
 
 ## How to Use this Repo
 
@@ -21,7 +21,6 @@ export PATH=$PATH:<path_to_Cupcake>/sequence
 * <a href="#sort">`sort_fasta_by_len.py`: sort fasta file by length (increasing or decreasing).</a>
 * <a href="#get"> `get_seqs_from_list.py`: extract list of sequences given a fasta file and a list of IDs.</a>
 * <a href="#errgenome"> `err_correct_w_genome.py`: generate fasta sequences given genome and SAM file.</a>
-* <a href="#sumsam"> `summarize_gmap_sam.py`: Summarize SAM file.</a>
 * <a href="#expacc"> `calc_expected_accuracy_from_fastq.py`: Calculate expected accuracy from FASTQ file.</a>
 * <a href="#lq"> `filter_lq_isoforms.py`: Filter LQ isoforms using customized FL count and expected accuracy cutoff.</a>
 * <a href="#sam2bam"> `sam_to_bam.py`: Convert SAM to BAM using [samtools](https://github.com/samtools/samtools).
@@ -150,27 +149,6 @@ gmap -D /home/gmap_db -d hg38 -f samse -n 0 -t 12 input.fasta > input.fasta.sam 
 err_correct_w_genome.py hg38.fa input.fasta.sam input.hg38_corrected.fasta
 
 ```
-
-<a name="sumsam"/>
-
-### Summarize (GMAP) SAM file
-
-The script `summarize_gmap_sam.py` produces a simple tab-delimited report file that shows you a human-readable format for each aligned read in a (GMAP) SAM file.
-
-Usage:
-```
-summarize_gmap_sam.py <input_fasta_or_fastq> <gmap_sam_file>
-```
-
-The output will look something like this:
-
-```
-id  qLength qCoverage   identity    unique
-i2_HQ_sample1|c36312/f3p0/1169   1076    1.0000  1.0000  Y
-i1_HQ_sample1|c14559/f3p0/1177   1074    1.0000  0.9991  Y
-```
-
-where `qLength` is the length of the sequence, `qCoverage` is how much of the sequence was aligned, `identity` is the alignment identity, and `unique` is if the read is uniquely aligned. If there are multiple alignments for that read, each alignment will be reported on a separate line (but not necessarily sorted, unless the SAM file itself is sorted).
 
 <a name="expacc"/> 
 
