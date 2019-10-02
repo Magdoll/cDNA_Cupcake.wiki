@@ -200,14 +200,14 @@ usage: filter_by_count.py
     [--min_count MIN_COUNT] [--dun_use_group_count] input_prefix
 ```
 
-Now that we have the collapsed result and the count information associated with each unique isoform, we can further filter out isoforms with low FL count support. Currently, by default (in SA3.2 and up), an HQ isoform (and hence a unique isoform) must have at least 2 or more FL supporting it.
+Now that we have the collapsed result and the count information associated with each unique isoform, we can further filter out isoforms with low FL count support. Currently, by default, an HQ isoform (and hence a unique isoform) must have at least 2 or more FL supporting it.
 
-So if we use a minimum of 2 FL counts as a cutoff:
+If we use a minimum of 10 FL counts as a cutoff:
 ```
-filter_by_count.py test.collapsed --min_count=2 --dun_use_group_count
+filter_by_count.py --min_count 10 --dun_use_group_count test.collapsed
 ```
 
-We will see that the output files [test.collapsed.min_fl_2.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.gff), [test.collapsed.min_fl_2.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.abundance.txt), and [test.collapsed.min_fl_2.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.rep.fq) are identical to the original input files. That is because each of the unique isoforms already have at least 2 FL count support. You can try raising `--min_count` to higher cutoffs to see how the results differ.
+We will see that the output files are [test.collapsed.min_fl_10.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_10.gff), [test.collapsed.min_fl_10.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_10.abundance.txt), and [test.collapsed.min_fl_10.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_10.rep.fq).
 
 
 <a name="filtersubset"/>
