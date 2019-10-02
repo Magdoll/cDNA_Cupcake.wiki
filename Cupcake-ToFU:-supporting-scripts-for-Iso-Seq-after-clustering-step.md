@@ -113,18 +113,15 @@ The output files are [test.collapsed.gff](https://github.com/Magdoll/cDNA_Cupcak
 
 There's also [test.ignored_ids.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.ignored_ids.txt), which shows us which sequences were ignored because they were unmapped or have too low coverage (you can change cutoff using `-c` option, default is 0.99), too low identity (`-i` option, default is 0.85). 
 
-We can also look at [test.group.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.group.txt) to see how much collapse/merging of identical isoforms there is. For example,
+We can also look at [test.collapsed.group.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.group.txt) to see how much collapse/merging of identical isoforms there is. For example,
 
 ```
-PB.11.1	i1_HQ_sample2fa9d6|c14115/f2p0/1786,i1_HQ_sample2fa9d6|c63/f4p1/1764,i1_HQ_sample2fa9d6|c10738/f3p0/1780,i1_HQ_sample2fa9d6|c16922/f13p0/1801,i1_HQ_sample2fa9d6|c17066/f4p2/1763,i1_HQ_sample2fa9d6|c17535/f3p1/1776,i1_HQ_sample2fa9d6|c33/f4p1/1764,i1_HQ_sample2fa9d6|c1232/f4p1/1820,i1_HQ_sample2fa9d6|c17518/f5p3/1805,i1_HQ_sample2fa9d6|c36/f4p0/1773,i1_HQ_sample2fa9d6|c19696/f2p1/1778,i1_HQ_sample2fa9d6|c2655/f2p1/1743,i1_HQ_sample2fa9d6|c4761/f2p0/1762,i1_HQ_sample2fa9d6|c6298/f2p0/1761,i1_HQ_sample2fa9d6|c8369/f2p1/1782,i1_HQ_sample2fa9d6|c17557/f3p2/1794,i1_HQ_sample2fa9d6|c16934/f4p3/1774
-PB.11.2	i0_HQ_sample2fa9d6|c17773/f3p1/678,i0_HQ_sample2fa9d6|c17662/f2p0/783
+PB.4.1  sample1_HQ_transcript/59
+PB.4.2  sample1_HQ_transcript/63,sample1_HQ_transcript/64
+PB.4.3  sample1_HQ_transcript/71
 ```
 
-shows that the unique isoform `PB.11.1` collapsed 17 identical isoforms, while `PB.11.2` collapsed two identical isoforms.
-
-We can verify this redundancy and subsequent collapse by visualizing the uncollapsed input (`hq_isoforms.fastq.bam`) and collapse output (`test.collapsed.gff`) through IGV:
-
-<a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png)</a>
+shows that the unique isoform `PB.4.2` collapsed 2 identical isoforms.
 
 The naming system for the post-collapse isoform is `PB.<loci_index>.<isoform_index>`. Each locus consists of a strand-specific locus with isoforms that overlap by at least 1 bp. So `PB.11.1` and `PB.11.2` means this locus has two isoforms. 
 
@@ -154,18 +151,19 @@ get_abundance_post_collapse.py test.collapsed cluster_report.csv
 
 And we get two output. One is the detailed per-read report [test.collapsed.read_stat.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.read_stat.txt). 
 
-The read stat file shows something like this:
+The read stat file associates each FL read (`id`) with an isoform (`pbid`):
+
 ```
 id  length  is_fl   stat    pbid
-movie1/158686/1880_58_CCS    1822    Y   unique  PB.11.1
-movie1/85521/1866_55_CCS 1811    Y   unique  PB.11.1
-movie1/88901/1842_58_CCS 1784    Y   unique  PB.11.1
-movie1/56367/1908_64_CCS 1844    Y   unique  PB.11.1
+m64012_190727_053041/105120134/ccs  NA  Y   unique  PB.16.1
+m64012_190727_053041/21628950/ccs   NA  Y   unique  PB.16.1
+m64012_190727_053041/114950281/ccs  NA  Y   unique  PB.16.1
+m64012_190727_053041/87229073/ccs   NA  Y   unique  PB.16.1
 ```
 
-Each full-length read is either `unmapped` (not part of the unique isoforms post collapse) or assigned uniquely to an unique isoform `PB.X.Y`. 
 
-The next file is [test.collapsed.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.abundance.txt), which aggregates this FL/nFL information into numbers.
+The next file is [test.collapsed.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.abundance.txt), which provides the FL count information.
+
 
 ```
 # -----------------
