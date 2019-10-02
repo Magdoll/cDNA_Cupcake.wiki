@@ -19,6 +19,7 @@ Using Cupcake ToFU scripts:
 ***
 
 ### Python Requirement
+* Python 3.7 
 * [BioPython](https://anaconda.org/bioconda/biopython)
 * [bx-python](https://anaconda.org/bcbio/bx-python)
 * <a href="#install">Installation of the Cupcake repository</a>
