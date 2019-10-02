@@ -219,15 +219,15 @@ The usage for `filter_away_subset.py` is:
 usage: filter_away_subset.py [--fuzzy_junction] input_prefix
 ```
 
-If we revisit the collapsed result for `PB.11.1` and `PB.11.2`, we'll notice that `PB.11.2` actually has the exonic structures as `PB.11.1`, it's just missing some of the 5' exons. 
+If we revisit the collapsed results, we'll notice that `PB.10.3, PB.10.4, PB.10.5, PB.10.6` have the same exonic structures as `PB.10.1` or `PB.10.2` but are missing some of the 5' exons. 
 
-<a href="https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png">![](https://dl.dropboxusercontent.com/u/47842021/wiki_isoseq_SA3.2/igv_snapshot_collapse_example1.png)</a>
+![](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/cupcake_filter_example2.png)
 
 Since the Clontech SMARTer cDNA kit used to create the full-length cDNA does not do cap trap, it is possible `PB.11.2` is just a degraded form of `PB.11.1`. In that case, we may wish to filter it away.
 
-Using the output from the last step:
+Using the output from the collapsed step:
 ```
-filter_away_subset.py test.collapsed.min_fl_2
+filter_away_subset.py test.collapsed
 ```
 
 We now obtained output files named [test.collapsed.min_fl_2.filtered.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.filtered.gff), [test.collapsed.min_fl_2.filtered.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.filtered.abundance.txt), and [test.collapsed.min_fl_2.filtered.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.min_fl_2.filtered.rep.fq). 
