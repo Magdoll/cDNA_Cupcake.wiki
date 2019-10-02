@@ -29,15 +29,12 @@ Python 3.7.4 (default, Aug 13 2019, 20:35:49)
 
 All of the above should work without error messages.
 
-## List of scripts
-
-## Detailed Documentation
 
 ### Calculate on-target rate from SAM alignment + probe BED file
 
 You will need:
 1. The input fasta file
-2. The aligned SAM file (see GMAP command below)
+2. The aligned SAM file 
 3. A tab-delimited probe [BED file](https://genome.ucsc.edu/FAQ/FAQformat#format1) with at least the first three columns and an optional 4th column of `<chrom> <start> <end> <gene_name>`. No headers allowed!
 
 You can generate the aligned SAM file using minimap2:
