@@ -271,7 +271,7 @@ Full usage is:
 usage: chain_samples.py [-h] [--fuzzy_junction FUZZY_JUNCTION]
                         [--dun-merge-5-shorter]
                         config_file
-                        {norm_fl,norm_nfl,norm_nfl_amb,count_fl,count_nfl,count_nfl_amb}
+                        {norm_fl,count_fl}
 ```
 
 where `--fuzzy_junction` is the maximum number of base differences allowed in junction sites to still be chained together (default is 5 bp). `--dun-merge-5-shorter` will chain a truncated 5' isoform in sample A with a longer, compatible isoform in sample B.
@@ -280,10 +280,10 @@ Try running the test data with two sets of params to see the difference:
 
 ```
 ## case 1: treat 5' truncated isoforms as same
-chain_samples.py sample.config norm_nfl
+chain_samples.py sample.config count_fl
 
 ## case 2: treat 5' truncated isoforms as different
-chain_samples.py sample.config norm_nfl --dun-merge-5-shorter
+chain_samples.py sample.config count_fl --dun-merge-5-shorter
 ```
 
 The first command will generate a (chained) set of 2 isoforms. The latter will generate 3. This is because `PB.2.1` in sample A is a truncated form of `PB.2.1` in sample B.
@@ -291,8 +291,6 @@ The first command will generate a (chained) set of 2 isoforms. The latter will g
 <a name="itchain"/>
 
 ## Experimental: Iterative Chaining
-
-Available: NOT in main branch yet. experimentally available in tofu2_v12
 
 NOTE: to use iterative chaining, you must first start with a clean directory. Absolutely nothing besides the config files ('sample.config1', 'sample.config2', etc....). And once you start running them iteratively, you should never delete any files (intermediate files are used as input to the next iteration) or change the order in which you iteratively chain the files.
 
@@ -335,7 +333,7 @@ FASTQ_FILENAME=optional.rep.fastq
 
 It is important that the first three lines from `sample.config1` remain **unchanged** except for the prefix change from `SAMPLE=` to `tmpSAMPLE=`. **Do not change the order of the samples from one config file to another**! Whenever you add a new sample, it must come after the existing samples. Basically we specify that the first 3 samples have already been chained by using the prefix `tmpSAMPLE=`.
 
-Now we run `chain_samples.py sample.config2 count_nfl`. You will see that now we have `tmp_sample4.XXX`.
+Now we run `chain_samples.py sample.config2 count_fl`. You will see that now we have `tmp_sample4.XXX`.
 
 ```
 # sample.config3
@@ -352,7 +350,7 @@ COUNT_FILENAME=touse.count.txt
 FASTQ_FILENAME=optional.rep.fastq
 ```
 
-Now we run `chain_samples.py sample.config3 count_nfl`. The final results are `tmp_sample5.XXX`, which, by the way, gets copied as `all_samples.chained_XXX` as well. So you can directly use the latest `all_samples.chained_XXX` as your final output.
+Now we run `chain_samples.py sample.config3 count_fl`. The final results are `tmp_sample5.XXX`, which, by the way, gets copied as `all_samples.chained_XXX` as well. So you can directly use the latest `all_samples.chained_XXX` as your final output.
 
 
 A few final notes on iterative chaining.
