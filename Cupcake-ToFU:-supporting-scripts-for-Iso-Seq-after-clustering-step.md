@@ -1,5 +1,6 @@
 Last Updated: 10/02/2019
 
+**IMPORTANT: This tutorial has been updated to reflect the outputs of Iso-Seq3 based on SMRTLink 8.0 output. Furthermore, Cupcake now uses Python 3.7!**
 
 * <a href="#what">What is Cupcake ToFU?</a>
 * <a href="#install">Installing Cupcake ToFU</a>
