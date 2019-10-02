@@ -48,7 +48,7 @@ So, the recommended next steps are:
 2. <a href="#collapse">Collapse identical isoforms to obtain final set of unique, full-length, high-quality isoforms</a>
 3. <a href="#filtercount">Obtain associated count information for each unique isoform</a>
 4. Running [SQANTI2](https://github.com/Magdoll/SQANTI2/) for classification and library artifact removal
-5. Fusion finding -- tutorial to come soon
+5. <a href=#fusion">Fusion gene finding</a>
 
 ***
  
