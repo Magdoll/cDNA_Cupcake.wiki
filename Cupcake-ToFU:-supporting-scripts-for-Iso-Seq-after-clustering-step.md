@@ -469,4 +469,4 @@ The output GFF file `hq_isoforms.fasta.fusion.gff` contains the information for 
 
 ## Summarizing junction and scrubbing junctions across multiple samples
 
-To summarize splice junction information and scrub junctions across multiple samples, see [Summarizing and Scrubbing Splice Junctions Across Samples](https://github.com/Magdoll/cDNA_Cupcake/wiki/Summarizing-and-Scrubbing-Splice-Junctions-Across-Samples). 
+We now recommend using [SQANTI2](https://github.com/Magdoll/SQANTI2/) to summarize junctions and filter for potential artifacts.
