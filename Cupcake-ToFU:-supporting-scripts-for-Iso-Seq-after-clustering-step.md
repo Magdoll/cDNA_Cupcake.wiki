@@ -1,4 +1,4 @@
-Last Updated: 07/11/2019
+Last Updated: 10/02/2019
 
 
 * <a href="#what">What is Cupcake ToFU?</a>
@@ -20,74 +20,62 @@ Using Cupcake ToFU scripts:
 ***
 
 ### Python Requirement
-* BioPython
-* bx-python
+* [BioPython](https://anaconda.org/bioconda/biopython)
+* [bx-python](https://anaconda.org/bcbio/bx-python)
 * <a href="#install">Installation of the Cupcake repository</a>
 
 <a name="what"/>
 
-### What is Cupcake ToFU?
+### What is Cupcake?
 
-Cupcake ToFU is a set of supporting scripts for processing Iso-Seq data that have gone through the CCS -> classify -> cluster process. The expected input is HQ (high-quality) isoform sequences, usually with the filename `hq_isoforms.fastq` or `all_quivered.hq.fastq`.
+Cupcake is a set of supporting scripts for processing Iso-Seq data. It expects either high-quality isoform sequences (output of Iso-Seq clustering step) or full-length reads (output of Iso-Seq classify step).
 
-Cupcake ToFU is not Iso-Seq! If you have raw movie files and need access to Iso-Seq, please refer to the [Iso-Seq SA3 wiki](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki).
+Cupcake is not Iso-Seq! If you have raw movie files and need access to Iso-Seq, please refer to the [Iso-Seq SA3 wiki](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki).
 
 
-### Do you need SMRTAnalysis/SMRTLink to run Cupcake ToFU?
+### Do you need SMRTAnalysis/SMRTLink to run Cupcake?
 
-No! Cupcake ToFU is not Iso-Seq. It is a set of downstream supporting scripts. You will need to compile and install it, but it only requires other scripts in the same repository and BioPython.
+No! Cupcake is not Iso-Seq. It is a set of downstream supporting scripts. 
 
-#### What does Cupcake ToFU scripts do?
+#### What does Cupcake scripts do?
 
-Understand that, after running through the Iso-Seq pipeline, you should now have the HQ isoform sequences. Each sequence is assumed to be 
-* Full-length (as indicated by presence of cDNA primers)
-* High-quality (predicted accuracy by default is >= 99%)
-* Supported by 2 or more FL reads (unless you changed the default or are using older versions).
-
-But it is possible that **some sequences represent identical/redundant isoforms**, so the number of sequences in `hq_isoforms.fastq` is not necessarily an accurate estimate of the number of unique isoforms. There are two main reasons for this:
-* Clustering algorithm tradeoff between sensitivity and specificity. 
-* Natural 5' degradation in RNA. 
+Understand that, after running through the Iso-Seq pipeline, you should now have the HQ isoform sequences or FLNC reads. Each sequence is assumed to be full-length, but sequences may be redundant as they represent the same transcripts.
 
 So, the recommended next steps are:
 
 1. <a href="https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT">Best practice for aligning Iso Seq to reference genome: minimap2, GMAP, STAR, BLAT</a>
 2. <a href="#collapse">Collapse identical isoforms to obtain final set of unique, full-length, high-quality isoforms</a>
 3. <a href="#filtercount">Obtain associated count information for each unique isoform</a>
-4. [Robust ORF prediction using ANGEL](https://github.com/PacificBiosciences/ANGEL)
+4. Running [SQANTI2](https://github.com/Magdoll/SQANTI2/) for classification and library artifact removal
 5. Fusion finding -- tutorial to come soon
-
-Cupcake TOFU provides support for step (2), (3), and (5). 
-
 
 ***
  
 <a name="install"/>
 
-### Installing Cupcake ToFU
+### Installing Cupcake 
 
-Unlike most of the other scripts in Cupcake (where you can just use it by directly copying the script or adding it to PYTHONPATH), using Cupcake ToFU does require installation. 
+Unlike most of the other scripts in Cupcake (where you can just use it by directly copying the script or adding it to PYTHONPATH), using Cupcake does require installation. 
 
-The prerequisite for installation is BioPython. You must already have BioPython installed. I also recommend using a Python distribution package like [Anaconda](https://www.continuum.io/why-anaconda) where you can maintain a clean install environment. 
+The prerequisite for installation is BioPython and bx-python. You must already have BioPython installed. I also recommend using a Python distribution package like [Anaconda](https://www.continuum.io/why-anaconda) where you can maintain a clean install environment. 
 
-Anaconda already comes with BioPython. If you already use [Cogent](https://github.com/Magdoll/Cogent) or [ANGEL](https://github.com/PacificBiosciences/ANGEL), you likely already have Anaconda already installed. Then installation Cupcake ToFU is like below:
+Anaconda already comes with BioPython. If you already use [Cogent](https://github.com/Magdoll/Cogent) or [ANGEL](https://github.com/PacificBiosciences/ANGEL), you likely already have Anaconda already installed. Then installation Cupcake is like below:
 
 ```
 # activate anaconda environment, here I assume it's called anaCogent
 $ source activate anaCogent
-(anaCogent)-bash-4.1$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
-(anaCogent)-bash-4.1$ cd cDNA_Cupcake
-(anaCogent)-bash-4.1$ python setup.py build
-(anaCogent)-bash-4.1$ python setup.py install
+(anaCogent)$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+(anaCogent)$ cd cDNA_Cupcake
+(anaCogent)$ python setup.py build
+(anaCogent$ python setup.py install
 ```
 
-After installation is complete, confirm the Cupcake ToFU scripts are in your bin:
+After installation is complete, confirm the Cupcake scripts are in your bin:
 
 ```
-(anaCogent)etseng@mp1306-sge66:~/GitHub/cDNA_Cupcake$ which collapse_isoforms_by_sam.py 
-~/anaconda2/envs/anaCogent/bin/collapse_isoforms_by_sam.py
+(anaCogent)$ which collapse_isoforms_by_sam.py 
+~/anaconda3/envs/anaCogent/bin/collapse_isoforms_by_sam.py
 ```
-
-I can see that the Cupcake ToFU script `collapse_isoforms_by_sam.py` is now properly put in the Anaconda env bin.
 
 
 <a name="collapse"/>
@@ -157,7 +145,7 @@ usage: Get abundance/read stat information after running collapse script.
        [-h] collapse_prefix cluster_report
 ```
 
-Now that we have unique isoforms, we can go back and retrieve the number of associated FL and nFL counts. To get this information, we need [cluster_report.csv](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/cluster_report.csv). The CSV report tells us every read, full-length (FL) or non-full-length (NonFL), that was associated with each cluster. Note that not every cluster becomes a HQ isoform, and not all HQ isoforms get used into the post-collapse unique isoforms (may be filtered out due to lack of mapping or low identity/coverage), so not all reads will contribute to the unique isoform count information.
+Now that we have unique isoforms, we can go back and retrieve the number of associated FL and nFL counts. To get this information, we need [cluster_report.csv](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/cluster_report.csv). The CSV report tells us every full-length read that was associated with each cluster. Note that not every cluster becomes a HQ isoform, and not all HQ isoforms get used into the post-collapse unique isoforms (may be filtered out due to lack of mapping or low identity/coverage), so not all reads will contribute to the unique isoform count information.
 
 Let's run the abundance script:
 ```
@@ -173,15 +161,9 @@ movie1/158686/1880_58_CCS    1822    Y   unique  PB.11.1
 movie1/85521/1866_55_CCS 1811    Y   unique  PB.11.1
 movie1/88901/1842_58_CCS 1784    Y   unique  PB.11.1
 movie1/56367/1908_64_CCS 1844    Y   unique  PB.11.1
-...
-...
-movie1/73560/1832_55_CCS 1777    N   ambiguous   PB.2013.1
-movie1/73560/1832_55_CCS 1777    N   ambiguous   PB.1313.1
-movie1/73560/1832_55_CCS 1777    N   ambiguous   PB.2013.2
-movie1/73763/1946_29_CCS 1917    N   unique  PB.664.1
 ```
 
-Each full-length read is either `unmapped` (not part of the unique isoforms post collapse) or assigned uniquely to an unique isoform `PB.X.Y`. Each non-full-length read can either be `unmapped`, assigned uniquely to an unique isoform, or be `ambiguous`, meaning it mapped to multiple isoforms because it was a subsequence of it.
+Each full-length read is either `unmapped` (not part of the unique isoforms post collapse) or assigned uniquely to an unique isoform `PB.X.Y`. 
 
 The next file is [test.collapsed.abundance.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.abundance.txt), which aggregates this FL/nFL information into numbers.
 
