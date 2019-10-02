@@ -10,7 +10,6 @@ Using Cupcake ToFU scripts:
 * <a href="#collapse1">Collapse redundant isoforms (no genome)</a>
 * <a href="#count">Obtain associated count information</a>
 * <a href="#barcode">Obtain associated count information by barcode</a>
-* <a href="#countFL">Obtain associated count information if mapping FL reads</a>
 * <a href="#filtercount">Filter collapse results by minimum FL count support</a>
 * <a href="#filtersubset">Filter away 5' degraded isoforms</a>
 * <a href="#chain">Chaining samples together</a>
@@ -187,77 +186,7 @@ PB.4.1  8       7.5117e-03
 
 ## Obtain associated count information by barcode
 
-If you barcoded your samples and ran IsoSeq with the barcodes pooled (which the default case in SMRTAnalysis), you can get the per-barcode counts for each isoform in a similar way you obtained the total counts for each isoform.
-
-After running the collapse step, run the `get_counts_by_barcode.py` script while providing the collapse prefix, the classify output CSV and the cluster output CSV:
-
-```
-bash-4.1$ get_counts_by_barcode.py --help
-usage: get_counts_by_barcode.py [-h] collapse_prefix classify_csv cluster_csv
-
-positional arguments:
-  collapse_prefix  Collapse prefix (ex: hq_isoforms.fastq.no5merge.collapsed)
-  classify_csv     Classify output CSV (ex: classify.primer_info.csv)
-  cluster_csv      Cluster output CSV (ex: cluster_report.csv)
-
-optional arguments:
-  -h, --help       show this help message and exit
-```
-
-For example, run:
-
-```
-get_counts_by_barcode.py hq_isoforms.fastq.no5merge.collapsed \
-                         isoseq_classify.primer_info.csv \
-                         cluster_report.csv
-```
-
-The classify output CSV may have slightly different names in different version of SMRTAnalysis, but the content should always look like below. Where `id` is the read ID, and `primer` indicates which barcode the read was identified with. 
-
-```
-id,strand,fiveseen,polyAseen,threeseen,fiveend,polyAend,threeend,primer,chimera
-m54119_170713_231222/13828310/29_242_CCS,+,1,1,1,29,242,275,5,0
-m54119_170713_231222/13828311/30_797_CCS,+,1,1,1,30,797,826,7,0
-m54119_170713_231222/13828314/1070_72_CCS,-,1,1,1,31,1029,1060,10,0
-```
-
-Note that barcode identification only works for full-length reads, so the output from `get_counts_by_barcode.py` only shows FL counts for each unique isoform. 
-
-
-<a name="countFL"/>
-
-## Obtain associated count information if mapping FL read
-
-If you mapped FLNC reads instead of HQ isoforms, there is no `cluster_report.csv` and you won't be able to run `get_abundance_post_collapsed.py`. Instead, you can make a "mock" abundance.txt file for the FLNC collapsed result using the Linux commands below. 
-
-Suppose your collapsed output prefix is `out.collapsed.*`. You need to generate the file `output.collapsed.abundance.txt`.
-
-```
-echo -e "pbid\tcount_fl" > output.collapsed.abundance.txt
-paste <(awk '{print $1}' output.collapsed.group.txt) <(awk -F , '{print NF}' output.collapsed.group.txt ) >> output.collapsed.abundance.txt
-```
-
-This will generate an output that has the format:
-
-```
-pbid    count_fl
-PB.1.1  1
-PB.1.2  2
-PB.1.3  2
-PB.2.1  26
-PB.2.2  1
-PB.2.3  37
-PB.2.4  2
-```
-
-which then allows you to run:
-
-```
-filter_by_count.py output.collapsed --dun_use_group_count
-```
-
-
-
+If you barcoded your samples and ran IsoSeq with the barcodes pooled, you can use the [demux scripts](https://github.com/Magdoll/cDNA_Cupcake/wiki/Tutorial:-Demultiplexing-SMRT-Link-Iso-Seq-Jobs) to get demultiplexed FL count information per barcode/sample.
 
 <a name="filtercount"/>
 
