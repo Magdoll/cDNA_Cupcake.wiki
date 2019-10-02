@@ -1,4 +1,4 @@
-Last Updated: 08/15/2017
+Last Updated: 10/02/2019
 
 This wiki shows scripts used for targeted Iso-Seq analysis.
 
@@ -7,7 +7,6 @@ This wiki shows scripts used for targeted Iso-Seq analysis.
 * BioPython
 * bx-python
 
-You can install BioPython via `pip install biopython` and bx-python via `pip install bx-python`. It is highly recommended that you do such installations in a virtual environment via [Anaconda](https://www.continuum.io/downloads) or python's own [virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/) to have a clean environment to work with.
 
 ## How to set up the scripts
 
@@ -22,7 +21,7 @@ To see that you have successfully gotten BioPython, bx-python, and the `sequence
 
 ```
 $ python
-Python 2.7.13 |Anaconda 2.4.1 (64-bit)| (default, Dec 20 2016, 23:09:15) 
+Python 3.7.4 (default, Aug 13 2019, 20:35:49)
 >>> import Bio  # testing BioPython
 >>> import bx   # testing bx-python
 >>> import BED  # testing Cupcake sequence/
@@ -41,12 +40,10 @@ You will need:
 2. The aligned SAM file (see GMAP command below)
 3. A tab-delimited probe [BED file](https://genome.ucsc.edu/FAQ/FAQformat#format1) with at least the first three columns and an optional 4th column of `<chrom> <start> <end> <gene_name>`. No headers allowed!
 
-You can generate the aligned SAM file using GMAP:
+You can generate the aligned SAM file using minimap2:
 ```
-gmap -D ~/share/gmap_db_new/ -d hg19 -f samse -n 0 -t 30 -z sense_force \
-       isoseq_flnc.fasta \
-    > isoseq_flnc.fasta.hg19.sam \
-   2> isoseq_flnc.fasta.hg19.sam.log
+minimap2 -ax splice -t 30 -uf --secondary=no \
+   hg38.fa input.fasta > input.fasta.sam
 ```
 
 The script usage is:
@@ -63,9 +60,9 @@ Where `--start_base, --end_base` indicates whether the start/end index is 0-base
 For example:
 ```
 python <path_to>/cDNA_Cupcake/targeted/calc_probe_hit_from_sam.py \
-         my-probes.bed isoseq_flnc.fasta isoseq_flnc.fasta.hg19.sam \
+         my-probes.bed input.fasta input.fasta.sam \
          --start_base 0 --end_base 0 \
-         -o isoseq_flnc.fasta.hg19.sam.probe_hit.txt
+         -o input.fasta.sam.probe_hit.txt
 ```
 
 The output file will have the following fields:
