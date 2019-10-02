@@ -4,8 +4,8 @@ This wiki shows scripts used for targeted Iso-Seq analysis.
 
 ## Python Requirement
 
-* BioPython
-* bx-python
+* [BioPython](https://anaconda.org/anaconda/biopython)
+* [bx-python](https://anaconda.org/bcbio/bx-python)
 
 
 ## How to set up the scripts
