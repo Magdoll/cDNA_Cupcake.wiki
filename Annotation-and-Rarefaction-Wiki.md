@@ -1,4 +1,4 @@
-Last Updated: 08/21/2019
+Last Updated: 10/02/2019
 
 ## Python Requirement
 
@@ -29,7 +29,7 @@ To prepare the file to run subsampling, use the command below:
 
 ```
 usage: Make subsample-ready file from ToFU/Iso-Seq collapsed output
-       [-i INPUT_PREFIX] [-o OUTPUT_FILENAME] [-m1 MATCHANNOT_PARSED]
+       [-i INPUT_PREFIX] [-o OUTPUT_FILENAME] 
        [-m2 SQANTI_CLASS] [--include_single_exons]
 ```
 
