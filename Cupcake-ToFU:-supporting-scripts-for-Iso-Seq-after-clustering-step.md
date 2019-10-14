@@ -1,6 +1,6 @@
-Last Updated: 10/02/2019
+Last Updated: 10/14/2019
 
-**IMPORTANT: This tutorial has been updated to reflect the outputs of Iso-Seq3 based on SMRTLink 8.0 output. See [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) for example. Furthermore, Cupcake now uses Python 3.7!**
+**IMPORTANT: This tutorial has been updated to reflect the outputs of Iso-Seq3 based on SMRTLink 8.0 output. See [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) for example. Furthermore, Cupcake now uses Python 3.7! If you still use Python 2.7, please check out the branch [Py2_v8.7x](https://github.com/Magdoll/cDNA_Cupcake/tree/Py2_v8.7.x)**
 
 * <a href="#what">What is Cupcake ToFU?</a>
 * <a href="#install">Installing Cupcake ToFU</a>
@@ -67,6 +67,8 @@ Anaconda already comes with BioPython. If you already use [Cogent](https://githu
 $ source activate anaCogent
 (anaCogent)$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
 (anaCogent)$ cd cDNA_Cupcake
+# if you use Python 2.7, you need to switch branch, if you use Python 3.7, you stay with master branch
+(anaCogent)$ git checkout origin/Py2_v8.7.x
 (anaCogent)$ python setup.py build
 (anaCogent$ python setup.py install
 ```
