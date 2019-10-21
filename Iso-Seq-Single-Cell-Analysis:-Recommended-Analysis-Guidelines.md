@@ -200,7 +200,7 @@ minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
 
 ### 6. Collapse into Unique Transcripts
 
-We use [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to collapse the mapped FLNC reads into unique transcripts. Read the [Cupcake ToFU wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
+We use [Cupcake]https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) to collapse the mapped FLNC reads into unique transcripts. Read the [Cupcake wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
 
 ```
 sort -k 3,3 -k 4,4n flnc.fasta.sam > flnc.fasta.sorted.sam
