@@ -1,4 +1,4 @@
-Last Updated: 09/16/2019
+Last Updated: 10/21/2019
 
 **NOTE: The guidelines on this wiki are NOT officially supported by PacBio and are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -203,9 +203,9 @@ minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
 We use [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) to collapse the mapped FLNC reads into unique transcripts. Read the [Cupcake ToFU wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
 
 ```
-sort -k 3,3 -k 4,4n flnc.sam > flnc.sorted.sam
+sort -k 3,3 -k 4,4n flnc.fasta.sam > flnc.fasta.sorted.sam
 collapse_isoforms_by_sam.py --input flnc.fasta \
-      -s flnc.sorted.sam -c 0.99 -i 0.95 -o flnc.5merge
+      -s flnc.fasta.sorted.sam -c 0.99 -i 0.95 -o flnc.5merge
 ```
 
 <a name="sqanti"/>
