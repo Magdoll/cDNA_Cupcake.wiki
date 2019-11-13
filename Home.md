@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 10/14/2019
+Last Updated: 11/13/2019
 
 ## What is cDNA_Cupcake
 
@@ -57,12 +57,8 @@ See [Targeted Iso-Seq Wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Targete
 
 See [[Sequence Manipulation Wiki]] for usage details.
 
-### Sequence Simulation
-* `simulate.py`: Simulate error in sequences.
 
-See [[Sequence Simulation Wiki]] for usage details.
-
-### Cupcake ToFU: supporting scripts for Iso Seq after clustering step
+### Cupcake ToFU: supporting scripts for Iso-Seq after clustering step
 
 * `collapse_isoforms_by_sam.py`: Collapse HQ isoform results to unique isoforms (based on genome alignment).
 * `get_abundance_post_collapse.py`: Obtain count information post collapse to unique isoforms.
@@ -70,10 +66,8 @@ See [[Sequence Simulation Wiki]] for usage details.
 * `filter_away_subset.py`: Filter away 5' degraded isoforms.
 * `chain_samples.py`: Chaining together multiple samples.
 * `fusion_finder.py`: Finding fusion genes.
-* `summarize_sample_GFF_junctions.py`: Summarizing splice junctions over multiple samples
-* `scrub_sample_GFF_junctions.py`: Scrubbing splice junctions over multiple samples
 
-See [Cupcake: supporting scripts for Iso Seq after clustering step](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for usage details.
+See [Cupcake: supporting scripts for Iso-Seq after clustering step](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for usage details.
 
 
 
@@ -83,3 +77,5 @@ See [Cupcake: supporting scripts for Iso Seq after clustering step](https://gith
 A list of useful tools that complements Cupcake:
 
 * [SQANTI2](https://github.com/Magdoll/SQANTI2/): Comparing Cupcake collapsed results against genome annotation (ex: GENCODE)
+
+* [IsoAnnot](http://tappas.org/what-if-i-come-from-pacbio) and [TAPPAS](http://tappas.org/): Functional annotation and differential analysis based on SQANTI/SQANTI2 output.
