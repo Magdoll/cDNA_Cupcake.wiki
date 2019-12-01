@@ -1,4 +1,4 @@
-Last Updated: 10/14/2019
+Last Updated: 11/30/2019
 
 **IMPORTANT: This tutorial has been updated to reflect the outputs of Iso-Seq3 based on SMRTLink 8.0 output. See [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) for example. Furthermore, Cupcake now uses Python 3.7! If you still use Python 2.7, please check out the branch [Py2_v8.7x](https://github.com/Magdoll/cDNA_Cupcake/tree/Py2_v8.7.x)**
 
@@ -61,6 +61,20 @@ Unlike most of the other scripts in Cupcake (where you can just use it by direct
 The prerequisite for installation is BioPython and bx-python. You must already have BioPython installed. I also recommend using a Python distribution package like [Anaconda](https://www.continuum.io/why-anaconda) where you can maintain a clean install environment. 
 
 Anaconda already comes with BioPython. If you already use [Cogent](https://github.com/Magdoll/Cogent) or [ANGEL](https://github.com/PacificBiosciences/ANGEL), you likely already have Anaconda already installed. Then installation Cupcake is like below:
+
+To create an anaconda environment for Python 3.7:
+
+```
+export PATH="/home/anacondaPy37/bin:$PATH"
+conda -V
+conda update conda
+conda create -n anaCogent python=3.7 anaconda
+// remember to log out log in
+export PATH="/home/anacondaPy37/bin:$PATH"
+conda activate anaCogent
+```
+
+After having anaconda environment created:
 
 ```
 # activate anaconda environment, here I assume it's called anaCogent
