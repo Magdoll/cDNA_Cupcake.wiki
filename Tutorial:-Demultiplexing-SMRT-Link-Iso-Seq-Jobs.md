@@ -3,13 +3,13 @@ Last Updated: 01/23/2020
 DISCLAIMER: ALL CODE AND TUTORIAL IN THIS REPOSITORY IS DEVELOPER WORK AND NOT PACBIO OFFICIAL SOFTWARE. UPDATES AND CHANGES CAN HAPPEN ANYTIME. USE AT YOUR OWN RISK.
 
 
-This tutorial is for demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs in SMRT Link (currently for SMRT Link v8.0). This script will also work with developers version of [Iso-Seq3 following this tutorial](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki/Tutorial:-Installing-and-Running-Iso-Seq-3-using-Conda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
+This tutorial is for demultiplexing Iso-Seq jobs in SMRT Link (currently for SMRT Link v8.0/BioConda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
 
 
 ***
 * <a href="#job">Identifying the Unix path for your SMRT Link job</a>
-* <a href="#noref">Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs without a reference genome</a>
-* <a href="#mapped">Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs with a reference genome</a>
+* <a href="#noref">Demultiplexing Iso-Seq jobs without a reference genome</a>
+* <a href="#mapped">Demultiplexing Iso-Seq jobs with a reference genome</a>
 * <a href="#demux">Creating demultiplexed GFF and FASTA/FASTQ files after demultiplexing</a>
 ***
 
