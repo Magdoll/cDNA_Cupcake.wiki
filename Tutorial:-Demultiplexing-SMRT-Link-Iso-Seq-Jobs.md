@@ -3,13 +3,13 @@ Last Updated: 01/23/2020
 DISCLAIMER: ALL CODE AND TUTORIAL IN THIS REPOSITORY IS DEVELOPER WORK AND NOT PACBIO OFFICIAL SOFTWARE. UPDATES AND CHANGES CAN HAPPEN ANYTIME. USE AT YOUR OWN RISK.
 
 
-This tutorial is for demultiplexing Iso-Seq jobs in SMRT Link (currently for SMRT Link v8.0/BioConda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
+This tutorial is for demultiplexing IsoSeq jobs in SMRT Link (currently for SMRT Link v8.0/BioConda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
 
 
 ***
 * <a href="#job">Identifying the Unix path for your SMRT Link job</a>
-* <a href="#noref">Demultiplexing Iso-Seq jobs without a reference genome</a>
-* <a href="#mapped">Demultiplexing Iso-Seq jobs with a reference genome</a>
+* <a href="#noref">Demultiplexing IsoSeq jobs without a reference genome</a>
+* <a href="#mapped">Demultiplexing IsoSeq jobs with a reference genome</a>
 * <a href="#demux">Creating demultiplexed GFF and FASTA/FASTQ files after demultiplexing</a>
 ***
 
@@ -42,20 +42,18 @@ $ export PATH=$PATH:~/github/cDNA_cupcake/post_isoseq_cluster/
 
 ## Identifying the Unix path for your SMRT Link job
 
-You can find the Unix path for your SMRT Link Iso-Seq 1 or Iso-Seq 3 job by going to the "Analysis Overview" page and copying the "Path" value. In this example, the path is `<path>/userdata/jobs_root/0000/0000114/0000114372`.
+You can find the Unix path for your SMRT Link IsoSeq job by going to the "Analysis Overview" page and copying the "Path" value. In this example, the path is `<path>/userdata/jobs_root/0000/0000114/0000114372`.
 
 <a name="noref"/>
 
-## Demultiplexing Iso-Seq 1 and Iso-Seq 3 jobs without a reference genome
+## Demultiplexing IsoSeq jobs without a reference genome
 
-If you ran SMRT Link "Iso-Seq 1" or "Iso-Seq 3" without a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each HQ isoform.
+If you ran IsoSeq without a reference genome, the demultiplexing script will output the associated full-length read counts for each HQ isoform.
 
 ```
 $ ln -s <path>/userdata/jobs_root/0000/0000114/0000114372 job114372
 $ python demux_isoseq_no_genome.py -j job114372 -o job114372.hq_isoform_fl_count.txt
 ```
-
-The associated HQ isoform will be symbolically linked to the current directory as `hq_isoforms.fastq`.
 
 The output `job114372.hq_isoform_fl_count.txt` will show the associated FL count for each HQ isoform:
 ```
@@ -70,7 +68,7 @@ transcript/11,3,5
 Instead of providing a job directory, you can also directly provide the required input files to demultiplex.
 
 ```
-$ python demux_isoseq_no_genome.py --hq_fafq hq_isoforms.fastq \
+$ python demux_isoseq_no_genome.py --hq_fafq hq_transcripts.fastq \
     --cluster_csv cluster_report.csv \
     --classify_csv classify_report.csv \
     -o job114372.hq_isoform_fl_count.txt
@@ -78,17 +76,15 @@ $ python demux_isoseq_no_genome.py --hq_fafq hq_isoforms.fastq \
 
 <a name="mapped"/>
 
-## Demultiplexing Iso-Seq jobs with a reference genome
+## Demultiplexing IsoSeq jobs with a reference genome
 
 
-If you ran SMRT Link "Iso-Seq" with a reference genome, the demultiplexing script will output the associated full-length CCS read counts for each mapped, unique, isoform. Each isoform will have the ID format `PB.X.Y`.
+If you ran IsoSeq with a reference genome, the demultiplexing script will output the associated full-length read counts for each mapped, unique, isoform. Each isoform will have the ID format `PB.X.Y`.
 
 ```
 $ ln -s <path>/userdata/jobs_root/0000/0000114/0000114372 job114372
 $ python demux_isoseq_with_genome.py -j job114372 -o job114372.mapped_fl_count.txt
 ```
-
-The associated mapped isoform will be symbolically linked to the current directory as `mapped.fastq`. The mapped GFF file will be linked as `mapped.gff`.
 
 The output will look like:
 ```
