@@ -114,19 +114,24 @@ $ python demux_isoseq_with_genome.py --mapped_fafq mapped.fastq \
 
 After you have a demultiplexed FL count file, you can create a demultiplexed GFF (and optionally, FASTA or FASTQ) files for each barcode group.
 
-You can use `demux_by_barcode_groups.py`, providing a mapped SAM file (if you don't already have it, you can always run [minimap2 or GMAP](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) to create one), the demux FL count file you obtained from running the demux scripts above, and list of tuples (surrounded by double quote) to indicate the grouping of each barcode.
+You can use `demux_by_barcode_groups.py`, providing a mapped GFF file, the demux FL count file you obtained from running the demux scripts above, and list of tuples (surrounded by double quote) to indicate the grouping of each barcode.
 
 ```
 usage: demux_by_barcode_groups.py [-h] [--pooled_fastx POOLED_FASTX]
-                                  pooled_sam demux_count_file output_prefix
+                                  pooled_gff demux_count_file output_prefix
                                   outgroup_dict
 ```
 
 For example, using the following, each barcode is separated into a different output:
 
 ```
-python demux_by_barcode_groups.py --pooled_fastx mapped.fastq mapped.fastq.sam mapped_fl_count.txt output_demux 
-"('Clontech_5p--barcode1_3p','barcode1'),('Clontech_5p--barcode2_3p','barcode2'),('Clontech_5p--barcode3_3p','barcode3'),('Clontech_5p--barcode4_3p','barcode4')"
+python demux_by_barcode_groups.py 
+    --pooled_fastx collapse_isoforms.fastq \
+    collapse_isoforms.gff \
+    mapped_fl_count.txt \
+    output_demux \
+    "('NEB_5p--barcode1_3p','barcode1'),('NEB_5p--barcode2_3p','barcode2'),('NEB_5p--barcode3_3p','barcode3'), 
+    ('NEB_5p--barcode4_3p','barcode4')"
 ```
 
 From this we will get output:
@@ -145,8 +150,13 @@ output_demux_barcode4_only.fastq
 Alternatively, say barcode 1 and 2 are actually two samples from the same condition, and barcode 3 and 4 belongs to another condition. We can run:
 
 ```
-python demux_by_barcode_groups.py --pooled_fastx mapped.fastq mapped.fastq.sam mapped_fl_count.txt output_demux 
-"('Clontech_5p--barcode1_3p','ConditionA'),('Clontech_5p--barcode2_3p','ConditionA'),('Clontech_5p--barcode3_3p','ConditionB'),('Clontech_5p--barcode4_3p','ConditionB')"
+python demux_by_barcode_groups.py 
+    --pooled_fastx collapse_isoforms.fastq \
+    collapse_isoforms.gff \
+    mapped_fl_count.txt \
+    output_demux \
+    "('NEB_5p--barcode1_3p','conditionA'),('NEB_5p--barcode2_3p','conditionA'),('NEB_5p--barcode3_3p','conditionB'), 
+    ('NEB_5p--barcode4_3p','conditionB')"
 ```
 
 From this we will get output:
