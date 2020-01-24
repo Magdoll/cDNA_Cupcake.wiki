@@ -114,7 +114,7 @@ $ python demux_isoseq_with_genome.py --mapped_fafq mapped.fastq \
 
 After you have a demultiplexed FL count file, you can create a demultiplexed GFF (and optionally, FASTA or FASTQ) files for each barcode group.
 
-You can use `demux_by_barcode_groups.py`, providing a mapped SAM file (if you don't already have it, you can always run [minimap2 or GMAP](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT) to create one), the demux FL count file you obtained from running the demux scripts above, and list of tuples (surrounded by double quote) to indicate the grouping of each barcode.
+You can use `demux_by_barcode_groups.py`, providing a mapped SAM file (if you don't already have it, you can always run [minimap2 or GMAP](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) to create one), the demux FL count file you obtained from running the demux scripts above, and list of tuples (surrounded by double quote) to indicate the grouping of each barcode.
 
 ```
 usage: demux_by_barcode_groups.py [-h] [--pooled_fastx POOLED_FASTX]
