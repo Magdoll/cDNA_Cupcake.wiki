@@ -1,4 +1,4 @@
-Last Updated: 10/02/2019
+Last Updated: 01/23/2020
 
 This wiki shows scripts used for targeted Iso-Seq analysis.
 
@@ -33,8 +33,8 @@ All of the above should work without error messages.
 ### Calculate on-target rate from SAM alignment + probe BED file
 
 You will need:
-1. The input fasta file
-2. The aligned SAM file 
+1. The input FASTA or FASTQ file
+2. The aligned SAM file or GTF
 3. A tab-delimited probe [BED file](https://genome.ucsc.edu/FAQ/FAQformat#format1) with at least the first three columns and an optional 4th column of `<chrom> <start> <end> <gene_name>`. No headers allowed!
 
 You can generate the aligned SAM file using minimap2:
@@ -43,12 +43,15 @@ minimap2 -ax splice -t 30 -uf --secondary=no \
    hg38.fa input.fasta > input.fasta.sam
 ```
 
+If your input is GTF instead of SAM, you must use the `--gtf` option.
+
 The script usage is:
 ```
-python calc_probe_hit_from_sam.py [BED] [FASTA] [SAM] 
+python calc_probe_hit_from_sam.py [BED] [FASTA/FASTQ] [SAM/GTF] 
   --start_base {0 or 1}
   --end_base   {0 or 1}
   -o [OUTPUT]
+  [--gtf]
 ```
 
 Where `--start_base, --end_base` indicates whether the start/end index is 0-based or 1-based.
@@ -57,9 +60,10 @@ Where `--start_base, --end_base` indicates whether the start/end index is 0-base
 For example:
 ```
 python <path_to>/cDNA_Cupcake/targeted/calc_probe_hit_from_sam.py \
-         my-probes.bed input.fasta input.fasta.sam \
+         --gtf \
+         my-probes.bed input.fasta input.gtf \
          --start_base 0 --end_base 0 \
-         -o input.fasta.sam.probe_hit.txt
+         -o input.gtf.probe_hit.txt
 ```
 
 The output file will have the following fields:
