@@ -1,4 +1,4 @@
-Last Updated: 11/30/2019
+Last Updated: 01/27/2020
 
 **IMPORTANT: This tutorial has been updated to reflect the outputs of Iso-Seq3 based on SMRTLink 8.0 output. See [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) for example. Furthermore, Cupcake now uses Python 3.7! If you still use Python 2.7, please check out the branch [Py2_v8.7x](https://github.com/Magdoll/cDNA_Cupcake/tree/Py2_v8.7.x)**
 
@@ -256,13 +256,7 @@ We can see that the filtered result leaves only `PB.10.1` and `PB.10.2`:
 
 ## Chain samples together
 
-Available since: Cupcake v2.4
-
-Test data available in Cupcake at [cupcake/test_data-chaining](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data/chaining)
-
 If you run multiple Iso-Seq jobs, after mapping them back to the genome and getting the non-redundant, collapsed transcripts, each sample will have its own set of unique IDs, such as `PB.1.1`, `PB.1.2`, `PB.2.1`, and so on.
-
-**NOTE:** Before chaining, you may want to first summarize and scrub splice junctions. See [this tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Summarizing-and-Scrubbing-Splice-Junctions-Across-Samples).
 
 This tutorial shows how to chain samples together to display the correspondence between the different IDs.
 
