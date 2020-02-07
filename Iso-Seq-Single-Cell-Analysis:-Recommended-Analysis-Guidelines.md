@@ -1,4 +1,4 @@
-Last Updated: 10/21/2019
+Last Updated: 02/07/2020
 
 **NOTE: The guidelines on this wiki are NOT officially supported by PacBio and are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -187,7 +187,7 @@ The following steps are optional.
 
 ### 5. Align to Genome
 
-Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2), which comes with SMRT Analysis (v6.0.0 and later) or can be installed via [GitHub](https://github.com/lh3/minimap2).
+Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2), which comes with SMRT Analysis (v6.0.0 and later) or can be installed via [GitHub](https://github.com/lh3/minimap2).
 
 ```
 minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
