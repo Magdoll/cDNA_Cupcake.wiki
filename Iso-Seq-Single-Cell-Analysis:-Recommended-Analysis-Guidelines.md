@@ -1,4 +1,4 @@
-Last Updated: 02/10/2020
+Last Updated: 03/03/2020
 
 **NOTE: The guidelines on this wiki are NOT officially supported by PacBio and are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -234,7 +234,6 @@ This step is optional, but I recommend using SQANTI/SQANTI2 filter to remove lib
 python sqanti_filter2.py \
      flnc.5merge.collapsed.rep_classification.txt \
      flnc.5merge.collapsed.rep.renamed.fasta \
-     flnc.5merge.collapsed.rep.fa.sam \
      flnc.5merge.collapsed.gff
 ```
 
