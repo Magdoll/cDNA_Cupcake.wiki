@@ -1,4 +1,4 @@
-Last Updated: 03/03/2020
+Last Updated: 03/24/2020
 
 **NOTE: The guidelines on this wiki are NOT officially supported by PacBio and are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -77,7 +77,7 @@ For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3'
 
 Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). The suggested parameters are:
 
-* Minimum Number of Passes  = 1
+* Minimum Number of Passes  = 3
 * Minimum Predicted Accuracy  = 0.9
 * Minimum Subread Length = 100
 * Maximum Subread Length = 20000
