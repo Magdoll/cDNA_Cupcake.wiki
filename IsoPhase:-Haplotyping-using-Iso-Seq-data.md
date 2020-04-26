@@ -1,4 +1,4 @@
-Last Updated: 08/20/2019
+Last Updated: 04/26/2020
 
 ***
 
@@ -57,24 +57,6 @@ When you run Iso-Seq 3 through either [Bioconda](https://github.com/PacificBiosc
 ```
 bamtools convert -format fastq -in unpolished.flnc.bam > flnc.fastq
 ```
-
-**NOTE: By default, Iso-Seq 3 is run with CCS QV=OFF! Hence, all QVs will be 0. In order to run IsoPhase, you must run CCS with QV=ON!**
-
-
-It is best if you provide the FLNC FASTQ with more than the (usual suggested) minimum accuracy of 80%. Lower accuracy FLNC is fine for the usual Iso-Seq clustering algorithm because low-quality isoforms are separated from high-quality isoforms at output.
-
-To filter the FLNCs, you can either re-run Iso-Seq Classify Only with QV=ON and min-accuracy=0.99, or, you can take the FLNC FASTQ and filter using the following scripts from Cupcake:
-
-```
-python <path_to_cupcake>/sequence/calc_expected_accuracy_from_fastq.py \
-     flnc.fastq flnc.exp_acc.fastq \
-     --qv_trim_5=0 --qv_trim_3=0
-
-python <path_to_cupcake>/sequence/filter_lq_isoforms.py --is_flnc --min_exp_acc=0.99 \
-     flnc.exp.fastq flnc.filtered_acc99.fastq
-```
-
-
 
 #### Annotation GFF file
 
