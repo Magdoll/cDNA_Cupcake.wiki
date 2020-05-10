@@ -1,4 +1,4 @@
-Last Updated: 01/27/2020
+Last Updated: 05/09/2020
 
 **IMPORTANT: This tutorial has been updated to reflect the outputs of Iso-Seq3 based on SMRTLink 8.0 output. See [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) for example. Furthermore, Cupcake now uses Python 3.7! If you still use Python 2.7, please check out the branch [Py2_v8.7x](https://github.com/Magdoll/cDNA_Cupcake/tree/Py2_v8.7.x)**
 
@@ -128,7 +128,7 @@ collapse_isoforms_by_sam.py --input hq_isoforms.fastq --fq \
 
 The output files are [test.collapsed.gff](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.gff), [test.collapsed.rep.fq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.rep.fq), and [test.collapsed.group.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.group.txt). 
 
-There's also [test.ignored_ids.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.ignored_ids.txt), which shows us which sequences were ignored because they were unmapped or have too low coverage (you can change cutoff using `-c` option, default is 0.99), too low identity (`-i` option, default is 0.85). 
+There's also [test.ignored_ids.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.ignored_ids.txt), which shows us which sequences were ignored because they were unmapped or have too low coverage (you can change cutoff using `-c` option, default is 0.99), too low identity (`-i` option, default is 0.95). 
 
 We can also look at [test.collapsed.group.txt](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/test.collapsed.group.txt) to see how much collapse/merging of identical isoforms there is. For example,
 
