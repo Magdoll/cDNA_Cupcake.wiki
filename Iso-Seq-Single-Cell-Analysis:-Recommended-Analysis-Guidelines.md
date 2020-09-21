@@ -228,16 +228,16 @@ The output from SQANTI3 are `flnc.5merge.collapsed_classification.txt`, `flnc.5m
 
 ### 8. Filter Artifacts
 
-This step is optional, but I recommend using SQANTI/SQANTI2 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mismapping to non-canonical junctions.
+This step is optional, but I recommend using SQANTI3 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mismapping to non-canonical junctions.
 
 ```
-python sqanti_filter2.py \
-     flnc.5merge.collapsed.rep_classification.txt \
-     flnc.5merge.collapsed.rep.renamed.fasta \
+python sqanti3_RulesFilter.py \
+     flnc.5merge.collapsed_classification.txt \
+     flnc.5merge.collapsed_corrected.fasta \
      flnc.5merge.collapsed.gff
 ```
 
-The output filtered fasta file is `flnc.5merge.collapsed.rep_classification.filtered_lite.fasta`.
+The output filtered fasta/gff file is `flnc.5merge.collapsed_classification.filtered_lite.fasta/gff`.
 
 
 <a name="collate"/>
