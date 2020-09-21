@@ -1,4 +1,4 @@
-Last Updated: 03/24/2020
+Last Updated: 09/21/2020
 
 **NOTE: The guidelines on this wiki are NOT officially supported by PacBio and are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -212,16 +212,16 @@ collapse_isoforms_by_sam.py --input flnc.fasta \
 
 ### 7. Compare Against Annotation
 
-We use SQANTI to annotate each unique transcript against an annotation. I personally use [SQANTI2](https://github.com/Magdoll/SQANTI2), but you can also use the original [SQANTI](https://bitbucket.org/ConesaLab/sqanti) as the output files are identical. The difference is that SQANTI2 allows the use of `minimap2` for alignment, while SQANTI uses the slower GMAP. I'm also actively developing SQANTI2 to include more bells and whistles.
+We will use [SQANTI3](https://github.com/ConesaLab/SQANTI3) to annotate each unique transcript against an annotation. 
 
-To run SQANTI, you **must** provide a GTF annotation and a reference genome fasta.
+To run SQANTI3, you **must** provide a GTF annotation and a reference genome fasta.
 
 ```
-python sqanti_qc2.py -t 30 flnc.5merge.collapsed.rep.fa \
+python sqanti_qc3.py --gtf flnc.5merge.collapsed.gff \
     gencode.v28.annotation.gtf hg38.fa
 ```
 
-The output from SQANTI/SQANTI2 are `flnc.5merge.collapsed.rep_classification.txt`, `flnc.5merge.collapsed.rep_junctions.txt`, and a PDF file `flnc.5merge.collapsed.rep_sqanti_report.pdf`.
+The output from SQANTI3 are `flnc.5merge.collapsed_classification.txt`, `flnc.5merge.collapsed_junctions.txt`, and a PDF file `flnc.5merge.collapsed_sqanti_report.pdf`.
 
 
 <a name="filter"/>
