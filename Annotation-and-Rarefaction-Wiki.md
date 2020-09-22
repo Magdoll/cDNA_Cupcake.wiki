@@ -1,4 +1,4 @@
-Last Updated: 10/02/2019
+Last Updated: 09/21/2020
 
 ## Python Requirement
 
@@ -42,7 +42,7 @@ By default, single exons are excluded. If you want to include it, use `--include
 
 It will automatically look for `test.gff`, `test.abundance.txt` and `test.rep.fq`, so make sure the three files exist.
 
-In addition, the script can also add on the [SQANTI2](https://github.com/Magdoll/SQANTI2/) classification result, should you want to subsample based on the number of known isoforms/genes. 
+In addition, the script can also add on the [SQANTI3](https://github.com/ConesaLab/SQANTI3/) classification result, should you want to subsample based on the number of known isoforms/genes. 
 
 ```
 make_file_for_subsampling_from_collapsed.py -i test -o test.for_subsampling.txt \
@@ -105,7 +105,7 @@ subsample.py --by refisoform --min_fl_count 2 --step 1000 \
    test.for_subsampling.txt > test.rarefaction.by_refisoform.min_fl_2.txt 
 ```
 
-Alternatively, we can use SQANTI2 classification results to subsample by category:
+Alternatively, we can use SQANTI3 classification results to subsample by category:
 
 ```
 subsample_with_category.py --by refisoform --min_fl_count 2 --step 1000 \
@@ -122,6 +122,6 @@ The first plot shows rarefaction curve at the gene and isoform level.
 
 ![](https://github.com/Magdoll/images_public/blob/master/github_annotation_test_rarefaction/Rplot_test.all.gene_vs_isoform.min_fl_2.png)
 
-The second plot shows rarefaction curve at the isoform level, by SQANTI2 classification category.
+The second plot shows rarefaction curve at the isoform level, by SQANTI3 classification category.
 
 ![](https://github.com/Magdoll/images_public/blob/master/github_annotation_test_rarefaction/Rplot_test.by_cat.isoforms.min_fl_2.png)
