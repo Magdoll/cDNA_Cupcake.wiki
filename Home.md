@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 11/13/2019
+Last Updated: 09/21/2020
 
 ## What is cDNA_Cupcake
 
@@ -76,6 +76,6 @@ See [Cupcake: supporting scripts for Iso-Seq after clustering step](https://gith
 
 A list of useful tools that complements Cupcake:
 
-* [SQANTI2](https://github.com/Magdoll/SQANTI2/): Comparing Cupcake collapsed results against genome annotation (ex: GENCODE)
+* [SQANTI3](https://github.com/ConesaLab/SQANTI3/): Comparing Cupcake collapsed results against genome annotation (ex: GENCODE)
 
 * [IsoAnnot](http://tappas.org/what-if-i-come-from-pacbio) and [TAPPAS](http://tappas.org/): Functional annotation and differential analysis based on SQANTI/SQANTI2 output.
