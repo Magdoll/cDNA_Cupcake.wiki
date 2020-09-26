@@ -147,7 +147,7 @@ molecule/0 | TCGCAGTC | GACTGCGA | TTGCCAATAGCG | CGCTATTGGCAA | 1230 | 2 |
 molecule/1 | ACGTCCTA | TAGGACGT | CCCTGTCTTAAC | GTTAAGACAGGG | 1233 | 5 |
 molecule/2 | AGTTTTAC | GTAAAACT | GCGCTTAACCTC | GAGGTTAAGCGC | 1171 | 1 |
 
-The reverse complement of the UMIs are BCs are also given because short read-based single cell pipelines usually provide UMIs/BCs in read 2, which would be the opposite orientation of the orientation. For example, in [Dropseq](http://mccarrolllab.org/dropseq/) it would be the `JJJJJJJJJJJJ` portion in `5’–Bead–Linker-TTTTTTTAAGCAGTGGTATCAACGCAGAGTACJJJJJJJJJJJJNNNNNNNNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT-3’`. In the output file you see later, that would be matched to the Iso-Seq extracted column `BC_rev` which is shown in 5'-3' orientation. 
+The reverse complement of the UMIs are BCs are also given because short read-based single cell pipelines usually provide UMIs/BCs in read 2, which would be the opposite orientation of the orientation. For example, in [Dropseq](http://mccarrolllab.org/dropseq/) it would be the `JJJJJJJJJJJJ` portion in `5’–Bead–Linker-TTTTTTTAAGCAGTGGTATCAACGCAGAGTACJJJJJJJJJJJJNNNNNNNNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT-3’`. In the output file you see later, that would be matched to the Iso-Seq extracted column `BCrev` which is shown in 5'-3' orientation. 
 
 
 
