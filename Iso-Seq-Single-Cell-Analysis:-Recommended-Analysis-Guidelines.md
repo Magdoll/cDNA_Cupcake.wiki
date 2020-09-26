@@ -1,6 +1,6 @@
-Last Updated: 09/21/2020
+Last Updated: 09/26/2020
 
-**NOTE: The guidelines on this wiki are NOT officially supported by PacBio and are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
+**NOTE: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
 
 ***
@@ -23,66 +23,51 @@ Last Updated: 09/21/2020
 
 * BioPython
 * bamtools
-* pysam
-* PacBio's pbcore libary (from [SMRT Analysis](https://www.pacb.com/software) or through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda))
-* PacBio's [isoseq3](https://github.com/PacificBiosciences/isoseq3), which must be v3.1.0 or later!
+* PacBio's [isoseq3](https://github.com/PacificBiosciences/isoseq3), which must be v3.4.0 or later!
 * cDNA_Cupcake (this repository)
 
 
-If you have SMRT Analysis installed, you already have pysam and pbcore. Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install pysam, pbcore, and isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
+If you have SMRT Analysis installed, you already isoseq3 (need v3.4.0 and up). Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
 The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell subdirectory](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and do **not** require installation. You can execute the scripts directly.
 
-Following is an example of installing BioPython, pysam and pbcore through BioConda, then downloading cDNA_Cupcake:
+Following is an example of installing BioPython and isoseq3 BioConda, then downloading cDNA_Cupcake:
 
 ```
 # First, launch Conda environment 
-$ source activate anaCogent5.2
-(anaCogent5.2)-bash-4.1$
+$ source activate anaCogent
+(anaCogent)-bash-4.1$
 
 # Install BioPython
-(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 biopython
+(anaCogent)-bash-4.1$ conda install biopython
 
-# Install pysam, bamtools, pbcore, and isoseq3
-(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda pbcore
-(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda bamtools    
-(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda pysam  
-(anaCogent5.2)-bash-4.1$ conda install -n anaCogent5.2 -c bioconda isoseq3      
+# Install bamtools and isoseq3
+(anaCogent)-bash-4.1$ conda install -c bioconda bamtools    
+(anaCogent)-bash-4.1$ conda install -c bioconda isoseq3      
 
 # Download cDNA_Cupcake from GitHub
-(anaCogent5.2)-bash-4.1$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+(anaCogent)-bash-4.1$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
 
 # Installation of cDNA_Cupcake is optional, 
 # only if you are doing further processing after mapping to genome
-(anaCogent5.2)-bash-4.1$ cd cDNA_Cupcake
-(anaCogent5.2)-bash-4.1$ python setup.py build
-(anaCogent5.2)-bash-4.1$ python setup.py install
+(anaCogent)-bash-4.1$ cd cDNA_Cupcake
+(anaCogent)-bash-4.1$ python setup.py build
+(anaCogent)-bash-4.1$ python setup.py install
 ```
 
 
 ## Tutorial
 
+Please first read the official [isoseq3 UMI/BC deduplication documentation](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-deduplication.md).
 
 For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3' end, between the polyA tail and 3' primer. The UMIs and BCs can be of any length.
-
-
-![single_cell_workflow](https://github.com/Magdoll/images_public/blob/master/github_isoseq3_wiki_figures/single_cell_tutorial_fig1.png)
-
-
 
 
 <a name="ccs"/>
 
 ### 1. Generate CCS Reads
 
-Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). The suggested parameters are:
-
-* Minimum Number of Passes  = 3
-* Minimum Predicted Accuracy  = 0.9
-* Minimum Subread Length = 100
-* Maximum Subread Length = 20000
-* Polish CCS = ON
-* Emit individual QVs = ON
+Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). Refer to the [ccs for isoseq3](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-clustering.md#step-1---circular-consensus-sequence-calling) section.
 
 The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS bams can be combined into a single ConsensusReadSet dataset.
 
