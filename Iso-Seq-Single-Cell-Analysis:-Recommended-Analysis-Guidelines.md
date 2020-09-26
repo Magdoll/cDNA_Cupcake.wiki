@@ -8,7 +8,8 @@ Last Updated: 09/26/2020
 1. <a href="#ccs">Generate CCS Reads</a>
 1. <a href="#lima"> Detect and Remove 5' and 3' Primers</a>
 1. <a href="#umi">Detect UMIs and Cell Barcodes</a>
-1. <a href="#refine">Remove polyA Tail and Artificial Concatemers</a>
+1. <a href="#refine">Remove PolyA Tail and Artificial Concatemers</a>
+1. <a href="#dedup">Cluster Reads by Unique Founder Molecules</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
 1. <a href="#sqanti">Compare Against Annotation</a>
@@ -108,92 +109,47 @@ isoseq tag output.5p--3p.fl.bam flt.bam --design T-8U-12B
 where the `--design T-8U-12B` indicates a 8bp UMI and 12bp cell barcode between the polyA tail and the 3' cDNA primer.
 
 
-
-
-```
-usage: clip_out_UMI_cellBC.py [-u UMI_LEN] [-b BC_LEN]
-       [--umi_type {A3,G5}]
-       [--bc_rank_file BC_RANK_FILE]
-       bam_filename output_prefix
-```
-where `-u` denotes the UMI length and `-b` denotes the cell BC length. For now, use `--umi_type A3` to indicate that the UMI and BC is on the 3' end after the polyA tail.
-
-If you have matching Illumina data, you can optionally provide a tab-delimited file with the following fields:
-
-```
-cell_barcode top_ranked
-CTGATCCTTGAC    Y
-GTGGCAAACCTA    Y
-GTCACGACAAAT    N
-CGCCAAAGTGAG    N
-```
-
-**NOTE:** Be aware of the orientation of the provided cell BCs. For `--bc_rank` they should be listed in 5' --> 3' orientation. For example, in [Dropseq](http://mccarrolllab.org/dropseq/) it would be the `JJJJJJJJJJJJ` portion in `5’–Bead–Linker-TTTTTTTAAGCAGTGGTATCAACGCAGAGTACJJJJJJJJJJJJNNNNNNNNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT-3’`. In the output file you see later, that would be matched to the Iso-Seq extracted column `BC_rev` which is shown in 5'-3' orientation. 
-
-
-```
-python <path_to>/cDNA_Cupacke/singlecell/clip_out_UMI_cellBC.py \
-    output.5p--3p.bam my_output -u 9 -b 12 \
-    --umi_type A3 \
-    --bc_rank ShortRead.cell_rank.txt
-```
-
-This will generate a `my_output.trimmed.bam` BAM output and `my_output.trimmed.csv` report file as shown below:
-
-
-| id | clip_len | extra | UMI | BC | BC_rev | BC_match | BC_top_rank |
-| -- | -------- | ----- | --- | -- | ------ | -------- | ----------- |
-| m54119_190116_020610/71566268/ccs | 21 | NA | CCCCACGTT | ATGTCGTGGGAC | GTCCCACGACAT | Y | Y |
-| m54119_190116_020610/71566273/ccs | 21 | NA | CCTCAGTCA | GCTGGGTAGGTA | TACCTACCCAGC | Y | N |
-| m54119_190116_020610/71566294/ccs | 22 | T | TTACTCACA | CCTGTATTCCAA | TTGGAATACAGG | N | N |
-
-
-* `clip_len` is the length of sequence between the polyA tail and (trimmed) 3' primer end. Usually `clip_len = UMI length + BC length`, but in the case where the polyA tail signal isn't clean or the 3' primer wasn't trimmed properly, the length may vary as you can see here. 
-* The `extra` column shows any additional bases that are between the polyA tail end and the expected UMI sequence. 
-* The `UMI` and `BC` columns show the clipped UMI and cell BC sequence, respectively. 
-* The `BC_match` and `BC_top_rank` columns indicate whether the cell BC matches the given short read BC file and whether that BC is top ranked. Both columns will be `N` if `--bc_rank` was not given.
-
-
 <a name="refine"/>
 
-### 4. Remove polyA Tail and Artificial Concatemers
+### 4. Remove PolyA Tail and Artificial Concatemers
 
 We use `isoseq3 refine` to remove polyA tail and artificial concatemers:
 
 ```
-isoseq3 refine my_output.trimmed.bam primers.fasta flnc.bam --require-polya
-```
-
-Now we can convert the `flnc.bam` output into fasta:
-
-```
-bamtools convert -format fasta -in flnc.bam > flnc.fasta
+isoseq3 refine flt.bam primers.fasta fltnc.bam --require-polya
 ```
 
 Now, `flnc.fasta` is the full-length, non-concatemer FASTA file you can use to align back to the genome for analysis!
 
+<a name="dedup"/>
 
-The following steps are optional. 
+### 5. Cluster Reads by Unique Founder Molecules
 
-![](https://github.com/Magdoll/images_public/blob/master/github_isoseq3_wiki_figures/single_cell_tutorial_fig2.png) 
+Refer to the [isoseq3 dedup](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-deduplication.md#step-5---deduplication) documentation for the latest usage.
+
+```
+isoseq dedup fltnc.bam dedup.bam --verbose
+```
+
+The output is `dedup.[bam|fasta]` which can be mapped to the genome for further analysis.
 
 
 <a name="align"/>
 
-### 5. Align to Genome
+### 7. Align to Genome
 
-Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2), which comes with SMRT Analysis (v6.0.0 and later) or can be installed via [GitHub](https://github.com/lh3/minimap2).
+Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2).
 
 ```
 minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
-   hg38.fasta flnc.fasta \
-   > flnc.fasta.sam \
-  2> flnc.fasta.sam.log
+   hg38.fasta dedup.fasta \
+   > dedup.fasta.sam \
+  2> dedup.fasta.sam.log
 ```
 
 <a name="collapse"/>
 
-### 6. Collapse into Unique Transcripts
+### 8. Collapse into Unique Transcripts
 
 We use [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/) to collapse the mapped FLNC reads into unique transcripts. Read the [Cupcake wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
 
