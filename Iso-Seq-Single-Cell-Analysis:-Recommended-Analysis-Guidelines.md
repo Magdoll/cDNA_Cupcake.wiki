@@ -67,7 +67,7 @@ For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3'
 
 ### 1. Generate CCS Reads
 
-Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). Refer to the [ccs for isoseq3](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-clustering.md#step-1---circular-consensus-sequence-calling) section.
+Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). Refer to the [ccs for isoseq3](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-clustering.md#step-1---circular-consensus-sequence-calling) section for the latest recommended ccs parameters for Iso-Seq.
 
 The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS bams can be combined into a single ConsensusReadSet dataset.
 
@@ -77,11 +77,11 @@ The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.con
 
 We use the [lima tool](https://github.com/PacificBiosciences/barcoding) to remove the 5' and 3' cDNA primers. 
 
-Note that the primers **must** contain both the primers and potential 5' overhang. For example, for the Clontech SMARTer cDNA kit, the 5' overhang is `ATGGG` and should be included as part of the primer sequence. See the example `primers.fasta` file below:
+Note that the primers **must** contain both the primers and potential 5' overhang. For example, for the Iso-Seq Express protocol the 5' overhang is `ATGGG` and should be included as part of the primer sequence. See the example `primers.fasta` file below:
 
 ```
 >5p
-AAGCAGTGGTATCAACGCAGAGTGAATGGG
+GCAATGAAGTCGCAGGGTTGGG
 >3p
 GTACTCTGCGTTGATACCACTGCTT
 ```
@@ -92,14 +92,24 @@ The command is:
 lima --isoseq --dump-clips ccs.bam primers.fasta output.bam
 ```
 
-The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include **all** primer pairs. Note that multiplexing barcodes, which are **known**, are treated differently from single cell barcodes, which are **unknown**.
+The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include *all* primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes, which are *unknown*.
 
 
 <a name="umi"/>
 
-### 3. Detect UMIs and Cell Barcodes
+### 3. Detect UMIs and Cell Barcodes 
 
-The script usage is:
+Refer to the [isoseq3 tag](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-deduplication.md#step-3---tag) documentation for the latest usage.
+
+```
+isoseq tag output.5p--3p.fl.bam flt.bam --design T-8U-12B
+```
+
+where the `--design T-8U-12B` indicates a 8bp UMI and 12bp cell barcode between the polyA tail and the 3' cDNA primer.
+
+
+
+
 ```
 usage: clip_out_UMI_cellBC.py [-u UMI_LEN] [-b BC_LEN]
        [--umi_type {A3,G5}]
