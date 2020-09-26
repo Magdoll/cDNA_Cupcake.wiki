@@ -136,7 +136,7 @@ The output is `dedup.[bam|fasta]` which can be mapped to the genome for further 
 
 <a name="align"/>
 
-### 7. Align to Genome
+### 6. Align to Genome
 
 Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2).
 
@@ -149,46 +149,46 @@ minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
 
 <a name="collapse"/>
 
-### 8. Collapse into Unique Transcripts
+### 7. Collapse into Unique Transcripts
 
-We use [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/) to collapse the mapped FLNC reads into unique transcripts. Read the [Cupcake wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
+We use [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/) to collapse the mapped dedup-ed reads into unique transcripts. Read the [Cupcake wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
 
 ```
-sort -k 3,3 -k 4,4n flnc.fasta.sam > flnc.fasta.sorted.sam
-collapse_isoforms_by_sam.py --input flnc.fasta \
-      -s flnc.fasta.sorted.sam -c 0.99 -i 0.95 -o flnc.5merge
+sort -k 3,3 -k 4,4n dedup.fasta.sam > dedup.fasta.sorted.sam
+collapse_isoforms_by_sam.py --input dedup.fasta \
+      -s dedup.fasta.sorted.sam -c 0.99 -i 0.95 -o dedup.5merge
 ```
 
 <a name="sqanti"/>
 
-### 7. Compare Against Annotation
+### 8. Compare Against Annotation
 
 We will use [SQANTI3](https://github.com/ConesaLab/SQANTI3) to annotate each unique transcript against an annotation. 
 
-To run SQANTI3, you **must** provide a GTF annotation and a reference genome fasta.
+To run SQANTI3, you **must** provide a GTF annotation (such as [GENCODE](https://www.gencodegenes.org/human/)) and a reference genome fasta.
 
 ```
-python sqanti_qc3.py --gtf flnc.5merge.collapsed.gff \
-    gencode.v28.annotation.gtf hg38.fa
+python sqanti_qc3.py --gtf dedup.5merge.collapsed.gff \
+    gencode.annotation.gtf hg38.fa
 ```
 
-The output from SQANTI3 are `flnc.5merge.collapsed_classification.txt`, `flnc.5merge.collapsed_junctions.txt`, and a PDF file `flnc.5merge.collapsed_sqanti_report.pdf`.
+The output from SQANTI3 are `dedup.5merge.collapsed_classification.txt`, `dedup.5merge.collapsed_junctions.txt`, and a PDF file `dedup.5merge.collapsed_sqanti_report.pdf`.
 
 
 <a name="filter"/>
 
-### 8. Filter Artifacts
+### 9. Filter Artifacts
 
 This step is optional, but I recommend using SQANTI3 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mismapping to non-canonical junctions.
 
 ```
 python sqanti3_RulesFilter.py \
-     flnc.5merge.collapsed_classification.txt \
-     flnc.5merge.collapsed_corrected.fasta \
-     flnc.5merge.collapsed.gff
+     dedup.5merge.collapsed_classification.txt \
+     dedup.5merge.collapsed_corrected.fasta \
+     dedup.5merge.collapsed.gff
 ```
 
-The output filtered fasta/gff file is `flnc.5merge.collapsed_classification.filtered_lite.fasta/gff`.
+The output filtered fasta/gff file is `dedup.5merge.collapsed_classification.filtered_lite.[fasta|gff]`.
 
 
 <a name="collate"/>
