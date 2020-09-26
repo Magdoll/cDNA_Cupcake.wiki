@@ -210,34 +210,33 @@ The output filtered fasta/gff file is `dedup.5merge.collapsed_classification.fil
 
 <a name="collate"/>
 
-### 9. Process into CSV Report and UMI/BC Error Correction
+### 10. Process into CSV Report and UMI/BC Error Correction
 
 We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI/SQANTI2's output:
 
 ```
 python <path_to>/cDNA_Cupcake/singlecell/collate_FLNC_gene_info.py \
-       flnc.5merge.collapsed.group.txt \
-       my_output.trimmed.csv \
-       flnc.5merge.collapsed.rep_classification.filtered_lite_classification.txt \
-       my_output.trimmed.annotated.csv
+       dedup.5merge.collapsed.group.txt \
+       dedup.info.csv \
+       dedup.5merge.collapsed_classification.filtered_lite_classification.txt \
+       dedup.annotated.csv
 ```
 
-Following is an example output CSV:
-```
-id      pbid    transcript      gene    category        ontarget        UMI     BC
-m54119_190116_222551/32703269/ccs PB.19948.2 ENST00000614502.4 PDLIM2 full-splice_match NA TGAACCCG TGTAATGTGGGG
-m54119_190116_222551/71304002/ccs PB.21392.2 ENST00000497825.5 RPL12 full-splice_match NA GCCTTACC GCTCAAAGGCGT
-m54119_190116_222551/57868370/ccs PB.3342.5 ENST00000301935.9 UBXN1 full-splice_match NA TATGTTAA TACGTATTCCTC
-```
+Following is an example output `dedup.annotated.csv`:
+
+| id | pbid | length | transcript | gene | category | ontarget | ORFgroup | UMI | UMIrev | BC | BCrev |
+| -- | ---- | ------ | ---------- | ---- | -------- | -------- | -------- | --- | ------ | -- | ----- |
+| molecule/22479 | PB.1.1 | 1724 | novel | ABCA1 | novel_not_in_catalog | NA | NA | TCAACATG | CATGTTGA | CTACGCGCTTCA | TGAAGCGCGTAG |
+| molecule/7932 | PB.4.1 | 2773 | ENST00000327044.7 | SNCA | full-splice_match | NA | NA | ATCGAGCC | GGCTCGAT | CGCCTGGCTACG | CGTAGCCAGGCG |
 
 You can then optionally apply a simple error correction to the UMIs and BCs:
 
 ```
 python <path_to>/cDNA_Cupcake/singlecell/UMI_BC_error_correct.py \
-        my_output.trimmed.annotated.csv \
-        my_output.trimmed.annotated.corrected.csv
+        dedup.annotated.csv \
+        dedup.corrected.csv
 ```
 
 This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file.
 
-At this point, the output `my_output.trimmed.annotated.corrected.csv` can be imported into tools like R for manipulation. Happy analyzing!
+At this point, the output `dedup.annotated.corrected.csv` can be imported into tools like R for manipulation. Happy analyzing!
