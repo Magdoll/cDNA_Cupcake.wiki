@@ -1,4 +1,4 @@
-Last Updated: 04/26/2020
+Last Updated: 09/26/2020
 
 ***
 
@@ -18,7 +18,7 @@ The following tools are required to run IsoPhase.
 
 1. [minimap2](https://github.com/lh3/minimap2)
 2. samtools
-3. [pyvcf](https://anaconda.org/bioconda/pyvcf) (install via BioConda using `conda install -c bioconda pyvcf`)
+3. [pyvcf](https://anaconda.org/conda-forge/pyvcf) (install via BioConda using `conda install -c conda-forge pyvcf`)
 
 <a name="install"/>
 
