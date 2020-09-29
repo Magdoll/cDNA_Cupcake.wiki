@@ -19,4 +19,9 @@ Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation
 
 ## 2. Cupcake Fun
 
-**Practice 2.1.** Practice converting between fasta <-> fastq using [fa2fq.py and fq2fa.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki)
+**Practice 2.1.** Practice converting between fasta <-> fastq using [fa2fq.py and fq2fa.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#convert-between-fasta-and-fastq-format)
+
+**Practice 2.2.** Practice reverse complementing sequences using [revcomp.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#reverse-complement-sequences)
+
+**Practice 2.3.** Practice getting sequence length statistics using [get_seq_stats.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#sumlen)
+
