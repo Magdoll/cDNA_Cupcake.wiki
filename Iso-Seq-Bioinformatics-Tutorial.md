@@ -26,3 +26,5 @@ Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation
 **Practice 2.3.** Practice getting sequence length statistics using [get_seq_stats.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#sumlen)
 
 **Practice 2.4.** Practice using [get_seqs_from_list](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#get) by making a sequence ID list you want to extract
+
+**Practice 2.5.** Alternative way to get collapsed GFFs - using [collapse_isoforms_by_sam.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse). Use the same dataset from Practice 1.3 to practice this. NOTE: the output GFF can differ slightly due to implementation differences between Cupcake collapse and isoseq3 collapse.
