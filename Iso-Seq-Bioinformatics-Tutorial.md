@@ -4,4 +4,4 @@ Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/da
 
 ## 1. isoseq3
 
-Practice 1.1. Check the isoseq3 version in your environment
+**Practice 1.1. Check the isoseq3 version in your environment**
