@@ -1,6 +1,6 @@
-Last Updated: 05/09/2020
+Last Updated: 09/29/2020
 
-**IMPORTANT: This tutorial has been updated to reflect the outputs of Iso-Seq3 based on SMRTLink 8.0 output. See [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) for example. Furthermore, Cupcake now uses Python 3.7! If you still use Python 2.7, please check out the branch [Py2_v8.7x](https://github.com/Magdoll/cDNA_Cupcake/tree/Py2_v8.7.x)**
+**IMPORTANT: Cupcake now uses Python 3.7!**
 
 * <a href="#what">What is Cupcake?</a>
 * <a href="#install">Installing Cupcake</a>
@@ -31,7 +31,7 @@ Using Cupcake scripts:
 
 Cupcake is a set of supporting scripts for processing Iso-Seq data. It expects either high-quality isoform sequences (output of Iso-Seq clustering step) or full-length reads (output of Iso-Seq classify step).
 
-Cupcake is not Iso-Seq! If you have raw movie files and need access to Iso-Seq, please refer to the [Iso-Seq SA3 wiki](https://github.com/PacificBiosciences/IsoSeq_SA3nUP/wiki).
+Cupcake is not Iso-Seq! Official [Iso-Seq software documentation through (pb)BioConda is here](https://github.com/pacificbiosciences/isoseq3)
 
 
 ### Do you need SMRTAnalysis/SMRTLink to run Cupcake?
@@ -47,7 +47,7 @@ So, the recommended next steps are:
 1. <a href="https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT">Best practice for aligning Iso Seq to reference genome: minimap2, GMAP, STAR, BLAT</a>
 2. <a href="#collapse">Collapse identical isoforms to obtain final set of unique, full-length, high-quality isoforms</a>
 3. <a href="#filtercount">Obtain associated count information for each unique isoform</a>
-4. Running [SQANTI2](https://github.com/Magdoll/SQANTI2/) for classification and library artifact removal
+4. Running [SQANTI3](https://github.com/ConesaLab/SQANTI3) for classification and library artifact removal
 5. <a href=#fusion">Fusion gene finding</a>
 
 ***
