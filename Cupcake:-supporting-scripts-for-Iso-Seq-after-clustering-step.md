@@ -81,10 +81,6 @@ After having anaconda environment created:
 $ source activate anaCogent
 (anaCogent)$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
 (anaCogent)$ cd cDNA_Cupcake
-# if you use Python 2.7, you need to switch branch, if you use Python 3.7, you stay with master branch
-(anaCogent)$ git checkout origin/Py2_v8.7.x
-(anaCogent)$ python setup.py build
-(anaCogent$ python setup.py install
 ```
 
 After installation is complete, confirm the Cupcake scripts are in your bin:
