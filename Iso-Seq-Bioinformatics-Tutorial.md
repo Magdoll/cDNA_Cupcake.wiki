@@ -11,3 +11,6 @@ Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation
 **Practice 1.2.** Run through [isoseq3 steps](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-clustering.md#step-2---primer-removal-and-demultiplexing), starting from lima to isoseq3 cluster output.
 
 **Practice 1.3.** Learn to use `pbmm2` and `isoseq3 collapse` to align isoseq3 cluster output (HQ isoforms) to the reference genome, collapse to produce the GFF output. Find the section in [SMRT Tools documentation](https://www.pacb.com/support/software-downloads/) that describes how to do this.
+
+**Practice 1.4.** Learn to visualize the GFF output using [IGV](https://software.broadinstitute.org/software/igv/download) and [UCSC Genome Browser](https://genome.ucsc.edu/). 
+* Can you change the track colors? 
