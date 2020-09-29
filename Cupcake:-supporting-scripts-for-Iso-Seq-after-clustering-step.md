@@ -44,11 +44,11 @@ Understand that, after running through the Iso-Seq pipeline, you should now have
 
 So, the recommended next steps are:
 
-1. <a href="https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT">Best practice for aligning Iso Seq to reference genome: minimap2, GMAP, STAR, BLAT</a>
+1. <a href="https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT">Best practice for aligning Iso Seq to reference genome: minimap2, GMAP, STAR, BLAT</a>
 2. <a href="#collapse">Collapse identical isoforms to obtain final set of unique, full-length, high-quality isoforms</a>
 3. <a href="#filtercount">Obtain associated count information for each unique isoform</a>
 4. Running [SQANTI3](https://github.com/ConesaLab/SQANTI3) for classification and library artifact removal
-5. <a href=#fusion">Fusion gene finding</a>
+5. <a href="#fusion">Fusion gene finding</a>
 
 ***
  
