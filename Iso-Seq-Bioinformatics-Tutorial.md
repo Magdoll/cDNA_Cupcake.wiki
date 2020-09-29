@@ -25,3 +25,4 @@ Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation
 
 **Practice 2.3.** Practice getting sequence length statistics using [get_seq_stats.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#sumlen)
 
+**Practice 2.4.** Practice using [get_seqs_from_list](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#get) by making a sequence ID list you want to extract
