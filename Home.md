@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 09/21/2020
+Last Updated: 09/29/2020
 
 ## What is cDNA_Cupcake
 
@@ -19,6 +19,8 @@ export PATH=$PATH:<path_to_Cupcake>/rarefaction/
 ```
 
 And so on...
+
+## Installing Cupcake (optional)
 
 The only exception is [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU%3A-supporting-scripts-for-Iso-Seq-after-clustering-step), which does require compiling and installation.
 
