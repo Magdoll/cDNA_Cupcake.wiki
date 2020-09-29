@@ -475,4 +475,4 @@ The output GFF file `hq_isoforms.fasta.fusion.gff` contains the information for 
 
 ## Summarizing junction and scrubbing junctions across multiple samples
 
-We now recommend using [SQANTI2](https://github.com/Magdoll/SQANTI2/) to summarize junctions and filter for potential artifacts.
+We now recommend using [SQANTI3](https://github.com/ConesaLab/SQANTI3) to summarize junctions and filter for potential artifacts.
