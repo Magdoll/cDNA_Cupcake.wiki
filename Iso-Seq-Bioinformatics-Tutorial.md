@@ -16,3 +16,7 @@ Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation
 * Can you change the track name?
 * Can you change the track colors? 
 * Can you navigate to a specific gene (ex: USP11)
+
+## 2. Cupcake Fun
+
+**Practice 2.1.** Practice converting between fasta <-> fastq using [fa2fq.py and fq2fa.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki)
