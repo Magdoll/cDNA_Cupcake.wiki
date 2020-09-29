@@ -22,7 +22,7 @@ And so on...
 
 ## Installing Cupcake (optional)
 
-The only exception is [Cupcake ToFU](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU%3A-supporting-scripts-for-Iso-Seq-after-clustering-step), which does require compiling and installation.
+The only exception is [Cupcake: supporting scripts for Iso-Seq after clustering step](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step), which does require compiling and installation.
 
 
 ## Basic Nucleotide Assumption
