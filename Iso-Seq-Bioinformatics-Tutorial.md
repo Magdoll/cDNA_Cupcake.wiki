@@ -38,7 +38,7 @@ cd cDNA_Cupcake
 python setup.py build
 python setup.py install --prefix=~/mylib
 export PATH=$PATH:~/mylib/bin
-export PYTHONPATH=$PYTHONPATH:~/mylib/lib/python3.8/site-packages/
+export PYTHONPATH=$PYTHONPATH:~/mylib/lib/python3.8/site-packages/cupcake-13.0.0-py3.8-linux-x86_64.egg/
 ```
 
 You can check that you have Cupcake installed and the `$PATH` variable set correctly by:
