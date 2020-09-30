@@ -52,8 +52,8 @@ $ which collapse_isoforms_by_sam.py
 
 **Practice 3.1.** Check Cogent version by typing `reconstruct_contig.py --version`
 
-**Practice 3.2.** Run [gene family finding](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#findsmall). How many input sequences were there? How many partitions (gene families) was produced?
+**Practice 3.2.** Run [gene family finding](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#findsmall). How many input sequences are there? How many partitions (gene families) is produced?
 
-**Practice 3.3.** Run [coding genome reconstruction](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#recon). How many reconstructed contigs were there for each partition?
+**Practice 3.3.** Run [coding genome reconstruction](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#recon). How many reconstructed contigs are there for each partition?
 
 
