@@ -27,7 +27,7 @@ Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation
 
 **Practice 2.4.** Practice using [get_seqs_from_list](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#get) by making a sequence ID list you want to extract
 
-**Practice 2.5.** Alternative way to get collapsed GFFs - using [collapse_isoforms_by_sam.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse). Use the same dataset from Practice 1.3 to practice this. NOTE: the output GFF can differ slightly due to implementation differences between Cupcake collapse and isoseq3 collapse.
+**(BONUS) Practice 2.5.** Alternative way to get collapsed GFFs - using [collapse_isoforms_by_sam.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse). Use the same dataset from Practice 1.3 to practice this. NOTE: the output GFF can differ slightly due to implementation differences between Cupcake collapse and isoseq3 collapse.
 
 This will require you to install Cupcake.
 ```
@@ -56,4 +56,4 @@ $ which collapse_isoforms_by_sam.py
 
 **Practice 3.3.** Run [coding genome reconstruction](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#recon). How many reconstructed contigs are there for each partition?
 
-**Practice 3.4.** Align both the input (`in.trimmed.fa`) and output (`cogent2.fa') to the ref genome hg38. Convert the SAM file either to BAM (using samtools) or GFF(using `sam_to_collapsed_gff.py` from Cupcake) and visualize it in IGV or UCSC Genome Browser.
+**(BONUS) Practice 3.4.** Align both the input (`in.trimmed.fa`) and output (`cogent2.fa') to the ref genome hg38. Convert the SAM file either to BAM (using samtools) or GFF(using `sam_to_collapsed_gff.py` from Cupcake) and visualize it in IGV or UCSC Genome Browser.
