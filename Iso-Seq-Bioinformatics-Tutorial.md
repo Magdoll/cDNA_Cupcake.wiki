@@ -56,4 +56,4 @@ $ which collapse_isoforms_by_sam.py
 
 **Practice 3.3.** Run [coding genome reconstruction](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#recon). How many reconstructed contigs are there for each partition?
 
-
+**Practice 3.4.** Align both the input (`in.trimmed.fa`) and output (`cogent2.fa') to the ref genome hg38. Convert the SAM file either to BAM (using samtools) or GFF(using [sam_to_collapsed_gff.py]()) and visualize it in IGV or UCSC Genome Browser.
