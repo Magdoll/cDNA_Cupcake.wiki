@@ -24,7 +24,11 @@ Use `cat run.sh` to look at the commands we are gonna run.
 
 **Practice 1.1.** Check the isoseq3 version in your environment
 
-**Practice 1.2.** Run through [isoseq3 steps](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-clustering.md#step-2---primer-removal-and-demultiplexing), starting from lima to isoseq3 cluster output.
+```
+isoseq3 --version
+```
+
+**Practice 1.2.** Run through [isoseq3 steps](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-clustering.md#step-2---primer-removal-and-demultiplexing), starting from `lima` to `isoseq3 cluster` output.
 
 **Practice 1.3.** Learn to use `pbmm2` and `isoseq3 collapse` to align isoseq3 cluster output (HQ isoforms) to the reference genome, collapse to produce the GFF output. Find the section in [SMRT Tools documentation](https://www.pacb.com/support/software-downloads/) that describes how to do this.
 
