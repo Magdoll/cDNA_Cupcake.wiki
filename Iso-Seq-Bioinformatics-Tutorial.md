@@ -123,10 +123,25 @@ $ which collapse_isoforms_by_sam.py
 
 ## 3. Cogent
 
+```
+conda deactivate
+module load cogent
+source activate cogent-7.0.0
+mkdir /share/workshop/isoseq_workshop/$USER/cogent
+cd /share/workshop/isoseq_workshop/$USER/cogent
+ln -s /share/biocore/workshops/2020_September_IsoSeq/Cogent/test_human.fasta .
+ln -s /share/biocore/workshops/2020_September_IsoSeq/Cogent/test_human.gff .
+cp /share/biocore/workshops/2020_September_IsoSeq/Cogent/run.sh .
+```
+
 **Practice 3.1.** Check Cogent version by typing `reconstruct_contig.py --version`
 
 **Practice 3.2.** Run [gene family finding](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#findsmall). How many input sequences are there? How many partitions (gene families) is produced?
 
 **Practice 3.3.** Run [coding genome reconstruction](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#recon). How many reconstructed contigs are there for each partition?
+
+*NOTE: run.sh does not contain the commands to do this, you will need to figure that out yourself! *
+*HINT*: it will involve the following commands: `cd` to get you into a directory, 
+then `reconstruct_contigs.py .` to run the results
 
 **(BONUS) Practice 3.4.** Align both the input (`in.trimmed.fa`) and output (`cogent2.fa') to the ref genome hg38. Convert the SAM file either to BAM (using samtools) or GFF(using `sam_to_collapsed_gff.py` from Cupcake) and visualize it in IGV or UCSC Genome Browser.
