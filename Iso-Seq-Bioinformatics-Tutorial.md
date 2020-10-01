@@ -18,7 +18,8 @@ cp /share/biocore/workshops/2020_September_IsoSeq/isoseq3/run.sh .
 ```
 
 Use `cat run.sh` to look at the commands we are gonna run.
-(NOTE: one command in this file will fail - can you identify and fix it?)
+
+*NOTE: one command in this file will fail - can you identify and fix it?*
 
 
 **Practice 1.1.** Check the isoseq3 version in your environment
