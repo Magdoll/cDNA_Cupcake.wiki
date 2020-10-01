@@ -7,6 +7,7 @@ Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/da
 Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation.
 
 ```
+alias ls='ls --color'
 module load isoseq3
 source activate isoseq3-3.4.0
 mkdir /share/workshop/isoseq_workshop/$USER/isoseq3
