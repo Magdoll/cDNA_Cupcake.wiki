@@ -18,6 +18,8 @@ ln -s /share/biocore/workshops/2020_September_IsoSeq/isoseq3/isoseq_primers.fast
 cp /share/biocore/workshops/2020_September_IsoSeq/isoseq3/run.sh .
 ```
 
+If you need to remove a file or symbolic link, use `rm <filename>`. But be careful that if you remove a symbolic link - the actual file is still there. If you remove a physical file, the file is gone.
+
 Use `cat run.sh` to look at the commands we are gonna run.
 
 *NOTE: one command in this file will fail - can you identify and fix it?*
