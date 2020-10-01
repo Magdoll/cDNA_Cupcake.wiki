@@ -147,7 +147,7 @@ You can just run the two commands in `run.sh` for this.
 
 *NOTE: run.sh does not contain the commands to do this, you will need to figure that out yourself! *
 *HINT*: it will involve the following commands: `cd <SOMETHING_SOMETHING>` to get you into a directory, 
-then `reconstruct_contigs.py .` to run the results
+then `reconstruct_contig.py .` to run the results
 
 **(BONUS) Practice 3.4.** Align both the input (`in.trimmed.fa`) and output (`cogent2.fa`) to the ref genome hg38. Convert the SAM file either to BAM (using samtools) or GFF (using `sam_to_collapsed_gff.py` from Cupcake) and visualize it in IGV or UCSC Genome Browser.
 
