@@ -89,7 +89,13 @@ cat ids.txt
 
 **Practice 2.4.** Practice converting between fasta <-> fastq using [fa2fq.py and fq2fa.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#convert-between-fasta-and-fastq-format)
 
-
+```
+cp isoseq_primers.fasta test.fasta
+fa2fq.py test.fasta
+cat test.fastq
+fq2fa.py test.fastq
+cat test.fasta
+```
 
 
 **(BONUS) Practice 2.5.** Alternative way to get collapsed GFFs - using [collapse_isoforms_by_sam.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse). Use the same dataset from Practice 1.3 to practice this. 
