@@ -1,4 +1,4 @@
-Last Updated: 09/30/2020
+Last Updated: 10/01/2020
 
 Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/dataset/ISMB_workshop)
 
@@ -41,15 +41,60 @@ isoseq3 --version
 
 ## 2. Cupcake Fun
 
-**Practice 2.1.** Practice converting between fasta <-> fastq using [fa2fq.py and fq2fa.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#convert-between-fasta-and-fastq-format)
+Remember to deactivate the previous conda env and load Cupcake module
 
-**Practice 2.2.** Practice reverse complementing sequences using [revcomp.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#reverse-complement-sequences)
+```
+conda deactivate
+module load cdna_cupcake/13.0.0
+source activate cdna_cupcake-13.0.0
+cd /share/workshop/isoseq_workshop/$USER/isoseq3
+```
 
-**Practice 2.3.** Practice getting sequence length statistics using [get_seq_stats.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#sumlen)
+**Practice 2.1.** Practice reverse complementing sequences using [revcomp.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#reverse-complement-sequences)
 
-**Practice 2.4.** Practice using [get_seqs_from_list](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#get) by making a sequence ID list you want to extract
+```
+revcomp.py ATGGGG
+revcomp.py CGAGAATT
+```
 
-**(BONUS) Practice 2.5.** Alternative way to get collapsed GFFs - using [collapse_isoforms_by_sam.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse). Use the same dataset from Practice 1.3 to practice this. NOTE: the output GFF can differ slightly due to implementation differences between Cupcake collapse and isoseq3 collapse.
+**Practice 2.2.** Practice getting sequence length statistics using [get_seq_stats.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#sumlen). What is different about the three commands below? What are they trying to do?
+
+```
+get_seq_stats.py --help
+get_seq_stats.py alz.polished.hq.fasta
+get_seq_stats.py -b 100 alz.polished.hq.fasta
+```
+
+**Practice 2.3.** Practice using [get_seqs_from_list](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#get) by making a sequence ID list you want to extract
+
+We will practice by extracting the first 5 sequences from the isoseq3 output HQ fasta file.
+
+```
+get_seqs_from_list.py --help
+grep ">" alz.polished.hq.fasta | head -n 5 | sed 's/ .*//' | sed 's/>//' > ids.txt
+get_seqs_from_list.py alz.polished.hq.fasta ids.txt | more
+```
+
+Try running the complicated `grep` line one segment at a time - what do you get when you do the commands below?
+
+```
+grep ">" alz.polished.hq.fasta 
+grep ">" alz.polished.hq.fasta | head -n 5 
+grep ">" alz.polished.hq.fasta | head -n 5 | sed 's/ .*//' 
+grep ">" alz.polished.hq.fasta | head -n 5 | sed 's/ .*//' | sed 's/>//'
+cat ids.txt
+```
+
+
+
+**Practice 2.4.** Practice converting between fasta <-> fastq using [fa2fq.py and fq2fa.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#convert-between-fasta-and-fastq-format)
+
+
+
+
+**(BONUS) Practice 2.5.** Alternative way to get collapsed GFFs - using [collapse_isoforms_by_sam.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse). Use the same dataset from Practice 1.3 to practice this. 
+
+*NOTE: the output GFF can differ slightly due to implementation differences between Cupcake collapse and isoseq3 collapse.*
 
 This will require you to install Cupcake.
 ```
