@@ -141,6 +141,8 @@ cp /share/biocore/workshops/2020_September_IsoSeq/Cogent/run.sh .
 
 **Practice 3.2.** Run [gene family finding](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#findsmall). How many input sequences are there? How many partitions (gene families) is produced?
 
+You can just run the two commands in `run.sh` for this.
+
 **Practice 3.3.** Run [coding genome reconstruction](https://github.com/Magdoll/Cogent/wiki/Running-Cogent#recon). How many reconstructed contigs are there for each partition?
 
 *NOTE: run.sh does not contain the commands to do this, you will need to figure that out yourself! *
