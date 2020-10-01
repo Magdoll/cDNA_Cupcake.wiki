@@ -12,7 +12,7 @@ source activate isoseq3-3.4.0
 mkdir /share/workshop/isoseq_workshop/$USER/isoseq3
 cd /share/workshop/isoseq_workshop/$USER/isoseq3
 ln -s /share/biocore/workshops/2020_September_IsoSeq/hg38.fa .
-ln -s /share/biocore/workshops/2020_September_IsoSeq/alz.ccs.bam .
+ln -s /share/biocore/workshops/2020_September_IsoSeq/isoseq3/alz.ccs.bam .
 ln -s /share/biocore/workshops/2020_September_IsoSeq/isoseq3/isoseq_primers.fasta .
 cp /share/biocore/workshops/2020_September_IsoSeq/isoseq3/run.sh .
 ```
