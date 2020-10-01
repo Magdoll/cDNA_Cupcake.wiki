@@ -6,6 +6,21 @@ Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/da
 
 Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation.
 
+```
+module load isoseq3
+source activate isoseq3-3.4.0
+mkdir /share/workshop/isoseq_workshop/$USER/isoseq3
+cd /share/workshop/isoseq_workshop/$USER/isoseq3
+ln -s /share/biocore/workshops/2020_September_IsoSeq/hg38.fa .
+ln -s /share/biocore/workshops/2020_September_IsoSeq/alz.ccs.bam .
+ln -s /share/biocore/workshops/2020_September_IsoSeq/isoseq3/isoseq_primers.fasta .
+cp /share/biocore/workshops/2020_September_IsoSeq/isoseq3/run.sh .
+```
+
+Use `cat run.sh` to look at the commands we are gonna run.
+(NOTE: one command in this file will fail - can you identify and fix it?)
+
+
 **Practice 1.1.** Check the isoseq3 version in your environment
 
 **Practice 1.2.** Run through [isoseq3 steps](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-clustering.md#step-2---primer-removal-and-demultiplexing), starting from lima to isoseq3 cluster output.
