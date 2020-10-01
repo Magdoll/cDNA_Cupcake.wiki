@@ -144,4 +144,4 @@ cp /share/biocore/workshops/2020_September_IsoSeq/Cogent/run.sh .
 *HINT*: it will involve the following commands: `cd <SOMETHING_SOMETHING>` to get you into a directory, 
 then `reconstruct_contigs.py .` to run the results
 
-**(BONUS) Practice 3.4.** Align both the input (`in.trimmed.fa`) and output (`cogent2.fa') to the ref genome hg38. Convert the SAM file either to BAM (using samtools) or GFF(using `sam_to_collapsed_gff.py` from Cupcake) and visualize it in IGV or UCSC Genome Browser.
+**(BONUS) Practice 3.4.** Align both the input (`in.trimmed.fa`) and output (`cogent2.fa`) to the ref genome hg38. Convert the SAM file either to BAM (using samtools) or GFF(using `sam_to_collapsed_gff.py` from Cupcake) and visualize it in IGV or UCSC Genome Browser.
