@@ -44,7 +44,7 @@ output.fusion.abundance.txt
 [SQANTI3](https://github.com/ConesaLab/SQANTI3) now supports classifying fusion transcripts. You will need to use the `--is_fusion` parameter.
 
 ```
-python sqantc3_qc.py output.fusion.gff gencode.v33.annotation.gtf hg38.fa \
+python <path_to>/sqanti3_qc.py output.fusion.gff gencode.v33.annotation.gtf hg38.fa \
   --is_fusion
 ```
 
