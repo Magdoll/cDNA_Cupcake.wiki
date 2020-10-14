@@ -1,4 +1,4 @@
-Last Updated: 06/25/2019
+Last Updated: 10/14/2020
 
 This tutorial contains guidelines for finding fusion transcripts. The content below are recommendations and is subject to change at any time. Feedbacks welcome!
 
@@ -41,14 +41,12 @@ output.fusion.abundance.txt
 
 ## Classify Fusion Genes using SQANTI2
 
-[SQANTI2](https://github.com/Magdoll/SQANTI2/) now supports classifying fusion transcripts. You will need to use the `--is_fusion` parameter.
-
-Note, however, that SQANTI2 *will* re-align the transcripts and if you were using different alignment parameters, the results may differ slightly. You could make a copy of `sqanti_qc2.py` and [modify the aligner options](https://github.com/Magdoll/SQANTI2/blob/master/sqanti_qc2.py#L60) so the results are consistent.
+[SQANTI3](https://github.com/ConesaLab/SQANTI3) now supports classifying fusion transcripts. You will need to use the `--is_fusion` parameter.
 
 ```
-python sqanti_qc2.py output.fusion.rep.fq gencode.v29.annotation.gtf hg38.fa \
-     --aligner_choice=minimap2 --is_fusion
+python sqantc3_qc.py output.fusion.gff gencode.v33.annotation.gtf hg38.fa \
+  --is_fusion
 ```
 
-The output from SQANTI2 includes the `.classification.txt` which will tell you which annotated (or novel) genes each component of a fusion maps to.
+The output from SQANTI3 includes the `.classification.txt` which will tell you which annotated (or novel) genes each component of a fusion maps to.
 
