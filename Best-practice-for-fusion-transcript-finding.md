@@ -75,9 +75,7 @@ For example, you will run:
 ```
 fusion_collate_info.py output.fusion output.fusion_classification.txt \
       refAnnotation_output.fusion.genePred \
-      --genome hg38.fa \
-      --orf_faa output.fusion_corrected.faa \
-      --cds_gff output.fusion_corrected.gtf.cds.gff 
+      --genome hg38.fa 
 ```
 
 And this will generate an output table that looks like this:
