@@ -1,4 +1,4 @@
-Last Updated: 09/29/2020
+Last Updated: 10/16/2020
 
 **IMPORTANT: Cupcake now uses Python 3.7!**
 
@@ -470,6 +470,9 @@ fusion_finder.py --input hq_isoforms.fastq --fq -s hq_isoforms.fastq.sorted.sam 
 The output GFF file `hq_isoforms.fasta.fusion.gff` contains the information for fusion candidates. Each candidate will have two or more "fusion components". For example, you may see GFF entries for `PBfusion.1.1`, `PBfusion.1.2`, `PBfusion.2.1`, and `PBfusion.2.2`. The pair (`PBfusion.1.1`, `PBfusion.1.2`) denotes the two fusion component of the transcript `PBfusion.1`. This naming system is a little different from the output of `collapse_isoforms_by_sam.py` where `PB.1.1` and `PB.1.2` mean two separate transcripts mapping to the same locus.
 
 `cluster_report.csv` is optional. You can find this file in your SMRTLink job directory `<jobid>/tasks/pbtranscript.tasks.combine_cluster_bins-0/cluster_report.csv`. If provided, it will generate an abundance file `hq_isoforms.fasta.fusion.abundance.txt`.
+
+Read more about how to follow up with [classifying and filtering fusion candidates](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-fusion-transcript-finding).
+
 
 <a name="sum"/>
 
