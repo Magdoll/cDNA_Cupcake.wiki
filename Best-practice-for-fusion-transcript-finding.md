@@ -82,7 +82,6 @@ fusion_collate_info.py output.fusion output.fusion_classification.txt \
 
 And this will generate an output table that looks like this:
 
-| UniqueID | FusionName | LeftGeneName | LeftGeneID | LeftBreakpoint | LeftFlankingSequence | RightGeneName | RightGeneID |
-| -------- | ---------- | ------------ | ---------- | -------------- | -------------------- | ------------- | ----------- | 
-| PBfusion.1203 | AC118549.1--PSMB1 | AC118549.1 | ENST00000458763.2 | chr1:77683262:- | ggcggcggcgCCTCCCCAAGTGGCCCGTTGCGTCCGAC
-CCCGCGTGAAAG | PSMB1 | ENST00000627191.1 | 
+| UniqueID | FusionName | LeftGeneName | LeftGeneID | RightGeneName | LeftBreakpoint | RightGeneID | RightGeneName | RightBreakpoint |
+| -------- | ---------- | ------------ | ---------- | ------------- | -------------- | ----------- | ------------- | --------------- | 
+| PBfusion.142 | CAMTA1--CAMTA1--ACOT7 | CAMTA1 | ENST00000476864.1 | chr1:6825211:+ | ACOT7 | ENST00000481175.1 | chr1:6264697:- |
