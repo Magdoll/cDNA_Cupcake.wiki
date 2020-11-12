@@ -1,4 +1,4 @@
-Last Updated: 09/26/2020
+Last Updated: 11/12/2020
 
 ***
 
@@ -209,4 +209,23 @@ python ~/GitHub/cDNA_Cupcake/phasing/utils/collect_all_vcf.py
 
 which generates a summarized SNP VCF file `IsoSeq_IsoPhase.vcf`. NOTE however, that this file only contains SNP information - but not isoform information, since that is specific to each gene locus.
 
+You can further decide which directories (loci) to tally and which VCF output file to use:
 
+```
+usage: collect_all_vcf.py [-h] [-d DIR] [-o OUTPUT]
+                          [--vcf {phased.partial.vcf,phased.partial.cleaned.vcf,phased.nopartial.vcf,phased.nopartial.cleaned.vcf}]
+                          [-s SELECT_DIRS]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d DIR, --dir DIR     Directory containing the subdirs of IsoPhase (default:
+                        by_loci/)
+  -o OUTPUT, --output OUTPUT
+                        Output VCF filename (default: IsoSeq_IsoPhase.vcf)
+  --vcf {phased.partial.vcf,phased.partial.cleaned.vcf,phased.nopartial.vcf,phased.nopartial.cleaned.vcf}
+                        VCF to use per directory (default:
+                        phased.partial.cleaned.vcf)
+  -s SELECT_DIRS, --select_dirs SELECT_DIRS
+                        Comma separate list of directories to tally - if this
+                        is used, <dir> is ignored
+```
