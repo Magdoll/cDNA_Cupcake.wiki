@@ -1,7 +1,8 @@
-Last Updated: 09/26/2020
+Last Updated: 11/20/2020
 
-**NOTE: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
+**NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
+**NOTE 2: You can use this wiki for both single cell (UMI+BC) and non-single cell data that only has UMIs.**
 
 ***
 
@@ -173,8 +174,13 @@ We use [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/) to collapse the mappe
 ```
 sort -k 3,3 -k 4,4n dedup.fasta.sam > dedup.fasta.sorted.sam
 collapse_isoforms_by_sam.py --input dedup.fasta \
-      -s dedup.fasta.sorted.sam -c 0.99 -i 0.95 -o dedup.5merge
+      -s dedup.fasta.sorted.sam -c 0.99 -i 0.95 \
+      --gen_mol_count
+      -o dedup.5merge
 ```
+
+The `--gen_mol_count` option will produce a `.abundance.txt` file which will give you the unique molecular count for each collapsed isoform. You can further use this in the SQANTI3 step.
+
 
 <a name="sqanti"/>
 
@@ -186,7 +192,8 @@ To run SQANTI3, you **must** provide a GTF annotation (such as [GENCODE](https:/
 
 ```
 python sqanti_qc3.py --gtf dedup.5merge.collapsed.gff \
-    gencode.annotation.gtf hg38.fa
+    gencode.annotation.gtf hg38.fa \
+    [--fl_count dedup.5merge.collapsed.abundance.txt]
 ```
 
 The output from SQANTI3 are `dedup.5merge.collapsed_classification.txt`, `dedup.5merge.collapsed_junctions.txt`, and a PDF file `dedup.5merge.collapsed_sqanti_report.pdf`.
