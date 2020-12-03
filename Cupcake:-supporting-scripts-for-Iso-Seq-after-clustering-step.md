@@ -481,7 +481,7 @@ Read more about how to follow up with [classifying and filtering fusion candidat
 
 We now recommend using [SQANTI3](https://github.com/ConesaLab/SQANTI3) to summarize junctions and filter for potential artifacts.
 
-<a name="bed12/>"
+<a name="bed12"/>
 
 
 ## Making colored BED format shaded by isoform abundance
