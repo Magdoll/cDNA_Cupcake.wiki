@@ -1,4 +1,4 @@
-Last Updated: 10/16/2020
+Last Updated: 12/3/2020
 
 **IMPORTANT: Cupcake now uses Python 3.7!**
 
@@ -16,6 +16,7 @@ Using Cupcake scripts:
 * <a href="#chain">Chaining samples together</a>
 * <a href="#fusion">Finding fusion genes</a>
 * <a href="#sum">Summarizing junction and scrubbing junctions across multiple samples</a>
+* <a href="#bed12">Making colored BED format shaded by isoform abundance</a>
 
 ***
 
@@ -479,3 +480,41 @@ Read more about how to follow up with [classifying and filtering fusion candidat
 ## Summarizing junction and scrubbing junctions across multiple samples
 
 We now recommend using [SQANTI3](https://github.com/ConesaLab/SQANTI3) to summarize junctions and filter for potential artifacts.
+
+<a name="bed12/>"
+
+
+## Making colored BED format shaded by isoform abundance
+
+Input: 
+* GTF/collapsed GFF 
+* [SQANTI3](https://github.com/ConesaLab/SQANTI3) classification output (which used the input GTF above)
+
+Output:
+* A BED12 file that contains RGB color code where darkest (black) is the most abundant isoform in a gene, and light pink is the least abundant
+
+Prerequisite:
+* Cupcake installed (this repo)
+* `gtfToGenePred` and `genePredToBed` (download from [UCSC utilities](https://hgdownload.soe.ucsc.edu/admin/exe/))
+
+Given the GTF/collapsed GFF output from running `collapse_isoforms_by_sam.py` (or other tools), you can convert the GTF to BED format, then color the isoforms using the FL count information, normalized per gene.
+
+Usage for the script is:
+```
+usage: color_bed12_post_sqanti.py [-h]
+                                  class_filename bed12_filename output_prefix
+
+positional arguments:
+  class_filename  SQANTI(3) classification filename
+  bed12_filename  Input BED12 filename (converted from same SQANTI3 input GTF)
+  output_prefix
+```
+
+For example:
+```
+gtfToGenePred input.gtf input.genePred
+genePredToBed input.genePred input.bed12
+color_bed12_post_sqanti.py input.sqanti_classification.txt input.bed12 output.colored
+```
+
+The script will automatically look for the `FL` column in SQANTI3 (you must run SQANTI3 with `--fl_count` supplied). If there are multiple samples, the FL counts will have the columns `FL.sample1`, `FL.sample2` in the SQANTI3 classification output file, and the script will output files such as `output.colored.CPM.sample1.bed12`,`output.colored.CPM.sample2.bed12` ...etc.
