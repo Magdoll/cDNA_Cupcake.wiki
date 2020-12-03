@@ -486,6 +486,8 @@ We now recommend using [SQANTI3](https://github.com/ConesaLab/SQANTI3) to summar
 
 ## Making colored BED format shaded by isoform abundance
 
+See the [Alzheimer Iso-Seq UCSC track](https://www.genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&lastVirtModeType=default&lastVirtModeExtraState=&virtModeType=default&virtMode=0&nonVirtPosition=&position=chr22%3A37847946%2D37890303&hgsid=964217573_CLfDffN79RAgJgfj7wp2hP9AHhxt) for an example of colored BED files.
+
 Input: 
 * GTF/collapsed GFF 
 * [SQANTI3](https://github.com/ConesaLab/SQANTI3) classification output (which used the input GTF above)
