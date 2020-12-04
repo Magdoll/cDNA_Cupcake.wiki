@@ -520,3 +520,7 @@ color_bed12_post_sqanti.py input.sqanti_classification.txt input.bed12 output.co
 ```
 
 The script will automatically look for the `FL` column in SQANTI3 (you must run SQANTI3 with `--fl_count` supplied). If there are multiple samples, the FL counts will have the columns `FL.sample1`, `FL.sample2` in the SQANTI3 classification output file, and the script will output files such as `output.colored.CPM.sample1.bed12`,`output.colored.CPM.sample2.bed12` ...etc.
+
+Right now we are using a unit called CPM ("full-length counts per million") and that number is displayed for each isoform in the format of
+
+"PB.X.Y | SQANTI3-classified gene name | CPM"
