@@ -23,7 +23,7 @@ Here is a Python code snippet you can modify to get a list of ZMWs you want.
 
 For PacBio HiFi (CCS) BAM files, the variable `r.qname` will contain the ZMW name like:
 
-`
+```
 # format is <movie>/<zmw>/ccs
 m64049_200801_085545/12/ccs
 m64049_200801_085545/13/ccs
