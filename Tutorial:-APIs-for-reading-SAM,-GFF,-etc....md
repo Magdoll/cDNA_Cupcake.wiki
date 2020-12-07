@@ -1,16 +1,70 @@
-Last Updated: 05/30/2018
+Last Updated: 12/7/2020
 
-You can download the [demo data](https://github.com/Magdoll/images_public/blob/master/demo_data/isoseq_webinar_demo.tar.gz) here to try out the following Cupcake modules.
+A random collection of useful APIs or little tricks to work with SAM/BAM, GTF/GFF, etc.
 
-**NOTE**: The tutorials use `BioPython`, which can you install using the command `pip install biopython` if you don't already have it. 
 
+## Prerequisite
+
+You need to have installed Cupcake to use following API.
 
 ***
 
+* <a href="#zmw">Subsetting a PacBio BAM file based on a list of wanted ZMWs</a>
 * <a href="#readsam">Reading SAM files</a>
 * <a href="#comparejunction">Comparing two isoforms</a>
 
 ***
+
+<a name="zmw"/>
+
+## Subsetting a PacBio BAM file based on a list of wanted ZMWs
+
+Here is a Python code snippet you can modify to get a list of ZMWs you want.
+
+For PacBio HiFi (CCS) BAM files, the variable `r.qname` will contain the ZMW name like:
+
+`
+# format is <movie>/<zmw>/ccs
+m64049_200801_085545/12/ccs
+m64049_200801_085545/13/ccs
+m64049_200801_085545/14/ccs
+...
+```
+
+If your CCS BAM file only contains reads from the same run (same movie name), you can just make a wanted list that is just the ZMWs, like:
+
+```
+# cat zmws_to_use.txt
+12
+13
+14
+```
+
+In this case using `r.qname.split('/')[1]` will extract just the ZMW number.
+
+If you have multiple movie names and need to be more explicit, such as:
+```
+# cat zmws_to_use.txt
+movie1/12
+movie2/12
+movie1/13
+```
+
+Then change `r.qname.split('/')[1]` to `r.qname[:r.qname.rfind('/')]` will extract `movie/zmw` instead. 
+
+
+```
+import pysam
+bam_filename = 'ccs.bam'
+touse = [line.strip() for line in open('zmws_to_use.txt')]
+f = pysam.AlignmentFile('ccs.bam', 'wb', header=reader.header)
+reader = pysam.AlignmentFile(bam_filename, 'rb', check_sq=False)
+for r in reader:
+    if r.qname.split('/')[1] in touse:
+        print(r.qname.split('/')[1])
+        f.write(r)
+f.close()
+```
 
 <a name="readsam"/>
 
