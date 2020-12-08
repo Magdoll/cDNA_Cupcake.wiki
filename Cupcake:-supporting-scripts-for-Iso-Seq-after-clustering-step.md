@@ -1,4 +1,4 @@
-Last Updated: 12/3/2020
+Last Updated: 12/8/2020
 
 **IMPORTANT: Cupcake now uses Python 3.7!**
 
@@ -82,6 +82,8 @@ After having anaconda environment created:
 $ source activate anaCogent
 (anaCogent)$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
 (anaCogent)$ cd cDNA_Cupcake
+(anaCogent)$ python setup.py build
+(anaCogent)$ python setup.py install
 ```
 
 After installation is complete, confirm the Cupcake scripts are in your bin:
