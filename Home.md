@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 10/16/2020
+Last Updated: 12/18/2020
 
 ## What is cDNA_Cupcake
 
@@ -19,6 +19,15 @@ export PATH=$PATH:<path_to_Cupcake>/rarefaction/
 ```
 
 And so on...
+
+However if you wish to use scripts such as `collapse_isoforms_by_sam.py` and `chain_samples.py`, you will need to install Cupcake. See [Cupcake: supporting scripts for Iso-Seq after clustering step](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step)
+
+```
+# only if you need to use certain scripts 
+python setup.py build
+python setup.py install
+```
+
 
 ## Installing Cupcake (optional)
 
