@@ -1,4 +1,4 @@
-Last Updated: 12/8/2020
+Last Updated: 12/11/2020
 
 **IMPORTANT: Cupcake now uses Python 3.7!**
 
@@ -104,8 +104,10 @@ usage: collapse_isoforms_by_sam.py [-h] [--input INPUT] [--fq] -s SAM -o
                                    PREFIX [-c MIN_ALN_COVERAGE]
                                    [-i MIN_ALN_IDENTITY]
                                    [--max_fuzzy_junction MAX_FUZZY_JUNCTION]
+                                   [--max_5_diff MAX_5_DIFF]
+                                   [--max_3_diff MAX_3_DIFF]
                                    [--flnc_coverage FLNC_COVERAGE]
-                                   [--dun-merge-5-shorter]
+                                   [--gen_mol_count] [--dun-merge-5-shorter]
 ```
 
 Test data is available in the [cupcake/test_data](https://github.com/Magdoll/cDNA_Cupcake/tree/master/cupcake/test_data) subdirectory. The input we will need is [hq_isoforms.fastq](https://github.com/Magdoll/cDNA_Cupcake/blob/master/cupcake/test_data/hq_isoforms.fastq), which is the output from running Iso-Seq. 
