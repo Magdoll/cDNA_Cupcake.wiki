@@ -560,7 +560,10 @@ This will give you two output files, `test.collapsed.simple_stats.txt` and `test
 (The R pre-requisites are ggplot2, dplyr, and ggthemes)
 
 ```
-$ Rscript <path_to_Cupcake>/beta/plot_simple_stats_post_collapse.R hq.5merge.collapsed.simple_stats.txt hq.5merge.collapsed.exon_stats.txt test.myfigures
+$ Rscript <path_to_Cupcake>/beta/plot_simple_stats_post_collapse.R \
+     hq.collapsed.simple_stats.txt \
+     hq.collapsed.exon_stats.txt \
+     test.myfigures
 ```
 
 This will generate several `test.myfigures.Rplot.*.png` files in your directory.
