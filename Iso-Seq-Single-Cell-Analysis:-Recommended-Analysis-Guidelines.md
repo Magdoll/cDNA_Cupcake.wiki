@@ -1,4 +1,4 @@
-Last Updated: 11/20/2020
+Last Updated: 12/14/2020
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -191,7 +191,7 @@ We will use [SQANTI3](https://github.com/ConesaLab/SQANTI3) to annotate each uni
 To run SQANTI3, you **must** provide a GTF annotation (such as [GENCODE](https://www.gencodegenes.org/human/)) and a reference genome fasta.
 
 ```
-python sqanti_qc3.py --gtf dedup.5merge.collapsed.gff \
+python sqanti3_qc.py --gtf dedup.5merge.collapsed.gff \
     gencode.annotation.gtf hg38.fa \
     [--fl_count dedup.5merge.collapsed.abundance.txt]
 ```
