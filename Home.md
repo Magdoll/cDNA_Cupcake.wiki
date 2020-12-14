@@ -75,8 +75,13 @@ See [[Sequence Manipulation Wiki]] for usage details.
 * `get_abundance_post_collapse.py`: Obtain count information post collapse to unique isoforms.
 * `filter_by_count.py`: Filter collapse result by FL count information.
 * `filter_away_subset.py`: Filter away 5' degraded isoforms.
+* `simple_stats_post_collapse.py`: Generating simple stats file to plot in R later.
 * `chain_samples.py`: Chaining together multiple samples.
 * `fusion_finder.py`: Finding fusion genes.
+* `fusion_collate_info.py`: Collate fusion information after running SQANTI(3).
+* `color_bed12_post_sqanti.py`: Color BED12 files using FL counts after running SQANTI(3).
+
+
 
 See [Cupcake: supporting scripts for Iso-Seq after clustering step](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for usage details.
 
