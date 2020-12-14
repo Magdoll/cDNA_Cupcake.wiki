@@ -1,4 +1,4 @@
-Last Updated: 12/11/2020
+Last Updated: 12/14/2020
 
 **IMPORTANT: Cupcake now uses Python 3.7!**
 
@@ -17,6 +17,7 @@ Using Cupcake scripts:
 * <a href="#fusion">Finding fusion genes</a>
 * <a href="#sum">Summarizing junction and scrubbing junctions across multiple samples</a>
 * <a href="#bed12">Making colored BED format shaded by isoform abundance</a>
+* <a href="#simpleplot">Summarizing and plotting transcript/exon/intron stats after collapse</a> 
 
 ***
 
@@ -528,3 +529,38 @@ The script will automatically look for the `FL` column in SQANTI3 (you must run 
 Right now we are using a unit called CPM ("full-length counts per million") and that number is displayed for each isoform in the format of
 
 "PB.X.Y | SQANTI3-classified gene name | CPM"
+
+
+<a name="simpleplot"/>
+
+## Summarizing and plotting transcript/exon/intron stats after collapse
+
+NOTE: This is a substitute for those who do not have a reference annotation to run [SQANTI3](https://github.com/ConesaLab/SQANTI3), which is a tool that generates more comprehensive stats. The only prerequisite you need to generate the stats & figures here is a reference genome that you can align to and run `collapse_isoforms_by_sam.py` on.
+
+The script usage is:
+```
+usage: simple_stats_post_collapse.py [-h] input_prefix
+
+positional arguments:
+  input_prefix  Input prefix, ex: hq.5merge.collapsed
+```
+
+For example:
+```
+# first you need to run collapse script to get a GFF file
+ 
+$ collapse_isoforms_by_sam.py --input hq_isoforms.fastq --fq \
+   -s hq_isoforms.fastq.sorted.sam --dun-merge-5-shorter -o test
+
+$ simple_stats_post_collapse.py test.collapsed
+```
+
+This will give you two output files, `test.collapsed.simple_stats.txt` and `test.collapsed.exon_stats.txt`. You can then use an R script such as [] to plot figures.
+
+(The R pre-requisites are ggplot2, dplyr, and ggthemes)
+
+```
+$ Rscript <path_to_Cupcake>/beta/plot_simple_stats_post_collapse.R hq.5merge.collapsed.simple_stats.txt hq.5merge.collapsed.exon_stats.txt test.myfigures
+```
+
+This will generate several `test.myfigures.Rplot.*.png` files in your directory.
