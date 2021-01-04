@@ -130,6 +130,27 @@ m54278_181110_094539/74908653/ccs,sample2
 Each `id` is a FLNC read, and the `primer` field tells you which sample it comes from. You can make this fake report by, say, using the movi name (ex: `m54278_181025_184153`) which is uniquely associated with each run to identify the run-specific samples.
 
 
+Below is an example of a Python code snippet that can be modified to make a fake FLNC report:
+
+```
+d = {'m54278_181109_232120': 'sample1', 
+     'm54278_181103_072310': 'sample2', 
+     'm54278_181110_094539': 'sample3'} 
+ 
+h = open('fake.flnc_report.csv', 'w') 
+h.write("id,primer\n") 
+ 
+f = open('mapped.read_stat.txt') 
+f.readline() 
+for line in f: 
+    seqid = line.strip().split()[0] 
+    movie = seqid.split('/')[0] 
+    h.write("{0},{1}\n".format(seqid, d[movie])) 
+h.close() 
+
+```
+
+
 <a name="demux"/>
 
 ## Creating demultiplexed GFF and FASTA/FASTQ files after demultiplexing
