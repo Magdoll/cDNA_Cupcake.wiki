@@ -1,15 +1,16 @@
-Last Updated: 01/23/2020
+Last Updated: 01/04/2021
 
 DISCLAIMER: ALL CODE AND TUTORIAL IN THIS REPOSITORY IS DEVELOPER WORK AND NOT PACBIO OFFICIAL SOFTWARE. UPDATES AND CHANGES CAN HAPPEN ANYTIME. USE AT YOUR OWN RISK.
 
 
-This tutorial is for demultiplexing IsoSeq jobs in SMRT Link (currently for SMRT Link v8.0/BioConda). The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
+This tutorial is for demultiplexing IsoSeq jobs in SMRT Link. The scripts offered below are standalone --- no installation required, however, you will need to have Python and also [BioPython library](http://biopython.org/) installed.
 
 
 ***
 * <a href="#job">Identifying the Unix path for your SMRT Link job</a>
 * <a href="#noref">Demultiplexing IsoSeq jobs without a reference genome</a>
 * <a href="#mapped">Demultiplexing IsoSeq jobs with a reference genome</a>
+* <a href="#fake">Making up your own classify report to manually de-multiplex</a>
 * <a href="#demux">Creating demultiplexed GFF and FASTA/FASTQ files after demultiplexing</a>
 ***
 
@@ -70,7 +71,7 @@ Instead of providing a job directory, you can also directly provide the required
 ```
 $ python demux_isoseq_no_genome.py --hq_fafq hq_transcripts.fastq \
     --cluster_csv cluster_report.csv \
-    --classify_csv classify_report.csv \
+    --classify_csv flnc_report.csv \
     -o job114372.hq_isoform_fl_count.txt
 ```
 
@@ -104,9 +105,30 @@ Instead of providing a job directory, you can also directly provide the required
 ```
 $ python demux_isoseq_with_genome.py --mapped_fafq mapped.fastq \
     --read_stat mapped.read_stat.txt \
-    --classify_csv classify_report.csv \
+    --classify_csv flnc_report.csv \
     -o job114372.mapped_fl_count.txt
 ```
+
+<a name="fake"/>
+
+## Making up your own classify report to manually de-multiplex
+
+What happens if you actually did not multiplex the samples and say, you merely combined different runs into a single Iso-Seq run and now you need to manually multiplex?
+
+You can make a fake classify report `flnc_report.csv` that is a comma-delimited CSV file with just two fields:
+
+```
+id,primer
+m54278_181025_184153/4194470/ccs,sample1
+m54278_181025_184153/4194611/ccs,sample1
+m54278_181025_184153/4259972/ccs,sample1
+m54278_181110_094539/74908648/ccs,sample2
+m54278_181110_094539/74908650/ccs,sample2
+m54278_181110_094539/74908653/ccs,sample2
+```
+
+Each `id` is a FLNC read, and the `primer` field tells you which sample it comes from. You can make this fake report by, say, using the movi name (ex: `m54278_181025_184153`) which is uniquely associated with each run to identify the run-specific samples.
+
 
 <a name="demux"/>
 
