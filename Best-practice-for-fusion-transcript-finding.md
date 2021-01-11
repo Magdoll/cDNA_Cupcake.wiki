@@ -1,4 +1,4 @@
-Last Updated: 10/16/2020
+Last Updated: 01/11/2021
 
 This tutorial contains guidelines for finding fusion transcripts. The content below are recommendations and is subject to change at any time. Feedbacks welcome!
 
@@ -44,7 +44,7 @@ output.fusion.abundance.txt
 [SQANTI3](https://github.com/ConesaLab/SQANTI3) now supports classifying fusion transcripts. You will need to use the `--is_fusion` parameter.
 
 ```
-python <path_to>/sqanti3_qc.py output.fusion.gff gencode.v33.annotation.gtf hg38.fa \
+python <path_to>/sqanti3_qc.py --gtf output.fusion.gff gencode.v33.annotation.gtf hg38.fa \
   --is_fusion
 ```
 
