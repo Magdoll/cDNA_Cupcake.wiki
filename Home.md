@@ -1,6 +1,6 @@
 Welcome to the cDNA_Cupcake wiki!
 
-Last Updated: 12/18/2020
+Last Updated: 01/15/2021
 
 ## What is cDNA_Cupcake
 
@@ -94,4 +94,4 @@ A list of useful tools that complements Cupcake:
 
 * [SQANTI3](https://github.com/ConesaLab/SQANTI3/): Comparing Cupcake collapsed results against genome annotation (ex: GENCODE)
 
-* [IsoAnnot](http://tappas.org/what-if-i-come-from-pacbio) and [TAPPAS](http://tappas.org/): Functional annotation and differential analysis based on SQANTI/SQANTI2 output.
+* [IsoAnnot](http://tappas.org/what-if-i-come-from-pacbio) and [TAPPAS](http://tappas.org/): Functional annotation and differential analysis based on SQANTI3 output.
