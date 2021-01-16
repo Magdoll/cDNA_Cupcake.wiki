@@ -1,4 +1,4 @@
-Last Updated: 12/14/2020
+Last Updated: 01/15/2021
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -219,7 +219,7 @@ The output filtered fasta/gff file is `dedup.5merge.collapsed_classification.fil
 
 ### 10. Process into CSV Report and UMI/BC Error Correction
 
-We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI/SQANTI2's output:
+We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI3's output:
 
 ```
 python <path_to>/cDNA_Cupcake/singlecell/collate_FLNC_gene_info.py \
