@@ -1,4 +1,4 @@
-Last Updated: 01/11/2021
+Last Updated: 03/09/2021
 
 This tutorial contains guidelines for finding fusion transcripts. The content below are recommendations and is subject to change at any time. Feedbacks welcome!
 
@@ -65,16 +65,16 @@ usage: fusion_collate_info.py [-h] [--total_fl_count TOTAL_FL_COUNT]
                               [--config CONFIG] [--genome GENOME]
                               [--cds_gff CDS_GFF] [--orf_faa ORF_FAA]
                               [--min_fl_count MIN_FL_COUNT]
-                              fusion_prefix class_filename genepred_filename
+                              fusion_prefix class_filename gtf_filename
 ```
 
-The `fusion_prefix` is the output prefix from running `fusion_finder.py`, so it would be `output.fusion` for this example. The classification file is from SQANTI3 output. The reference annotation genePred file is produced automatically when you ran SQANTI3 based on the annotation GTF, it probably has the name `refAnnotation_<output_prefix>.genePred`.
+The `fusion_prefix` is the output prefix from running `fusion_finder.py`, so it would be `output.fusion` for this example. The classification file is from SQANTI3 output. You should also provide the GTF file that was used as input to SQANTI3 (ex: Gencode GTF).
 
 For example, you will run:
 
 ```
 fusion_collate_info.py output.fusion output.fusion_classification.txt \
-      refAnnotation_output.fusion.genePred \
+      gencode.v36.annotation.gtf \
       --genome hg38.fa 
 ```
 
@@ -83,4 +83,4 @@ And this will generate an output table that looks like this:
 
 | UniqueID | FusionName | LeftGeneName | LeftGeneID | RightGeneName | LeftBreakpoint | RightGeneID | RightGeneName | RightBreakpoint |
 | -------- | ---------- | ------------ | ---------- | ------------- | -------------- | ----------- | ------------- | --------------- | 
-| PBfusion.142 | CAMTA1--CAMTA1 | ACOT7 | CAMTA1 | ENST00000476864.1 | chr1:6825211:+ | ACOT7 | ENST00000481175.1 | chr1:6264697:- |
+| PBfusion.142 | CAMTA1--CAMTA1 | ACOT7 | CAMTA1 | ENSGxxxxx | chr1:6825211:+ | ACOT7 | ENSGxxxxx | chr1:6264697:- |
