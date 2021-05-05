@@ -57,4 +57,27 @@ We recommend the use of single copy gene (SCG) region coordinates for each indiv
 
 # Output Files
 
-Coming soon
+MAGPhase produces four possible output files with different suffixes. Almost all files are tab delimited text files and have descriptive headers on the first text line. Please note that all four potential output files will not be present in all runs based on the conditions enumerated below:
+
+| File  | Description |
+| :---- | :----- |
+| <outputprefix>.NO_SNPS_FOUND | **Only present when no SNPs were identified!** Indicates that this MAG has no identifiable SNP variants suitable for haplotyping |
+| <outputprefix>.human_readable_by_hap.txt | Each identified SNP haplotype is listed on each line, along with average variant read counts (count) that support the entire haplotype |
+| <outputprefix>.human_readable_by_pos.txt | Provides exact variant allele counts (count) and zero-based genomic coordinates (contig, pos) for each variant site within the haplotype (indicated by the "varIdx" column) in descending order. |
+| <outputprefix.human_readable_by_read.txt | Lists all reads and their correspondence to identified haplotypes. Very useful for color-coding reads in viewers such as [IGV](http://software.broadinstitute.org/software/igv/home) |
+
+If a MAG assembly has the "NO_SNPS_FOUND" file prefix, then all other files will be empty as there will be no SNPs to phase! If so, then there were insufficient depths of coverage for variant alleles in the alignment file to distinguish between likely true variant sites and noise due to read errors.
+
+Haplotype strings listed in the *_by_hap* and *_by_pos* files show the exact order of variant or reference alleles present in the haplotype sequence. If there are question marks ("?") in the haplotype, then imputation was unable to resolve the variant position at that site. One ambiguous site ("?") tends to propagate to the ends of the haplotype string (e.g. "????AGGAGT", as opposed to "AGAG?GGTGC") and this is likely due to the prevalence of misaligned or chimeric reads spanning the genomic region. 
+
+# Visualizing output
+
+One of the strengths of the MAGPhase algorithm with HiFi read alignments is the ability to validate variant calls visually. To help facilitate this, we have included a tool to add new read group IDs to haplotype specific reads so that they can be differentially colored in read alignment tools. This script is a stand-alone python script in the [**phasing/utils**](https://github.com/Magdoll/cDNA_Cupcake/blob/master/phasing/utils/paint_bam_post_phaser.py) subfolder of this repository. 
+
+Here is an example of how to run this script:
+
+```bash
+python3 cDNA_Cupcake/phasing/utils/paint_bam_post_phaser.py input.bam output.bam magphase.human_readable_by_read.txt -c chromosome -s 1000 -e 2000
+```
+
+All arguments are required, and the output BAM file will contain reads with new read group IDs that correspond to the MAGPhase haplotype strings to which they belong. To enable quick processing of BAM files that are specific to IGV, we limit the coordinates of read group remapping using the "-c", "-s" and "-e" arguments. Please specify coordinates that you predict will correspond to your IGV or visualization tool windows (you can derive these from the "_by_pos" files if needed).
