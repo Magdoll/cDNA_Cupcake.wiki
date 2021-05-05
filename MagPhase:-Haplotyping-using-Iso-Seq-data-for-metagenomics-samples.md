@@ -61,10 +61,10 @@ MAGPhase produces four possible output files with different suffixes. Almost all
 
 | File  | Description |
 | :---- | :----- |
-| <outputprefix>.NO_SNPS_FOUND | **Only present when no SNPs were identified!** Indicates that this MAG has no identifiable SNP variants suitable for haplotyping |
-| <outputprefix>.human_readable_by_hap.txt | Each identified SNP haplotype is listed on each line, along with average variant read counts (count) that support the entire haplotype |
-| <outputprefix>.human_readable_by_pos.txt | Provides exact variant allele counts (count) and zero-based genomic coordinates (contig, pos) for each variant site within the haplotype (indicated by the "varIdx" column) in descending order. |
-| <outputprefix.human_readable_by_read.txt | Lists all reads and their correspondence to identified haplotypes. Very useful for color-coding reads in viewers such as [IGV](http://software.broadinstitute.org/software/igv/home) |
+| outputprefix.NO_SNPS_FOUND | **Only present when no SNPs were identified!** Indicates that this MAG has no identifiable SNP variants suitable for haplotyping |
+| outputprefix.human_readable_by_hap.txt | Each identified SNP haplotype is listed on each line, along with average variant read counts (count) that support the entire haplotype |
+| outputprefix.human_readable_by_pos.txt | Provides exact variant allele counts (count) and zero-based genomic coordinates (contig, pos) for each variant site within the haplotype (indicated by the "varIdx" column) in descending order. |
+| outputprefix.human_readable_by_read.txt | Lists all reads and their correspondence to identified haplotypes. Very useful for color-coding reads in viewers such as [IGV](http://software.broadinstitute.org/software/igv/home) |
 
 If a MAG assembly has the "NO_SNPS_FOUND" file prefix, then all other files will be empty as there will be no SNPs to phase! If so, then there were insufficient depths of coverage for variant alleles in the alignment file to distinguish between likely true variant sites and noise due to read errors.
 
