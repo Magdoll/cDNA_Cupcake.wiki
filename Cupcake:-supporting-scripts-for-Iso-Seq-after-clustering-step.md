@@ -1,4 +1,4 @@
-Last Updated: 03/12/2020
+Last Updated: 05/21/2021
 
 **IMPORTANT: Cupcake now uses Python 3.7!**
 
@@ -280,10 +280,26 @@ In each sample `<path>`, the script expects the following three files to exist: 
 
 Full usage is:
 ```
-usage: chain_samples.py [-h] [--fuzzy_junction FUZZY_JUNCTION]
-                        [--dun-merge-5-shorter]
-                        config_file
-                        {norm_fl,count_fl}
+chain_samples.py [-h] [--fuzzy_junction FUZZY_JUNCTION]
+                        [--dun-merge-5-shorter] [--max_3_diff MAX_3_DIFF]
+                        [--cpus CPUS]
+                        config_file {norm_fl,count_fl}
+
+positional arguments:
+  config_file
+  {norm_fl,count_fl}    Which count field to use for chained sample (default:
+                        count_fl)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --fuzzy_junction FUZZY_JUNCTION
+                        Max allowed distance in junction to be considered
+                        identical (default: 0 bp)
+  --dun-merge-5-shorter 
+                        Don't collapse shorter 5' transcripts (default: off)
+  --max_3_diff MAX_3_DIFF
+                        Maximum 3' difference allowed (default: 30bp)
+  --cpus CPUS           Number of CPUs to use for multi-threading (default: 8)
 ```
 
 where `--fuzzy_junction` is the maximum number of base differences allowed in junction sites to still be chained together (default is 5 bp). `--dun-merge-5-shorter` will chain a truncated 5' isoform in sample A with a longer, compatible isoform in sample B.
