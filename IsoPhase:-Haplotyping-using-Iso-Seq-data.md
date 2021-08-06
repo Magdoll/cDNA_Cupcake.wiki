@@ -1,4 +1,6 @@
-Last Updated: 11/12/2020
+Last Updated: 08/06/2021
+
+*NOTE: This is IsoPhase for phasing single-species whole transcriptome Iso-Seq samples. For metagenomics phasing (MagPhase), please go to the [MagPhase GitHub](https://github.com/Magdoll/MagPhase) instead*
 
 ***
 
@@ -7,6 +9,7 @@ Last Updated: 11/12/2020
 3. <a href="#need">What you will need for phasing</a>
 4. <a href="#run">Running IsoPhase</a>
 5. <a href="#out">Summarizing IsoPhase output</a>
+6. <a href="#tag">Tagging BAM files with phasing information</a>
 
 ***
 
@@ -19,6 +22,7 @@ The following tools are required to run IsoPhase.
 1. [minimap2](https://github.com/lh3/minimap2)
 2. samtools
 3. [pyvcf](https://anaconda.org/conda-forge/pyvcf) (install via BioConda using `conda install -c conda-forge pyvcf`)
+4. [pysam](https://anaconda.org/bioconda/pysam)
 
 <a name="install"/>
 
@@ -229,3 +233,31 @@ optional arguments:
                         Comma separate list of directories to tally - if this
                         is used, <dir> is ignored
 ```
+
+<a name="tag"/>
+
+## Tagging BAM files with phasing information
+
+You can tag the aligned read BAM file with phasing information in the `RG` tag so you can visualize it in IGV. 
+
+```
+$ python <path_to_Cupcake>/phasing/utils/tag_bam_post_phasing.py --help
+usage: Tagging BAM files with phasing info [-h] read_bam hap_info output_bam
+
+positional arguments:
+  read_bam    Aligned BAM file that be tagged
+  hap_info    Comma-delimited hap info CSV, must have column 'id' and
+              'hap_postclean'
+  output_bam  Output tagged BAM filename
+```
+
+
+Below is an example for tagging one particular locus:
+
+```
+cd by_loci/PB.5798_size209
+python <path_to_Cupcake>/phasing/utils/tag_bam_post_phasing.py ccs.fasta.sorted.bam phased.nopartial.cleaned.hap_info.txt ccs.nopartial.tagged.bam
+python <path_to_Cupcake>/phasing/utils/tag_bam_post_phasing.py ccs.fasta.sorted.bam phased.partial.cleaned.hap_info.txt ccs.partial.tagged.bam
+```
+
+This will add a `RG:Z:<hap_info>` tag to the BAM file which you can then color in IGV. 
