@@ -64,7 +64,7 @@ Please first read the official [isoseq3 UMI/BC deduplication documentation](http
 
 For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3' end, between the polyA tail and 3' primer. The UMIs and BCs can be of any length.
 
-[!fig3gem](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/fig10X_3GEM_schema.png)
+![fig3gem](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/fig10X_3GEM_schema.png?raw=true)
 
 
 <a name="ccs"/>
