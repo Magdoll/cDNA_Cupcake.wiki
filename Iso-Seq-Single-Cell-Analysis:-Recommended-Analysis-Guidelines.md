@@ -294,3 +294,15 @@ python <path_to>/singlecell/link_molecule_to_celltype.py \
     dedup.annotated.celltype.csv
 ```
 
+Note that `dedup.annotated.celltype.csv` will be comma-delimited instead of tab-delimited (since cell types can have spaces, using comma is less prone to processing error later).
+
+```
+| id | pbid | length | transcript | gene | category | ontarget | ORFgroup | UMI | UMIrev | BC | BCrev | Celltype |
+| -- | ---- | ------ | ---------- | ---- | -------- | -------- | -------- | --- | ------ | -- | ----- | -------- |
+| molecule/1359076 | PB.72530.1 | 879 | novel | WASH3P | novel_not_in_catalog | NA | NA | GGTATTCTAAGA | TCTTAGAATACC | TGCCGGATGTATTCCT | AGGAATACATCCGGCA | CD4 Naive |
+| molecule/3250406 | PB.10.8 | 436 | ENST00000624431.2 | FO538757.2 | incomplete-splice_match | NA | NA | AGTGAACATTGC | GCAATGTTCACT | TATCGAGTGTTCTATC | GATAGAACACTCGATA | NA |
+| molecule/2196710 | PB.10.10 | 230 | novel | novelGene_FO538757.1_AS | antisense | NA | NA | TCCGAAACGGAA | TTCCGTTTCGGA | TGTGGGCTGGGGAGGA | TCCTCCCCAGCCCACA | Treg |
+| molecule/1830928 | PB.11.2 | 580 | ENST00000488147.1 | WASH7P | incomplete-splice_match | NA | NA | TTCCATTTAGGT | ACCTAAATGGAA | TATGGAGCTCACAGCC | GGCTGTGAGCTCCATA | CD14 Mono |
+| molecule/1869216 | PB.11.2 | 580 | ENST00000488147.1 | WASH7P | incomplete-splice_match | NA | NA | GTCTAGACGGAG | CTCCGTCTAGAC | CCACCTTGATGTACGT | ACGTACATCAAGGTGG | CD4 Memory |
+```
+
