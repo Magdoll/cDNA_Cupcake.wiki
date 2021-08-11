@@ -71,15 +71,15 @@ For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3'
 
 ### 1. Generate CCS Reads
 
-Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). Refer to the [ccs for isoseq3](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-clustering.md#step-1---circular-consensus-sequence-calling) section for the latest recommended ccs parameters for Iso-Seq.
+Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). Refer to the [ccs for isoseq3](https://isoseq.how/clustering/cli-workflow.html#clr-data-from-sequel--sequel-ii--sequel-iie) section for the latest recommended ccs parameters for Iso-Seq.
 
-The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS bams can be combined into a single ConsensusReadSet dataset.
+The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS BAMs can be combined into a single ConsensusReadSet dataset using `dataset create`.
 
 <a name="lima"/>
 
 ### 2. Detect and Remove 5' and 3' Primers
 
-We use the [lima tool](https://github.com/PacificBiosciences/barcoding) to remove the 5' and 3' cDNA primers. 
+We use the [lima](https://lima.how/) to remove the 5' and 3' cDNA primers. 
 
 Note that the primers **must** contain both the primers and potential 5' overhang. See the example below:
 
@@ -113,13 +113,13 @@ The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for
 
 ### 3. Detect UMIs and Cell Barcodes 
 
-Refer to the [isoseq3 tag](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-deduplication.md#step-3---tag) documentation for the latest usage.
+Refer to the [isoseq3 tag](https://isoseq.how/umi/cli-workflow.html#step-3---tag) documentation for the latest usage.
 
 ```
-isoseq tag output.5p--3p.fl.bam flt.bam --design T-8U-12B
+isoseq tag output.5p--3p.fl.bam flt.bam --design T-10U-16B
 ```
 
-where the `--design T-8U-12B` indicates a 8bp UMI and 12bp cell barcode between the polyA tail and the 3' cDNA primer.
+where the `--design T-8U-12B` indicates a 10bp UMI and 16bp cell barcode between the polyA tail and the 3' cDNA primer.
 
 
 <a name="refine"/>
@@ -138,15 +138,20 @@ Now, `flnc.fasta` is the full-length, non-concatemer FASTA file you can use to a
 
 ### 5. Cluster Reads by Unique Founder Molecules
 
-Refer to the [isoseq3 dedup](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-deduplication.md#step-5---deduplication) documentation for the latest usage.
+Refer to the [isoseq3 dedup](https://isoseq.how/umi/cli-workflow.html#step-5---deduplication) documentation for the latest usage.
 
 ```
-isoseq dedup fltnc.bam dedup.bam --verbose
+isoseq dedup fltnc.bam dedup.bam \
+   --max-tag-mismatches 1 \
+   --max-tag-shift 0
 ```
 
 The output is `dedup.[bam|fasta]` which can be mapped to the genome for further analysis.
 
-We need to make a dedup CSV file using Cupcake from `dedup.fasta`:
+It is highly recommended that you put care into the `--max-tag-mismatches` and `--max-tag-shift` parameters! Refer to the [isoseq3 dedup FAQ](https://isoseq.how/umi/dedup-faq.html) for more details.
+
+
+Now need to make a dedup CSV file using Cupcake from `dedup.fasta`:
 
 ```
 python <path_to>/cDNA_Cupcake/singlecell/make_csv_for_dedup.py
