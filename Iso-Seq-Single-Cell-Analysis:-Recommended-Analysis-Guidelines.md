@@ -79,16 +79,19 @@ The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.con
 
 We use the [lima tool](https://github.com/PacificBiosciences/barcoding) to remove the 5' and 3' cDNA primers. 
 
-Note that the primers **must** contain both the primers and potential 5' overhang. For example, for the Iso-Seq Express protocol the 5' overhang is `ATGGG` and should be included as part of the primer sequence. See the example `primers.fasta` file below:
+Note that the primers **must** contain both the primers and potential 5' overhang. See the example below:
 
+
+(# 10X 3' library primers)
 ```
-# 10X 3' library primers
 >5p
 AAGCAGTGGTATCAACGCAGAGTACATGGG
 >3p
 AGATCGGAAGAGCGTCGTGTAG
+```
 
-# 10X 5' library primers
+(# 10X 5' library primers)
+```
 >5p
 CTACACGACGCTCTTCCGATCT
 >3p
