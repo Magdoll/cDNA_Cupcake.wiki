@@ -60,7 +60,7 @@ $ source activate anaCogent
 
 ## Tutorial
 
-Please first read the official [isoseq3 UMI/BC deduplication documentation](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-deduplication.md).
+Please first read the official [isoseq3 UMI/BC deduplication documentation](https://isoseq.how/umi/).
 
 For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3' end, between the polyA tail and 3' primer. The UMIs and BCs can be of any length.
 
