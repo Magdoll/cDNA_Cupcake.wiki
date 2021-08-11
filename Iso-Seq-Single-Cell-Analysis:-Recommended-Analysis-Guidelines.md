@@ -333,3 +333,32 @@ python <path_to>/phasing/utils/select_loci_to_phase.py \
 where `dedup.5merge.collapsed_classification.filtered_lite.gtf` is the result of running <a href="#filter">SQANTI3 filtering from step 9</a>.
 
 Then move on to [generating IsoPhase commands for each locus and run them](https://github.com/Magdoll/cDNA_Cupcake/wiki/IsoPhase:-Haplotyping-using-Iso-Seq-data#generate-and-run-isophase-commands).
+
+#### (iii) Tagging an aligned BAM file after IsoPhase
+
+Suppose we found a locus that we want to tag both the haplotype information and the cell type information. We would first align the input reads (they're from `dedup.fasta`, but in each folder they would be called `ccs.fasta`) using GMAP or minimap2, then tag the aligned BAM file with information from IsoPhase and the celltype-annotated CSV file from step (i).
+
+```
+# going to a locus of interest
+cd by_loci/PB.211762_size130
+
+# align the input (dedup reads) to genome to get a BAM file; use GMAP or minimap2
+minimap2 -ax splice -uf --secondary=no -C5 hg38.fa ccs.fasta|samtools view -bS|samtools sort > ccs.hg38.sorted.bam
+
+# tag the BAM file
+python <path_to>/phasing/utils/tag_bam_post_phasing.py \
+    ccs.hg38.sorted.bam \
+    phased.partial.cleaned.hap_info.txt \
+    ccs.hg38.sorted.tagged.bam \
+    --celltype dedup.annotated.celltype.csv
+
+samtools index ccs.hg38.sorted.tagged.bam
+```
+
+Now the output `ccs.hg38.sorted.tagged.bam` will contain cell type information using the `XC` tag and the haplotype information using the `RG` tag. 
+
+You can use IGV to visualize by first choosing "Color Alignments by" --> "tag" --> type in "RG". Then "Sort Alignments by" --> "tag" --> type in "XC".
+
+The IGV screenshot will look something like this:
+
+![](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/isphase_scIsoSeq_bam_tag_example.png?raw=true)
