@@ -265,4 +265,4 @@ python <path_to>/cDNA_Cupcake/singlecell/UMI_BC_error_correct.py \
 
 This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file. I no longer recommend this step since `isoseq3 dedup` already can [handle mismatches and indels](https://isoseq.how/umi/dedup-faq.html) with `--max-tag-mismatches` and `--max-tag-shift`.
 
-At this point, the output `dedup.annotated.corrected.csv` can be imported into tools like R for manipulation. Happy analyzing!
+At this point, the output `dedup.annotated.(corrected.)csv` can be imported into tools like R for manipulation. Happy analyzing!
