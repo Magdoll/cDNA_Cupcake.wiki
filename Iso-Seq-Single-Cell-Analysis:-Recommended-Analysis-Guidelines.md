@@ -16,7 +16,7 @@ Last Updated: 08/11/2021
 1. <a href="#sqanti">Compare Against Annotation</a>
 1. <a href="#filter">Filter Artifacts</a>
 1. <a href="#collate">Process into CSV Report and (optional) UMI/BC Error Correction</a>
-
+1. <a href="#linkphase">Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs</a>
 ***
 
 ***
@@ -266,3 +266,31 @@ python <path_to>/cDNA_Cupcake/singlecell/UMI_BC_error_correct.py \
 This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file. I no longer recommend this step since `isoseq3 dedup` already can [handle mismatches and indels](https://isoseq.how/umi/dedup-faq.html) with `--max-tag-mismatches` and `--max-tag-shift`.
 
 At this point, the output `dedup.annotated.(corrected.)csv` can be imported into tools like R for manipulation. Happy analyzing!
+
+
+<a name="linkphase"/>
+
+### 11. Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs
+
+#### Linking molecule info to cell type
+
+If you already have `dedup.annotated.csv.gz` from <a href="#collate"/>the previous step</a> and you also have cell barcode-to-cell type information (say, from matching short read data), which must contain the `BCrev` and `Celltype` columns below (extra columns are ok and will be ignored):
+
+```
+# bc_info.csv example
+BCrev,Celltype
+AAACCCAAGACCAGAC,NA
+AAACCCAAGGATCACG,CD4 Memory
+AAACCCACAAACACCT,CD16 Mono
+AAACCCACAACACTAC,CD4 Memory
+```
+
+Then you can add the Celltype column to your annotated CSV file using:
+
+```
+python <path_to>/singlecell/link_molecule_to_celltype.py \
+    bc_info.csv \
+    dedup.annotated.csv.gz \
+    dedup.annotated.celltype.csv
+```
+
