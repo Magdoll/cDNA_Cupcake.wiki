@@ -274,7 +274,7 @@ At this point, the output `dedup.annotated.(corrected.)csv` can be imported into
 
 ### 11. Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs
 
-#### Linking molecule info to cell type
+#### (i) Linking molecule info to cell type
 
 If you already have `dedup.annotated.csv.gz` from <a href="#collate"/>the previous step</a> and you also have cell barcode-to-cell type information (say, from matching short read data), which must contain the `BCrev` and `Celltype` columns below (extra columns are ok and will be ignored):
 
@@ -309,3 +309,27 @@ Note that `dedup.annotated.celltype.csv` will be comma-delimited instead of tab-
 This celltype-annotated CSV file can be used to tag BAM files later once we run [IsoPhase](https://github.com/Magdoll/cDNA_Cupcake/wiki/IsoPhase:-Haplotyping-using-Iso-Seq-data).
 
 
+#### (ii) Running IsoPhase for isoform level phasing
+
+We will first run IsoPhase using the dedup reads and the collapsed results. We will be essentially following the same [IsoPhase](https://github.com/Magdoll/cDNA_Cupcake/wiki/IsoPhase:-Haplotyping-using-Iso-Seq-data) steps as used for bulk Iso-Seq data, except that we do not have a `.read_stat.txt` file that we must convert from the collapsed `.group.txt` from <a href="#collapse">step 7</a>.
+ 
+```
+python <path_to>/phasing/utils/convert_group_to_read_stat_file.py \
+    dedup.5merge.collapsed.group.txt \
+    dedup.5merge.collapsed.read_stat.txt
+```
+
+Now we have a `.read_stat.txt` that we can input to IsoPhase. Follow the [IsoPhase tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/IsoPhase:-Haplotyping-using-Iso-Seq-data#run) all the way through, which will include commands like below:
+
+```
+python <path_to>/phasing/utils/select_loci_to_phase.py \
+    hg38.fa \
+    dedup.fasta \
+    dedup.5merge.collapsed_classification.filtered_lite.gtf \
+    dedup.5merge.collapsed.read_stat.txt \
+    -c 40
+```
+
+where `dedup.5merge.collapsed_classification.filtered_lite.gtf` is the result of running <a href="#filter">SQANTI3 filtering from step 9</a>.
+
+Then move on to [generating IsoPhase commands for each locus and run them](https://github.com/Magdoll/cDNA_Cupcake/wiki/IsoPhase:-Haplotyping-using-Iso-Seq-data#generate-and-run-isophase-commands).
