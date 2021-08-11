@@ -15,7 +15,7 @@ Last Updated: 08/11/2021
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
 1. <a href="#sqanti">Compare Against Annotation</a>
 1. <a href="#filter">Filter Artifacts</a>
-1. <a href="#collate">Process into CSV Report and UMI/BC Error Correction</a>
+1. <a href="#collate">Process into CSV Report and (optional) UMI/BC Error Correction</a>
 
 ***
 
@@ -261,6 +261,6 @@ python <path_to>/cDNA_Cupcake/singlecell/UMI_BC_error_correct.py \
         dedup.corrected.csv
 ```
 
-This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file.
+This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file. I no longer recommend this step since `isoseq3 dedup` already can [handle mismatches and indels](https://isoseq.how/umi/dedup-faq.html) with `--max-tag-mismatches` and `--max-tag-shift`.
 
 At this point, the output `dedup.annotated.corrected.csv` can be imported into tools like R for manipulation. Happy analyzing!
