@@ -239,9 +239,11 @@ The output filtered fasta/gff file is `dedup.5merge.collapsed_classification.fil
 We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI3's output:
 
 ```
+gzip dedup.info.csv.gz
+
 python <path_to>/cDNA_Cupcake/singlecell/collate_FLNC_gene_info.py \
        dedup.5merge.collapsed.group.txt \
-       dedup.info.csv \
+       dedup.info.csv.gz \
        dedup.5merge.collapsed_classification.filtered_lite_classification.txt \
        dedup.annotated.csv
 ```
