@@ -1,4 +1,4 @@
-Last Updated: 01/15/2021
+Last Updated: 08/11/2021
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -82,8 +82,15 @@ We use the [lima tool](https://github.com/PacificBiosciences/barcoding) to remov
 Note that the primers **must** contain both the primers and potential 5' overhang. For example, for the Iso-Seq Express protocol the 5' overhang is `ATGGG` and should be included as part of the primer sequence. See the example `primers.fasta` file below:
 
 ```
+# 10X 3' library primers
 >5p
-GCAATGAAGTCGCAGGGTTGGG
+AAGCAGTGGTATCAACGCAGAGTACATGGG
+>3p
+AGATCGGAAGAGCGTCGTGTAG
+
+# 10X 5' library primers
+>5p
+CTACACGACGCTCTTCCGATCT
 >3p
 GTACTCTGCGTTGATACCACTGCTT
 ```
