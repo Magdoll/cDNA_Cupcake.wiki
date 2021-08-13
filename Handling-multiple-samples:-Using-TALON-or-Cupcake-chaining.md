@@ -1,6 +1,25 @@
 Last Updated: 2021/08/13
 
 
+## How to handle multiple samples
+
+What to do if you have multiple Iso-Seq runs? How do you connect the novel isoforms from one sample to another?
+
+There are a few existing ways to do it and they all have their pros and cons.
+
+| Tool  | Input  | Output | Accepts Reference?  | Designed for Long Reads?  |
+|---|---|---|---|---|
+| [gffcompare](https://ccb.jhu.edu/software/stringtie/gffcompare.shtml) | GTF | one combined GTF  | Yes, optional  | No  |
+| [Cupcake chaining](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#chain)  |  GTF, Counts, (FASTA) | GTF, Counts, (FASTA)  |  No | Yes  |
+| [TAMA Merge](https://github.com/GenomeRIK/tama/wiki/Tama-Merge)  | BED  | BED  | No  |  Yes |
+| TALON  | MD-tagged SAM | CSV, GTF  |  Yes, required  |  Yes |
+
+#### Solution 1: Use Cupcake Chaining
+
+[Cupcake chaining](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#chain) is very simple. For ea
+
+
+
 ## Using TALON, a database-orientated way to chain samples
 
 An alternative that is likely more sustainable over large number of samples is to use a database-driven approach like [TALON](https://github.com/mortazavilab/TALON). The TALON documentation on their GitHub is excellent, and below I'm simply providing an example of how to use it (and alternative branch points, such as if you decide to use SQANTI3 instead of TALON's filtering).
