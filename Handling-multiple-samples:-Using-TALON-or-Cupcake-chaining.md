@@ -19,7 +19,13 @@ TALON will only accept MD-tagged SAM files. Let's say if you already ran [Cupcak
 
 If you have a GFF3 file, you can re-constitute a FASTA file from the genome using say [getfasta](https://bedtools.readthedocs.io/en/latest/content/tools/getfasta.html) or [gffread](http://ccb.jhu.edu/software/stringtie/gff.shtml). 
 
-NOTE: make sure your FASTA sequence IDs are `PB.X.Y` without additional description or text, if you want to be able to link it cleanly with other reports (ex: from SQANTI3). One way to do that is to run the following **sed** command to your fasta file:
+NOTE: make sure your FASTA sequence IDs are `PB.X.Y` without additional description or text, if you want to be able to link it cleanly with other reports (ex: from SQANTI3). For example, your fasta file may have IDs that look like:
+
+```
+PB.1.1|chr16:23548331-23548927(-)|RPFWgene
+```
+
+which has extra text starting with the `|` symbol. One way to do clean it up is to run the following **sed** command to your fasta file:
 
 ```
 sed -i 's/|.*//g' 5merge.collapsed.rep.fa
