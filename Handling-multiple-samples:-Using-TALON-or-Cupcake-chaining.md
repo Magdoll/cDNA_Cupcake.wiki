@@ -5,3 +5,56 @@ Last Updated: 2021/08/13
 
 An alternative that is likely more sustainable over large number of samples is to use a database-driven approach like [TALON](https://github.com/mortazavilab/TALON). The TALON documentation on their GitHub is excellent, and below I'm simply providing an example of how to use it (and alternative branch points, such as if you decide to use SQANTI3 instead of TALON's filtering).
 
+### (i) initializing a database
+
+For this example, I'm using [Gencode v36](https://www.gencodegenes.org/human/releases.html) as the initial database.
+
+```
+talon_initialize_database --f gencode.v36.annotation.gtf --g hg38 --a gencode36 --o gencode36
+```
+
+### (ii) making MD-tagged SAM files for each sample
+
+TALON will only accept MD-tagged SAM files. Let's say if you already ran [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) or maybe already went through [SQANTI3 filtering](https://github.com/ConesaLab/SQANTI3). For each of the samples you want to "chain/combine", it's most likely you have either a GFF3 file or a FASTA file.
+
+If you have a GFF3 file, you can re-constitute a FASTA file from the genome using say [getfasta](https://bedtools.readthedocs.io/en/latest/content/tools/getfasta.html) or [gffread](http://ccb.jhu.edu/software/stringtie/gff.shtml). 
+
+Now we align the FASTA file to the ref genome and make a MD-tagged SAM file:
+
+```
+minimap2 -ax splice -uf --secondary=no -C5 hg38.fa -t30 \
+    5merge.collapsed.rep.fa > 5merge.collapsed.rep.fa.hg38.sam
+
+samtools calmd 5merge.collapsed.rep.fa.hg38.sam \
+    hg38.fa \
+    --output-fmt sam > 5merge.collapsed.rep.fa.hg38.MDtagged.sam
+```
+
+### (iii) add new sample(s) to TALON database
+
+The config file for TALON is of the following format:
+
+````
+name, sample description, platform, sam file (full path)
+```
+
+So we can make a `config.csv` file like:
+
+```
+sample1,sample1,PacBio,sample1/5merge.collapsed.rep.fa.hg38.MDtagged.sam
+sample2,sample2,PacBio,sample2/5merge.collapsed.rep.fa.hg38.MDtagged.sam
+sample3,sample3,PacBio,sample3/5merge.collapsed.rep.fa.hg38.MDtagged.sam
+```
+
+Now we add the samples to the database:
+```
+talon --f config.csv \
+      --db gencode36.db \
+      --build hg38 \
+      --t 30 \
+      --cov 0.95 \
+      --identity 0.95 \
+      --o output1
+```
+
+
