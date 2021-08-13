@@ -51,7 +51,8 @@ Instead, I'm using TALON following the [isoseq3](https://isoseq.how/) --> [Cupca
 For this example, I'm using [Gencode v36](https://www.gencodegenes.org/human/releases.html) as the initial database.
 
 ```
-talon_initialize_database --f gencode.v36.annotation.gtf --g hg38 --a gencode36 --o gencode36
+talon_initialize_database --f gencode.v36.annotation.gtf \
+     --g hg38 --a gencode36 --o myTest
 ```
 
 ### (ii) making MD-tagged SAM files for each sample
@@ -102,7 +103,7 @@ sample3,sample3,PacBio,sample3/5merge.collapsed.rep.fa.hg38.MDtagged.sam
 Now we add the samples to the database:
 ```
 talon --f config.csv \
-      --db gencode36.db \
+      --db myTest.db \
       --build hg38 \
       --t 30 \
       --cov 0.95 \
@@ -122,7 +123,7 @@ However, I usually would have **already** run through [SQANTI3 filtering](https:
 We can now [output](https://github.com/mortazavilab/TALON#obtaining-a-custom-gtf-transcriptome-annotation-from-a-talon-database) the union of all observed samples from the TALON db.
 
 ```
-talon_create_GTF --db=gencode36.db \
+talon_create_GTF --db=myTest.db \
                  --annot=gencode36 \
                  -b hg38 \
                  --observed \
