@@ -30,9 +30,21 @@ Cupcake does this chaining iteratively, so as the number of samples increase, is
 *TL;DR* I recommend TAMA Merge for small-scale (ex: 2-4) sample merging.
 
 
-## Solution 3: Using TALON, a database-orientated way to chain samples
+#### Solution 3: Using TALON
 
-An alternative that is likely more sustainable over large number of samples is to use a database-driven approach like [TALON](https://github.com/mortazavilab/TALON). The TALON documentation on their GitHub is excellent, and below I'm simply providing an example of how to use it (and alternative branch points, such as if you decide to use SQANTI3 instead of TALON's filtering).
+[TALON](https://github.com/mortazavilab/TALON) was developed to handle the ENCODE4 consortium Iso-Seq samples and is database-driven. You start with a foundational DB (ex: Gencode) and incrementally add samples using a SQL database. 
+
+
+*TL;DR* I recommend TALON for moderate-to-large (ex: >4) sample merging where a reference transcriptome readily exists.
+
+
+## Tutorial Using TALON, a database-orientated way to chain samples
+
+The TALON documentation on their GitHub is excellent, and below I'm simply providing an example of how to use it.
+
+Note that in the TALON tutorial below, I'm using it slightly differently from how the TALON developers devised it (and hence, there are some changes). For example, I'm not giving TALON a SAM file where the alignments are **aligned and cleaned full-length reads**, which means these are very large SAM files with millions of alignments many of which come from the same isoforms.
+
+Instead, I'm using TALON following the [isoseq3](https://isoseq.how/) --> [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) --> [SQANTI3 classification and filtering](https://github.com/ConesaLab/SQANTI3) pathway. So my input to TALON are unique transcripts that have gone through filtering and each transcript would have an associated FL count already. This means TALON will run pretty fast since the input file is much smaller, and I'm also going to skip the TALON filtering step.
 
 ### (i) initializing a database
 
