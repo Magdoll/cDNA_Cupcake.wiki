@@ -57,4 +57,26 @@ talon --f config.csv \
       --o output1
 ```
 
+### (iv) optional: using TALON to extract sample abundances & filtering
+
+At this point, you can use TALON to [extract sample abundances](https://github.com/mortazavilab/TALON#accessing-abundance-information) and [filter library artifacts](https://github.com/mortazavilab/TALON#filtering-your-transcriptome-for-isoform-level-analysis). 
+
+However, I usually would have **already** run through [SQANTI3 filtering](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rules-filter) before I use TALON. TALON filtering and SQANTI3 filtering serve the same purpose, just depends on whether you want to add everything to the database first then filter, or filter first w SQANTI3 then add them to the database.
+
+
+### (v) Output combined sample results from TALON
+
+We can now [output](https://github.com/mortazavilab/TALON#obtaining-a-custom-gtf-transcriptome-annotation-from-a-talon-database) the union of all observed samples from the TALON db.
+
+```
+talon_create_GTF --db=gencode36.db \
+                 --annot=gencode36 \
+                 -b hg38 \
+                 --observed \
+                 --o=combined
+```
+
+Note that I'm using `--observed`, so anything that appears at least once in the samples in my `config.csv` (and whatever else is added later) will be output. If you have specific subset of samples you want to output, you can use the `--datasets` option instead.
+
+The output will be `combined_talon_observedOnly.gtf`.
 
