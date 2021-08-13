@@ -34,7 +34,7 @@ samtools calmd 5merge.collapsed.rep.fa.hg38.sam \
 
 The config file for TALON is of the following format:
 
-````
+```
 name, sample description, platform, sam file (full path)
 ```
 
