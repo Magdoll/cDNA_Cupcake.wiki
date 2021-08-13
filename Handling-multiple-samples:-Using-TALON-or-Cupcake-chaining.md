@@ -134,3 +134,34 @@ Note that I'm using `--observed`, so anything that appears at least once in the 
 
 The output will be `combined_talon_observedOnly.gtf`.
 
+
+### (vi) linking TALON combined transcriptome back to FL counts
+
+Recall that we can't use TALON to generate counts because we have given it _unique_ transcripts per sample. 
+
+To link it back to the FL counts, we can use the `PB.X.Y` IDs that are in the `.abundance.txt` files you should have gotten when you ran [Cupcake post-collapse abundance tallying](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#count), where the file looks like this:
+
+```
+pbid    count_fl
+PB.1.1  1
+PB.2.1  1
+PB.3.1  3
+PB.3.2  1
+PB.3.3  3
+PB.3.4  1
+PB.3.5  705
+```
+
+You can now associate this `PB.X.Y` IDs back with the `PB.X.Y` IDs in the TALON output TSV file. (Remember however, that that TSV file will contain the PBIDs from _all samples_, so if you are using R to do the joining, do this per-sample)
+
+Here's an example of how to do that for one sample in R:
+
+```
+x<-read.table('output1_talon_read_annot.tsv',sep='\t',header=T)
+x.sample1 <- subset(x, dataset==sample1)
+count.info <- read.table('sample1/5merge.collapsed.abundance.txt',sep='\t',header=T)
+x.sample1$pbid <- x.sample1$read_name
+m <- merge(x.sample1, count.info, by='pbid')
+write.table(m, 'merged.count.sample1.tsv', quote=F, row.names=F, sep='\t')
+```
+
