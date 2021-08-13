@@ -16,11 +16,21 @@ There are a few existing ways to do it and they all have their pros and cons.
 
 #### Solution 1: Use Cupcake Chaining
 
-[Cupcake chaining](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#chain) is very simple. For ea
+[Cupcake chaining](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#chain) is very simple. For each sample, you provide a collapsed GFF3/GTF, a FL count file, and optionally a reference FASTA.
+
+Cupcake does this chaining iteratively, so as the number of samples increase, issues with matching slightly difference isoforms become increasingly difficult. You may begin to see redundant isoforms (ex: there is no 1-to-1 mapping between isoforms across samples, rather you see an isoform from sample 1 matching to two isoforms in sample 2, etc).
+
+*TL;DR* I recommend Cupcake chaining for small-scale (ex: 2-4) sample merging. 
 
 
+#### Solution 2: Use TAMA Merge
 
-## Using TALON, a database-orientated way to chain samples
+[TAMA Merge](https://github.com/GenomeRIK/tama/wiki/Tama-Merge) is part of the TAMA package that is based on BED file format. It handles merging of samples more gracefully than Cupcake, but it only supports BED formats and does not appear to accept count information.
+
+*TL;DR* I recommend TAMA Merge for small-scale (ex: 2-4) sample merging.
+
+
+## Solution 3: Using TALON, a database-orientated way to chain samples
 
 An alternative that is likely more sustainable over large number of samples is to use a database-driven approach like [TALON](https://github.com/mortazavilab/TALON). The TALON documentation on their GitHub is excellent, and below I'm simply providing an example of how to use it (and alternative branch points, such as if you decide to use SQANTI3 instead of TALON's filtering).
 
