@@ -42,9 +42,9 @@ Cupcake does this chaining iteratively, so as the number of samples increase, is
 
 The TALON documentation on their GitHub is excellent, and below I'm simply providing an example of how to use it.
 
-Note that in the TALON tutorial below, I'm using it slightly differently from how the TALON developers devised it (and hence, there are some changes). For example, I'm not giving TALON a SAM file where the alignments are **aligned and cleaned full-length reads**, which means these are very large SAM files with millions of alignments many of which come from the same isoforms.
+Note that in the TALON tutorial below, I'm using it slightly differently from how the TALON developers devised it (and hence, there are some changes). For example, I'm not giving TALON a SAM file where the alignments are _aligned and cleaned full-length reads_, which means these are very large SAM files with millions of alignments many of which come from the same isoforms.
 
-Instead, I'm using TALON following the [isoseq3](https://isoseq.how/) --> [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) --> [SQANTI3 classification and filtering](https://github.com/ConesaLab/SQANTI3) pathway. So my input to TALON are unique transcripts that have gone through filtering and each transcript would have an associated FL count already. This means TALON will run pretty fast since the input file is much smaller, and I'm also going to skip the TALON filtering step.
+Instead, I'm using TALON following the [isoseq3](https://isoseq.how/) --> [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) --> [SQANTI3 classification and filtering](https://github.com/ConesaLab/SQANTI3) pathway. So my input to TALON are _unique transcripts_ that have gone through filtering and each transcript would have an associated FL count already. This means TALON will run pretty fast since the input file is much smaller, and I'm also going to skip the TALON filtering step.
 
 ### (i) initializing a database
 
