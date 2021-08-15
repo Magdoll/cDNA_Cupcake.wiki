@@ -1,4 +1,4 @@
-Last Updated: 08/13/2021
+Last Updated: 08/15/2021
 
 
 ## How to handle multiple samples
@@ -11,7 +11,7 @@ There are a few existing ways to do it and they all have their pros and cons.
 |---|---|---|---|---|
 | [gffcompare](https://ccb.jhu.edu/software/stringtie/gffcompare.shtml) | GTF | one combined GTF  | Yes, optional  | No  |
 | [Cupcake chaining](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#chain)  |  GTF, Counts, (FASTA) | GTF, Counts, (FASTA)  |  No | Yes  |
-| [TAMA Merge](https://github.com/GenomeRIK/tama/wiki/Tama-Merge)  | BED  | BED  | No  |  Yes |
+| [TAMA Merge](https://github.com/GenomeRIK/tama/wiki/Tama-Merge)  | BED  | BED  | Yes  |  Yes |
 | [TALON](https://github.com/mortazavilab/TALON)  | MD-tagged SAM | CSV, GTF  |  Yes, required  |  Yes |
 
 #### Solution 1: Use Cupcake Chaining
