@@ -15,7 +15,7 @@ cd /share/workshop/isoseq_workshop/$USER/isoseq3
 ln -s /share/biocore/workshops/2020_September_IsoSeq/hg38.fa .
 ln -s /share/biocore/workshops/2020_September_IsoSeq/isoseq3/alz.ccs.bam .
 ln -s /share/biocore/workshops/2020_September_IsoSeq/isoseq3/isoseq_primers.fasta .
-cp /share/biocore/workshops/2020_September_IsoSeq/isoseq3/run.sh .
+wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/isoseq3/run.sh
 ```
 
 If you need to remove a file or symbolic link, use `rm <filename>`. But be careful that if you remove a symbolic link - the actual file is still there. If you remove a physical file, the file is gone.
