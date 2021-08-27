@@ -10,8 +10,9 @@ Official [IsoSeq(3)](https://isoseq.how) documentation.
 alias ls='ls --color'
 module load isoseq3
 source activate isoseq3-3.4.0
-mkdir /share/workshop/isoseq_workshop/$USER/isoseq3
-cd /share/workshop/isoseq_workshop/$USER/isoseq3
+cd $HOME
+mkdir isoseq3
+cd isoseq3
 ln -s /home/etseng/2021workshop_data/hg38.fa .
 ln -s /home/etseng/2021workshop_data/alz.ccs.bam .
 ln -s /home/etseng/2021workshop_data/isoseq_primers.fasta .
