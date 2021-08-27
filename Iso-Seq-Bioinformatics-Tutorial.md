@@ -132,11 +132,11 @@ $ which collapse_isoforms_by_sam.py
 conda deactivate
 module load cogent
 source activate cogent-7.0.0
-mkdir /share/workshop/isoseq_workshop/$USER/cogent
-cd /share/workshop/isoseq_workshop/$USER/cogent
-ln -s /share/biocore/workshops/2020_September_IsoSeq/Cogent/test_human.fasta .
-ln -s /share/biocore/workshops/2020_September_IsoSeq/Cogent/test_human.gff .
-cp /share/biocore/workshops/2020_September_IsoSeq/Cogent/run.sh .
+mkdir $HOME/cogent
+cd $HOME/cogent
+ln -s /home/etseng/2021workshop_data/test_human.fasta .
+ln -s /home/etseng/2021workshop_data/test_human.gff .
+wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/Cogent/run.sh
 ```
 
 **Practice 3.1.** Check Cogent version by typing `reconstruct_contig.py --version`
