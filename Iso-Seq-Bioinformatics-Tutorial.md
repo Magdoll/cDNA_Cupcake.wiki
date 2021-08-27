@@ -1,4 +1,4 @@
-Last Updated: 10/01/2020
+Last Updated: 08/27/2021
 
 Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/dataset/ISMB_workshop)
 
