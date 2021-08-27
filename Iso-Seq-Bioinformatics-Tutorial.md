@@ -65,8 +65,8 @@ revcomp.py CGAGAATT
 
 ```
 get_seq_stats.py --help
-get_seq_stats.py alz.polished.hq.fasta
-get_seq_stats.py -b 100 alz.polished.hq.fasta
+get_seq_stats.py alz.collapsed.fasta
+get_seq_stats.py -b 100 alz.collapsed.fasta
 ```
 
 **Practice 2.3.** Practice using [get_seqs_from_list](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#get) by making a sequence ID list you want to extract
@@ -74,6 +74,7 @@ get_seq_stats.py -b 100 alz.polished.hq.fasta
 We will practice by extracting the first 5 sequences from the isoseq3 output HQ fasta file.
 
 ```
+gunzip alz.polished.hq.fasta.gz
 get_seqs_from_list.py --help
 grep ">" alz.polished.hq.fasta | head -n 5 | sed 's/ .*//' | sed 's/>//' > ids.txt
 get_seqs_from_list.py alz.polished.hq.fasta ids.txt | more
