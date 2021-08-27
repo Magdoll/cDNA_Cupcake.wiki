@@ -12,9 +12,9 @@ module load isoseq3
 source activate isoseq3-3.4.0
 mkdir /share/workshop/isoseq_workshop/$USER/isoseq3
 cd /share/workshop/isoseq_workshop/$USER/isoseq3
-ln -s /share/biocore/workshops/2020_September_IsoSeq/hg38.fa .
-ln -s /share/biocore/workshops/2020_September_IsoSeq/isoseq3/alz.ccs.bam .
-ln -s /share/biocore/workshops/2020_September_IsoSeq/isoseq3/isoseq_primers.fasta .
+ln -s /home/etseng/2021workshop_data/hg38.fa .
+ln -s /home/etseng/2021workshop_data/alz.ccs.bam .
+ln -s /home/etseng/2021workshop_data/isoseq_primers.fasta .
 wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/isoseq3/run.sh
 ```
 
