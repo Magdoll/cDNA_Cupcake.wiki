@@ -4,7 +4,7 @@ Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/da
 
 ## 1. isoseq3
 
-Official [IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) documentation.
+Official [IsoSeq(3)](https://isoseq.how) documentation.
 
 ```
 alias ls='ls --color'
