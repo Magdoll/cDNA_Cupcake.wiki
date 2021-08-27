@@ -51,7 +51,7 @@ Remember to deactivate the previous conda env and load Cupcake module
 conda deactivate
 module load cdna_cupcake/13.0.0
 source activate cdna_cupcake-13.0.0
-cd /share/workshop/isoseq_workshop/$USER/isoseq3
+cd $HOME/isoseq3
 ```
 
 **Practice 2.1.** Practice reverse complementing sequences using [revcomp.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#reverse-complement-sequences)
