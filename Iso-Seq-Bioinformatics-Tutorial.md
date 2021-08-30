@@ -156,7 +156,7 @@ then `reconstruct_contig.py .` to run the results
 
 ## 4. Single Cell
 
-Official [isoseq3 UMI/single cell documentation](https://isoseq.how/umi/)
+Official [isoseq3 UMI/single cell documentation](https://isoseq.how/umi/). Also refer to the [Cupcake single-cell wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Iso-Seq-Single-Cell-Analysis:-Recommended-Analysis-Guidelines).
 
 ```
 conda deactivate
