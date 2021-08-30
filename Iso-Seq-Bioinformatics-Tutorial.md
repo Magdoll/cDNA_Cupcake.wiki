@@ -162,37 +162,12 @@ Official [isoseq3 UMI/single cell documentation](https://isoseq.how/umi/). Also 
 conda deactivate
 module load isoseq3
 source activate isoseq3-3.4.0
-mkdir /share/workshop/isoseq_workshop/$USER/singlecell
-cd /share/workshop/isoseq_workshop/$USER/singlecell
-ln -s /share/biocore/workshops/2020_September_IsoSeq/singlecell/ccs.bam .
-ln -s /share/biocore/workshops/2020_September_IsoSeq/singlecell/primers.fasta .
-cp /share/biocore/workshops/2020_September_IsoSeq/singlecell/run.sh .
+mkdir $HOME/singlecell
+cd $HOME/singlecell
+ln -s /home/etseng/2021workshop_data/singlecell/ccs.bam .
+ln -s /home/etseng/2021workshop_data/singlecell/primers.fasta .
+cp /home/etseng/2021workshop_data/singlecell/run.sh .
 ```
 
-**Practice 4.1.** Use `cat run.sh` to look at the commands you'll be running. What commands do you already recognize?
-
-*NOTE: you will not be able to run the last two commands as it requires running SQANTI3 and Cupcake, and you will learn SQANTI3 tomorrow*
-
-**Practice 4.2.** Type `isoseq3 tag --help`. What are the parameters for this command? What is the input and output? You can also refer to the [isoseq3 tag documentation](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-deduplication.md#step-3---tag)
-
-**Practice 4.3.** Similar to 4.2, but do it for `isoseq3 dedup --help`.
-
-**Practice 4.4.** Run through the first 4 commands in *run.sh*. What is the output of the final command? 
-
-**(BONUS) Practice 4.5.** Run through line 5-7 in *run.sh*. This requires having already completed *(BONUS) Practice 2.5**.
-
-The commands below sets the environment up to have access to [minimap2](https://github.com/lh3/minimap2) and cupcake.
-
-```
-conda deactivate
-module load cdna_cupcake/13.0.0
-module load minimap2
-export PATH=$PATH:~/mylib/bin
-export PYTHONPATH=$PYTHONPATH:~/mylib/lib/python3.8/site-packages/cupcake-13.0.0-py3.8-linux-x86_64.egg/cupcake
-cd /share/workshop/isoseq_workshop/$USER/singlecell
-ln -s /share/biocore/workshops/2020_September_IsoSeq/hg38_mm10.fasta .
-```
-
-Then you can run line 5-7 in *run.sh*. 
-
+You can follow along the [single cell example](https://isoseq.how/umi/examples.html)
 
