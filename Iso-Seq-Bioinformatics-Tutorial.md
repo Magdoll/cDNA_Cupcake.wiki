@@ -156,7 +156,7 @@ then `reconstruct_contig.py .` to run the results
 
 ## 4. Single Cell
 
-Official [isoseq3 UMI/single cell documentation](https://github.com/PacificBiosciences/IsoSeq/blob/master/isoseq-deduplication.md)
+Official [isoseq3 UMI/single cell documentation](https://isoseq.how/umi/)
 
 ```
 conda deactivate
