@@ -175,6 +175,7 @@ You can follow along the [single cell example](https://isoseq.how/umi/examples.h
 
 ```
 ln -s /share/workshop/isoseq_workshop/SQANTI3/example/* .
+conda deactivate
 module load sqanti3/4.1
 source activate sqanti3-4.1
 
