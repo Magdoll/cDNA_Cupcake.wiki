@@ -13,9 +13,9 @@ source activate isoseq3-3.4.0
 cd $HOME
 mkdir isoseq3
 cd isoseq3
-ln -s /home/etseng/2021workshop_data/hg38.fa .
-ln -s /home/etseng/2021workshop_data/alz.ccs.bam .
-ln -s /home/etseng/2021workshop_data/isoseq_primers.fasta .
+ln -s /share/workshop/isoseq_workshop/hg38.fa .
+wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/isoseq3/alz.ccs.bam
+wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/isoseq3/isoseq_primers.fasta
 wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/isoseq3/run.sh
 ```
 
