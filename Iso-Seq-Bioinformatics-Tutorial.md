@@ -174,11 +174,13 @@ You can follow along the [single cell example](https://isoseq.how/umi/examples.h
 ## 5. SQANTI3
 
 ```
-ln -s /share/workshop/isoseq_workshop/SQANTI3/example/* .
 conda deactivate
 module load sqanti3/4.1
 source activate sqanti3-4.1
 
+$ mkdir $HOME/sqanti
+$ cd $HOME/sqanti
+$ ln -s /share/workshop/isoseq_workshop/SQANTI3/example/* .
 $ sqanti3_qc.py --help
 $ sqanti3_qc.py UHR_chr22.gtf gencode.v38.basic_chr22.gtf GRCh38.p13_chr22.fasta --fl_count UHR_abundance.tsv
 ```
