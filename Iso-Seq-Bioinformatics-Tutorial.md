@@ -174,7 +174,7 @@ You can follow along the [single cell example](https://isoseq.how/umi/examples.h
 ## 5. SQANTI3
 
 ```
-ln -s /home/etseng/2021workshop_data/SQANTI3/example/* .
+ln -s /share/workshop/isoseq_workshop/SQANTI3/example/* .
 module load sqanti3/4.1
 source activate sqanti3-4.1
 
