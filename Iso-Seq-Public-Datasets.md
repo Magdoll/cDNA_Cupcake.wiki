@@ -9,7 +9,7 @@ Last Updated: 2021/09/07
 | Species | Mouse, postnatal brain |
 | Sequencing | Sequel II | 
 | Analysis | Iso-Seq & [R code](https://github.com/noush-joglekar/scisorseqr) |
-| Data | [GSE](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158450) |
+| Data | [GEO:GSE158450](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158450) |
 
 Joglekar et al., "[A spatially resolved brain region- and cell type-specific isoform atlas of the postnatal mouse brain](https://www.nature.com/articles/s41467-020-20343-5)", Nature Communications (2021)
 
