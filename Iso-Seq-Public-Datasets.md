@@ -1,12 +1,26 @@
 Last Updated: 2021/09/07
 
+## Human - Single-Cell Iso-Seq
+
+###
+
+| Key       | Detail           |
+| ------- | ----------- |
+| Species | Mouse, postnatal brain |
+| Sequencing | Sequel II | 
+| Analysis | Iso-Seq & [R code](https://github.com/noush-joglekar/scisorseqr) |
+| Data | [GSE](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158450) |
+
+Joglekar et al., "[A spatially resolved brain region- and cell type-specific isoform atlas of the postnatal mouse brain](https://www.nature.com/articles/s41467-020-20343-5)", Nature Communications (2021)
+
+
 ## Plant & Animal
 
 ### Arabidopsis thaliana
 
 | Key       | Detail           |
 | ------- | ----------- |
-| Species | A. thaliana |
+| Species | A. thaliana, various tissues |
 | Sequencing | Sequel I | 
 | Analysis | Iso-Seq & [TAMA](https://github.com/GenomeRIK/tama) |
 | Data | SRA PRJNA755474 |
