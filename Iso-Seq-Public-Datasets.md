@@ -52,6 +52,20 @@ Rebboah et al., "[Mapping and modeling the genomic basis of differential RNA iso
 
 This is PacBio's internal UHRR data release. 
 
+An associated publication that used the public UHRR dataset: Kuo et al., "[Illuminating the dark side of the human transcriptome with long read transcript sequencing](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-020-07123-7)", BMC Genomics (2020)
+
+
+#### (2) Alzheimer's Brain, 2020 Release
+
+| Key       | Detail           |
+| ------- | ----------- |
+| Species | Human, Alzheimer whole brain |
+| Sequencing | Sequel II | 
+| Analysis | Iso-Seq |
+| Data | [AlzIsoSeq](https://downloads.pacbcloud.com/public/dataset/Alzheimer2019_IsoSeq/) |
+| Browser | [UCSC Genome Browser Track](https://genome.ucsc.edu/s/Magdoll/2019_Alzheimer8M) |
+
+This is PacBio's internal Alzheimer data release. [PacBio blogpost here](https://www.pacb.com/blog/data-release-alzheimer-brain-isoform-sequencing-iso-seq-dataset/)
 
 ***
 
