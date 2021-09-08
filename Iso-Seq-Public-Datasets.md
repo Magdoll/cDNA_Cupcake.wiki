@@ -4,8 +4,8 @@ Last Updated: 2021/09/07
 
 ### Arabidopsis thaliana
 
-Species: A. thaliana
-Sequencing: Sequel I
+Species: A. thaliana<br/>
+Sequencing: Sequel I<br/>
 Analysis: Iso-Seq & [TAMA](https://github.com/GenomeRIK/tama)
 Data: SRA PRJNA755474
 
