@@ -71,3 +71,14 @@ This is PacBio's internal UHRR data release.
 
 Reference: Zhang et al. "[A high resolution single molecule sequencing-based Arabidopsis transcriptome using novel methods of Iso-seq analysis](https://www.biorxiv.org/content/10.1101/2021.09.02.458763v1?ct=)", biorxiv (2021)
 
+
+#### (2) Atlantic salmon
+
+| Key       | Detail           |
+| ------- | ----------- |
+| Species | Atlantic salmon (Salmo salar) |
+| Sequencing | Sequel II | 
+| Analysis | Iso-Seq & SQANTI |
+| Data | [TSA:GIYK00000000](https://www.ncbi.nlm.nih.gov/nuccore/GIYK00000000) |
+
+Ramberg et al., "[A de novo Full-Length mRNA Transcriptome Generated From Hybrid-Corrected PacBio Long-Reads Improves the Transcript Annotation and Identifies Thousands of Novel Splice Variants in Atlantic Salmon](https://www.frontiersin.org/articles/10.3389/fgene.2021.656334/full)", Frontiers in Genetics (2021)
