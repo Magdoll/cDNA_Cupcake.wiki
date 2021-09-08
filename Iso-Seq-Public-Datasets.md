@@ -5,7 +5,10 @@ Last Updated: 2021/09/07
 * Human - targeted
 * <a href="#pna">Plant & Animal</a>
 
+***
+
 <a name="sc"/>
+
 ## Human & Mouse - Single-Cell Iso-Seq
 
 #### (1) Post-natal mouse brain
@@ -34,6 +37,7 @@ Rebboah et al., "[Mapping and modeling the genomic basis of differential RNA iso
 ***
 
 <a name="humanwhole"/>
+
 ## Human - Whole Transcriptome
 
 #### (1) Universal Human Reference RNA (UHRR), 2021 Release
@@ -53,6 +57,7 @@ This is PacBio's internal UHRR data release.
 
 
 <a name="pna"/>
+
 ## Plant & Animal
 
 #### (1) Arabidopsis thaliana
