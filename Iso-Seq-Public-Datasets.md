@@ -4,6 +4,7 @@ Last Updated: 2021/09/07
 
 ### Arabidopsis thaliana
 
+| A       | B           |
 | ------- | ----------- |
 | Species | A. thaliana |
 | Sequencing | Sequel I | 
