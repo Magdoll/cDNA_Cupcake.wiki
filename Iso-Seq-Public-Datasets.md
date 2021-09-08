@@ -1,8 +1,8 @@
 Last Updated: 2021/09/07
 
-## Human - Single-Cell Iso-Seq
+### Human - Single-Cell Iso-Seq
 
-### (1) Post-natal mouse brain
+#### (1) Post-natal mouse brain
 
 | Key       | Detail           |
 | ------- | ----------- |
@@ -13,7 +13,7 @@ Last Updated: 2021/09/07
 
 Joglekar et al., "[A spatially resolved brain region- and cell type-specific isoform atlas of the postnatal mouse brain](https://www.nature.com/articles/s41467-020-20343-5)", Nature Communications (2021)
 
-### (2) Mouse C2C12 cells (ENCODE project)
+#### (2) Mouse C2C12 cells (ENCODE project)
 
 | Key       | Detail           |
 | ------- | ----------- |
@@ -24,9 +24,9 @@ Joglekar et al., "[A spatially resolved brain region- and cell type-specific iso
 
 Rebboah et al., "[Mapping and modeling the genomic basis of differential RNA isoform expression at single-cell resolution with LR-Split-seq](https://www.biorxiv.org/content/10.1101/2021.04.26.441522v1)", biorxiv (2021)
 
-## Plant & Animal
+### Plant & Animal
 
-### (1) Arabidopsis thaliana
+#### (1) Arabidopsis thaliana
 
 | Key       | Detail           |
 | ------- | ----------- |
