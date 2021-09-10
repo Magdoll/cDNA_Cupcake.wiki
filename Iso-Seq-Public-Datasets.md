@@ -40,7 +40,7 @@ Rebboah et al., "[Mapping and modeling the genomic basis of differential RNA iso
 
 ## Human - Whole Transcriptome
 
-####
+#### (1) Human fetal tissue; HAP1 cells, 2021
 
 | Key       | Detail           |
 | ------- | ----------- |
