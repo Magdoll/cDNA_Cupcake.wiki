@@ -1,4 +1,4 @@
-Last Updated: 2021/09/10
+Last Updated: 2021/09/18
 
 * <a href="#sc">Human & Mouse - single-cell</a>
 * <a href="#humanwhole">Human - whole transcriptome</a>
@@ -40,7 +40,17 @@ Rebboah et al., "[Mapping and modeling the genomic basis of differential RNA iso
 
 ## Human - Whole Transcriptome
 
-#### (1) Human fetal tissue; HAP1 cells, 2021
+
+#### (1) HGSVC Human Transcriptome Samples (1000genomes)
+
+| Key       | Detail           |
+| ------- | ----------- |
+| Species | 12 HGSVC ([Human Genome Structural Variation Consortium, Phase 2](https://www.internationalgenome.org/data-portal/data-collection/hgsvc2)) samples; Human |
+| Sequencing | Sequel II | 
+| Analysis | Iso-Seq |
+| Data | [1000GenomesFTP](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20210728_PacBio_Iso-Seq_JAX/) |
+
+#### (2) Human fetal tissue; HAP1 cells, 2021
 
 | Key       | Detail           |
 | ------- | ----------- |
@@ -53,7 +63,7 @@ Rebboah et al., "[Mapping and modeling the genomic basis of differential RNA iso
 Troskie et al., "[Long-read cDNA sequencing identifies functional pseudogenes in the human transcriptome](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-021-02369-0)", Genome Biology (2021)
 
 
-#### (2) Universal Human Reference RNA (UHRR), 2021 Release
+#### (3) Universal Human Reference RNA (UHRR), 2021 Release
 
 | Key       | Detail           |
 | ------- | ----------- |
@@ -68,7 +78,7 @@ This is PacBio's internal UHRR data release.
 An associated publication that used the public UHRR dataset: Kuo et al., "[Illuminating the dark side of the human transcriptome with long read transcript sequencing](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-020-07123-7)", BMC Genomics (2020)
 
 
-#### (3) Alzheimer's Brain, 2020 Release
+#### (4) Alzheimer's Brain, 2020 Release
 
 | Key       | Detail           |
 | ------- | ----------- |
