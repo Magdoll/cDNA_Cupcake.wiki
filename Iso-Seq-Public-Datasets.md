@@ -1,4 +1,4 @@
-Last Updated: 2021/09/18
+Last Updated: 2021/09/20
 
 * <a href="#sc">Human & Mouse - single-cell</a>
 * <a href="#humanwhole">Human - whole transcriptome</a>
@@ -50,7 +50,19 @@ Rebboah et al., "[Mapping and modeling the genomic basis of differential RNA iso
 | Analysis | Iso-Seq |
 | Data | [1000GenomesFTP](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20210728_PacBio_Iso-Seq_JAX/) |
 
-#### (2) Human fetal tissue; HAP1 cells, 2021
+
+#### (2) ENCODE Consortium, various cell lines
+
+| Key       | Detail           |
+| ------- | ----------- |
+| Species | Human, various cell lines |
+| Sequencing | Sequel I & II | 
+| Analysis | Iso-Seq + [TALON](https://github.com/mortazavilab/TALON) |
+| Data | [ENCODE portal](https://www.encodeproject.org/matrix/?type=Experiment&status=released&assay_slims=Transcription&assay_title=long+read+RNA-seq) |
+
+Wyman et al., "[A technology-agnostic long-read analysis pipeline for transcriptome discovery and quantification](https://www.biorxiv.org/content/10.1101/672931v1)", bioRxiv (2019)
+
+#### (3) Human fetal tissue; HAP1 cells, 2021
 
 | Key       | Detail           |
 | ------- | ----------- |
@@ -63,7 +75,7 @@ Rebboah et al., "[Mapping and modeling the genomic basis of differential RNA iso
 Troskie et al., "[Long-read cDNA sequencing identifies functional pseudogenes in the human transcriptome](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-021-02369-0)", Genome Biology (2021)
 
 
-#### (3) Universal Human Reference RNA (UHRR), 2021 Release
+#### (4) Universal Human Reference RNA (UHRR), 2021 Release
 
 | Key       | Detail           |
 | ------- | ----------- |
@@ -78,7 +90,7 @@ This is PacBio's internal UHRR data release.
 An associated publication that used the public UHRR dataset: Kuo et al., "[Illuminating the dark side of the human transcriptome with long read transcript sequencing](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-020-07123-7)", BMC Genomics (2020)
 
 
-#### (4) Alzheimer's Brain, 2020 Release
+#### (5) Alzheimer's Brain, 2020 Release
 
 | Key       | Detail           |
 | ------- | ----------- |
