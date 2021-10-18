@@ -4,7 +4,7 @@ Last Updated: 2021/10/18
 * <a href="#humanwhole">Human - whole transcriptome</a>
 * Human - targeted
 * <a href="#pna">Plant & Animal</a>
-* <a href="#small>Microbes & Viruses</a>
+* <a href="#small">Microbes & Viruses</a>
 
 ***
 
