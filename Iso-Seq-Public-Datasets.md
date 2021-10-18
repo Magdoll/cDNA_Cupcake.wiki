@@ -1,9 +1,10 @@
-Last Updated: 2021/09/20
+Last Updated: 2021/10/18
 
 * <a href="#sc">Human & Mouse - single-cell</a>
 * <a href="#humanwhole">Human - whole transcriptome</a>
 * Human - targeted
 * <a href="#pna">Plant & Animal</a>
+* <a href="#small>Microbes & Viruses</a>
 
 ***
 
@@ -133,3 +134,22 @@ Reference: Zhang et al. "[A high resolution single molecule sequencing-based Ara
 | Data | [TSA:GIYK00000000](https://www.ncbi.nlm.nih.gov/nuccore/GIYK00000000) |
 
 Ramberg et al., "[A de novo Full-Length mRNA Transcriptome Generated From Hybrid-Corrected PacBio Long-Reads Improves the Transcript Annotation and Identifies Thousands of Novel Splice Variants in Atlantic Salmon](https://www.frontiersin.org/articles/10.3389/fgene.2021.656334/full)", Frontiers in Genetics (2021)
+
+
+
+<a name="small"/>
+
+## Microbes & Viruses
+
+#### (1) Yeast 
+
+| Key       | Detail           |
+| ------- | ----------- |
+| Species | S. cerevisiae, S288C and CEN.PK |
+| Sequencing | Sequel II | 
+| Analysis | Iso-Seq & custom code |
+| Data | [S288C](https://www.ncbi.nlm.nih.gov/assembly/GCA_010356925.1), 
+[CEN.PK](https://www.ncbi.nlm.nih.gov/assembly/GCA_010356935.1) |
+
+Fiddes et al., "[Long read transcript sequencing of S. cerevisiae reveals complex transcriptional dynamics and improves analysis of scRNA-Seq](https://www.dropbox.com/s/o4qey3830wm70lu/2020BoG_Fiddes_IsoSeq_yeast.pdf?dl=0)", Biology of Genomes poster (2020)
+
