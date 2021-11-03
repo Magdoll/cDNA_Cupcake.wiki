@@ -1,4 +1,4 @@
-Last Updated: 08/11/2021
+Last Updated: 11/03/2021
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -74,6 +74,48 @@ For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3'
 Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through pbbioconda](https://github.com/PacificBiosciences/pbbioconda). Refer to the [ccs for isoseq3](https://isoseq.how/clustering/cli-workflow.html#clr-data-from-sequel--sequel-ii--sequel-iie) section for the latest recommended ccs parameters for Iso-Seq.
 
 The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS BAMs can be combined into a single ConsensusReadSet dataset using `dataset create`.
+
+<a name="deconcat"/>
+
+### 1.1 Deconcatenate reads
+
+For USER concatenated reads similar to [HIT-scISOseq](https://www.biorxiv.org/content/10.1101/2020.07.27.222349v1.full), we need to deconcatenate reads into their original cDNA sequences. This section will cover sections 2 and 3 of normal processing. If your reads are not concatenated, skip ahead to section 2: <a href="#lima"> Detect and Remove 5' and 3' Primers</a>.
+
+Due to inherent stochasticity in concatemerized molecules, [lima](https://lima.how/) needs to be run twice to account for different potential molecule ends. A `--min-score` of 75 is used to account for degradation on molecule ends.
+
+```
+lima --same -m 75 -y 1 --dump-clips ccs.bam primers.fasta output.same.bam
+lima --diff -m 75 -y 1 --dump-clips ccs.bam primers.fasta output.diff.bam
+```
+
+We deconcatenate the `same` and `diff` `lima` outputs separately:
+
+```
+python deconcat.py --method "Jason-10X-3" output.same output.same.deconcat
+python deconcat.py --method "Jason-10X-3" output.diff output.diff.deconcat
+```
+
+To take the place of `isoseq3 tag`, we have an auxiliary script to extract cell barcodes and UMIs:
+
+```
+python extract_UMI_BC_post_deconcat.py \
+    -u 12 -b 16 --a3_clip_seq AGA --umi_type A3-10X \
+    output.same.deconcat.bam output.same.deconcat >output.same.deconcat.tagged.log
+python extract_UMI_BC_post_deconcat.py \
+    -u 12 -b 16 --a3_clip_seq AGA --umi_type A3-10X \
+    output.diff.deconcat.bam output.diff.deconcat >output.diff.deconcat.tagged.log
+```
+
+For further processing, we combine the `same` and `diff` outputs:
+
+```
+python combine_same_diff.py \
+    -s output.same.deconcat.tagged \
+    -d output.diff.deconcat.tagged \
+    -o output.combined.flt
+```
+
+Proceed to section 4: <a href="#refine">Remove PolyA Tail and Artificial Concatemers</a>.
 
 <a name="lima"/>
 
