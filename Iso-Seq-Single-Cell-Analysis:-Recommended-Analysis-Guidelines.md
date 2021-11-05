@@ -1,4 +1,4 @@
-Last Updated: 11/03/2021
+Last Updated: 11/05/2021
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -16,6 +16,7 @@ Last Updated: 11/03/2021
 1. <a href="#sqanti">Compare Against Annotation</a>
 1. <a href="#filter">Filter Artifacts</a>
 1. <a href="#collate">Process into CSV Report and (optional) UMI/BC Error Correction</a>
+1. <a href="#seurat">Producing a Seurat-compatible input from SQANTI3 isoforms</a>
 1. <a href="#linkphase">Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs</a>
 ***
 
@@ -311,10 +312,37 @@ This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file. I no lon
 
 At this point, the output `dedup.annotated.(corrected.)csv` can be imported into tools like R for manipulation. Happy analyzing!
 
+<a name="seurat"/>
+
+### 11. Producing a Seurat-compatible input from SQANTI3 isoforms
+
+After producing an annotated csv file (from either `collate_FLNC_gene_info.py` or `UMI_BC_error_correct.py`) and filtered gtf file from SQANTI3, you can use `make_seurat_input.py` to generate a Seurat-compatible input. This script will make a sparse matrix based on the isoform counts per cell. By default, it will filter out `RPS`, `RPL`, `MT-`, and `novel` genes. These filters can be disabled by using the `--keep_RiboMito` and `--keep_novel` options.
+
+```
+python <path_to>/cDNA_Cupcake/singlecell/make_seurat_input.py \
+    -i dedup.annotated.(corrected.)csv(.gz) \
+    -a dedup.5merge.collapsed_classification.filtered_lite.gtf \
+    -o <path_to>/output/
+```
+
+`make_seurat_input.py` will generate an output like this:
+
+```
+path/to/output
+└── isoforms_seurat
+    ├── barcodes.tsv
+    ├── genes.tsv
+    └── matrix.mtx
+```
+
+This output can then be loaded into Seurat:
+```
+pbmc.data = Read10X(data.dir="<path_to>/output/isoforms_seurat")
+```
 
 <a name="linkphase"/>
 
-### 11. Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs
+### 12. Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs
 
 #### (i) Linking molecule info to cell type
 
