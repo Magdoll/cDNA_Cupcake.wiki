@@ -339,6 +339,9 @@ samtools tview -d T alz.ccs.toy.aligned.bam -p chr1:185300 --reference hg38.fa.g
     following:
 
 ``` bash
+# Remove the installation if it already exists
+rm -rf ~/softwares/SMRTLink-10.2
+# Install SMRT Link, "--rootdir" specifies the installation directory
 ~/Downloads/smrtlink_10.2.0.133434.run --rootdir ~/softwares/SMRTLink-10.2 --smrttools-only
 ```
 
@@ -379,13 +382,15 @@ conda activate base
 
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/dataset create --type ConsensusReadSet \
   alz.ccs.toy.consensusreadset.xml alz.ccs.toy.bam
-
-cp ~/workshop_data/isoseq3/isoseq_primers.fasta .
   
+cp ~/workshop_data/isoseq3/isoseq_primers.fasta .
+
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/dataset create --type BarcodeSet \
   isoseq_primers.barcodeset.xml isoseq_primers.fasta
   
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/pbcromwell --help
+# By default pbcromwell runs locally. If you have a HPC you can configure
+# Cromwell to use the job scheduler on your HPC such as SGE/Slurm etc
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/pbcromwell configure
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/pbcromwell show-workflows
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/pbcromwell show-workflow-details pb_isoseq3
@@ -393,7 +398,7 @@ cp ~/workshop_data/isoseq3/isoseq_primers.fasta .
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/pbcromwell run pb_isoseq3 -e alz.ccs.toy.consensusreadset.xml \
   -e isoseq_primers.barcodeset.xml \
   --task-option filter_min_qv=10 \
-  --config cromwell.conf --nproc 2
+  --config cromwell.conf --nproc 4
 ```
 
 -   It should take a few mins for the analysis to finish. You should see
@@ -477,5 +482,16 @@ grep -A8 '^lima' \
     ##   --ignore-biosamples \
     ##   --alarms alarms.json \
     ##   cromwell_out/cromwell-executions/pb_isoseq3/c1b548a2-58bb-4962-b61a-324cd5f2eee5/call-lima_isoseq/inputs/233360854/filtered.consensusreadset.xml \
-    ##   cromwell-executions/pb_isoseq3/c1b548a2-58bb-4962-b61a-324cd5f2eee5/call-lima_isoseq/inputs/-1912619708/isoseq_primers.barcodeset.xml \
+    ##   cromwell_out/cromwell-executions/pb_isoseq3/c1b548a2-58bb-4962-b61a-324cd5f2eee5/call-lima_isoseq/inputs/-1912619708/isoseq_primers.barcodeset.xml \
     ##   fl_transcripts.json
+
+-   Finally, one additional advantage of running the full pipeline is
+    that SMRT Link generates some useful QC plots that you can find by:
+
+``` bash
+# The "-L" option tells "find" to search in symlinks, too
+# "! -name "*thumb*" will remove all the files that has "thumb" in the filenames,
+# Those are the thumbnails used in SMRT Link web interface but is not useful for us
+# on the command line
+find -L ./cromwell_out -name '*.png' ! -name '*thumb*'
+```
