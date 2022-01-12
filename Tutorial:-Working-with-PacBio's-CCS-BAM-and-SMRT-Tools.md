@@ -379,6 +379,8 @@ conda activate base
 
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/dataset create --type ConsensusReadSet \
   alz.ccs.toy.consensusreadset.xml alz.ccs.toy.bam
+
+cp ~/workshop_data/isoseq3/isoseq_primers.fasta .
   
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/dataset create --type BarcodeSet \
   isoseq_primers.barcodeset.xml isoseq_primers.fasta
