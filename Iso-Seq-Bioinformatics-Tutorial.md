@@ -1,4 +1,4 @@
-Last Updated: 08/30/2021
+Last Updated: 01/06/2022
 
 Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/dataset/ISMB_workshop)
 
@@ -7,24 +7,17 @@ Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/da
 Official [IsoSeq(3)](https://isoseq.how) documentation.
 
 ```
-alias ls='ls --color'
-module load isoseq3
-source activate isoseq3-3.4.0
-cd $HOME
-mkdir isoseq3
-cd isoseq3
-ln -s /share/workshop/isoseq_workshop/hg38.fa .
-wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/isoseq3/alz.ccs.bam
-wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/isoseq3/isoseq_primers.fasta
-wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/isoseq3/run.sh
+conda activate isoseqtoy
+cd ~/workshop_data/isoseq3/
+
+cat run.sh
 ```
 
 If you need to remove a file or symbolic link, use `rm <filename>`. But be careful that if you remove a symbolic link - the actual file is still there. If you remove a physical file, the file is gone.
 
 Use `cat run.sh` to look at the commands we are gonna run.
 
-*NOTE: one command in this file will fail - can you identify and fix it?*
-
+*NOTE:* there is one typo in `run.sh` that will cause a command to fail. Can you spot which one?
 
 **Practice 1.1.** Check the isoseq3 version in your environment
 
