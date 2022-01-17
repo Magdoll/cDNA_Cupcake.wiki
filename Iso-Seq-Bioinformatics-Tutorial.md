@@ -41,10 +41,8 @@ isoseq3 --version
 Remember to deactivate the previous conda env and load Cupcake module
 
 ```
-conda deactivate
-module load cdna_cupcake/13.0.0
-source activate cdna_cupcake-13.0.0
-cd $HOME/isoseq3
+conda activate SQANTI3.env
+cd ~/workshop_data/isoseq3/
 ```
 
 **Practice 2.1.** Practice reverse complementing sequences using [revcomp.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Sequence-Manipulation-Wiki#reverse-complement-sequences)
@@ -100,18 +98,6 @@ cat test.fasta
 
 *NOTE: the output GFF can differ slightly due to implementation differences between Cupcake collapse and isoseq3 collapse.*
 
-This will require you to install Cupcake.
-```
-cd ~/
-mkdir mylib
-git clone https://github.com/Magdoll/cDNA_Cupcake.git
-cd cDNA_Cupcake
-python setup.py build
-python setup.py install --prefix=~/mylib
-export PATH=$PATH:~/mylib/bin
-export PYTHONPATH=$PYTHONPATH:~/mylib/lib/python3.8/site-packages/cupcake-13.0.0-py3.8-linux-x86_64.egg/cupcake
-```
-
 You can check that you have Cupcake installed and the `$PATH` variable set correctly by:
 
 ```
@@ -122,14 +108,8 @@ $ which collapse_isoforms_by_sam.py
 ## 3. Cogent
 
 ```
-conda deactivate
-module load cogent
-source activate cogent-7.0.0
-mkdir $HOME/cogent
-cd $HOME/cogent
-ln -s /home/etseng/2021workshop_data/test_human.fasta .
-ln -s /home/etseng/2021workshop_data/test_human.gff .
-wget https://downloads.pacbcloud.com/public/dataset/ISMB_workshop/Cogent/run.sh
+conda activate SQANTI3.env
+cd ~/workshop_data/Cogent
 ```
 
 **Practice 3.1.** Check Cogent version by typing `reconstruct_contig.py --version`
@@ -152,14 +132,8 @@ then `reconstruct_contig.py .` to run the results
 Official [isoseq3 UMI/single cell documentation](https://isoseq.how/umi/). Also refer to the [Cupcake single-cell wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Iso-Seq-Single-Cell-Analysis:-Recommended-Analysis-Guidelines).
 
 ```
-conda deactivate
-module load isoseq3
-source activate isoseq3-3.4.0
-mkdir $HOME/singlecell
-cd $HOME/singlecell
-ln -s /home/etseng/2021workshop_data/singlecell/ccs.bam .
-ln -s /home/etseng/2021workshop_data/singlecell/primers.fasta .
-cp /home/etseng/2021workshop_data/singlecell/run.sh .
+conda activate isoseqtoy
+cd ~/workshop_data/singlecell
 ```
 
 You can follow along the [single cell example](https://isoseq.how/umi/examples.html)
@@ -167,13 +141,8 @@ You can follow along the [single cell example](https://isoseq.how/umi/examples.h
 ## 5. SQANTI3
 
 ```
-conda deactivate
-module load sqanti3/4.1
-source activate sqanti3-4.1
+conda activate SQANTI3.env
+cd ~/workshop_data/SQANTI3
 
-mkdir $HOME/sqanti
-cd $HOME/sqanti
-ln -s /share/workshop/isoseq_workshop/SQANTI3/example/* .
-sqanti3_qc.py --help
-sqanti3_qc.py UHR_chr22.gtf gencode.v38.basic_chr22.gtf GRCh38.p13_chr22.fasta --fl_count UHR_abundance.tsv
+cat run.sh
 ```
