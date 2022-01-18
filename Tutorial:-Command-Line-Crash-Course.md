@@ -3,7 +3,9 @@ Command Line Crash Course
 Khi Pin, Chua
 19/01/2022
 
--   [Background](#background)
+-   [Background and Introduction](#background-and-introduction)
+    -   [Why command line?](#why-command-line)
+    -   [Cloud compute instances](#cloud-compute-instances)
 -   [Simple and useful Bash commands](#simple-and-useful-bash-commands)
     -   [`pwd` (Present working
         directory)](#pwd-present-working-directory)
@@ -38,7 +40,30 @@ Khi Pin, Chua
     -   [Other useful tools and topics not
         covered](#other-useful-tools-and-topics-not-covered)
 
-# Background
+# Background and Introduction
+
+## Why command line?
+
+-   Researchers often exchange data (Sequencing data, clinical data,
+    etc) in file format that’s not easily manipulated with graphical
+    user interface (GUI).
+    -   The data may be too big and the softwares are not designed to
+        work with them.
+    -   Some softwares may accidentally introduce formatting errors.
+        E.g. numbers get changed to date.
+-   With command line, it’s easy to peek quickly into what do you have
+    on hand.
+-   Unix tools are ubiquitous and fast.
+-   Many tasks can be simplified and automated, saving valuable time.
+    There are tasks that can be done quickly just using command line
+    without going into a full-blown programming language.
+-   Combining scripting and command line softwares is key to
+    reproducible research.
+-   Finally, access to high performance computing (HPC) resources is
+    often done via command line. Today’s approach of using SSH is just
+    one example.
+
+## Cloud compute instances
 
 -   After logging into a server/computer via SSH in a terminal, you will
     often see a “prompt” that contains informations on the user and the
@@ -176,10 +201,11 @@ ls
 ls -lhtaR
 ```
 
-    ## total 376
-    ## -rw-r--r--   1 khipinchua  staff    16K Jan 18 18:06 command_line_crash_course.Rmd
-    ## drwxr-xr-x   9 khipinchua  staff   288B Jan 18 18:04 .
-    ## -rw-r--r--   1 khipinchua  staff    24K Jan 18 18:04 command_line_crash_course.md
+    ## total 416
+    ## -rw-r--r--   1 khipinchua  staff    17K Jan 18 19:16 command_line_crash_course.Rmd
+    ## -rw-r--r--   1 khipinchua  staff    14K Jan 18 18:25 .Rhistory
+    ## drwxr-xr-x  10 khipinchua  staff   320B Jan 18 18:25 .
+    ## -rw-r--r--   1 khipinchua  staff    24K Jan 18 18:06 command_line_crash_course.md
     ## drwxr-xr-x  19 khipinchua  staff   608B Jan 17 16:52 ..
     ## -rw-r--r--   1 khipinchua  staff   153B Jan 10 21:23 small_text.tsv
     ## drwxr-xr-x   2 khipinchua  staff    64B Jan 10 21:07 folder_y
@@ -189,20 +215,20 @@ ls -lhtaR
     ## 
     ## ./folder_y:
     ## total 0
-    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 18 18:04 ..
-    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 10 21:07 .
+    ## drwxr-xr-x  10 khipinchua  staff   320B Jan 18 18:25 ..
+    ## drwxr-xr-x   2 khipinchua  staff    64B Jan 10 21:07 .
     ## 
     ## ./folder_x:
     ## total 0
-    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 18 18:04 ..
-    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 10 21:07 .
+    ## drwxr-xr-x  10 khipinchua  staff   320B Jan 18 18:25 ..
+    ## drwxr-xr-x   2 khipinchua  staff    64B Jan 10 21:07 .
     ## 
     ## ./folder:
     ## total 8
-    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 18 18:04 ..
-    ## -rw-r--r--  1 khipinchua  staff    20B Jan 10 18:33 file1.txt
-    ## drwxr-xr-x  4 khipinchua  staff   128B Jan 10 18:33 .
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 10 18:29 file2.txt
+    ## drwxr-xr-x  10 khipinchua  staff   320B Jan 18 18:25 ..
+    ## -rw-r--r--   1 khipinchua  staff    20B Jan 10 18:33 file1.txt
+    ## drwxr-xr-x   4 khipinchua  staff   128B Jan 10 18:33 .
+    ## -rw-r--r--   1 khipinchua  staff     0B Jan 10 18:29 file2.txt
 
 -   Sometimes you executed a command that’s taking too long or it was
     being executed accidentally, you can interrupt the command while
@@ -253,7 +279,7 @@ mkdir tmpdir
 ls -ld tmpdir
 ```
 
-    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 18:06 tmpdir
+    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 19:20 tmpdir
 
 -   Sometimes you want to make a folder 2 “levels” down, for example a
     folder called `test2` inside a folder `test1`, you can either:
@@ -269,7 +295,7 @@ ls -lh test1
 ```
 
     ## total 0
-    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 18 18:06 test2
+    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 18 19:20 test2
 
 or you can use the `-p` parameter to instruct `mkdir` to create any
 “parents” folder necessary for what you want to create:
@@ -284,7 +310,7 @@ ls -lh test2
 ```
 
     ## total 0
-    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 18 18:06 test3
+    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 18 19:20 test3
 
 -   **Question**: Can you make a directory called `isoseq_cli` inside
     the folder `workshop_data`?
@@ -319,9 +345,9 @@ ls tmp1.txt
 ls -ld tmpdir test1 test2
 ```
 
-    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 18:06 test1
-    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 18:06 test2
-    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 18:06 tmpdir
+    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 19:20 test1
+    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 19:20 test2
+    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 19:20 tmpdir
 
 ``` bash
 rm -r tmpdir test1 test2
@@ -338,7 +364,7 @@ mkdir tmp_folder
 ls -ld tmp_folder
 ```
 
-    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 18:06 tmp_folder
+    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 19:20 tmp_folder
 
 ``` bash
 # With rmdir
@@ -376,7 +402,7 @@ touch useless.txt
 ls -lht useless.txt
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 useless.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 19:20 useless.txt
 
 ``` bash
 # Delete it
@@ -410,7 +436,7 @@ touch file1.txt
 ls -lht file1.txt
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 19:20 file1.txt
 
 ``` bash
 # Make a copy of it called file2.txt
@@ -418,8 +444,8 @@ cp file1.txt file2.txt
 ls -lht file1.txt file2.txt
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file2.txt
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 19:20 file2.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 19:20 file1.txt
 
 ``` bash
 # What happens if you copy the file to itself?
@@ -444,7 +470,7 @@ ls -lht tmp_folder
 ```
 
     ## total 0
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 19:20 file1.txt
 
 ``` bash
 # Let's delete unused files and folders
@@ -462,7 +488,7 @@ touch file1.txt
 ls -lh file1.txt tmp_folder
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 19:20 file1.txt
     ## 
     ## tmp_folder:
     ## total 0
@@ -477,7 +503,7 @@ ls -lht file1.txt tmp_folder
     ## ls: file1.txt: No such file or directory
     ## tmp_folder:
     ## total 0
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 19:20 file1.txt
 
 -   `mv` is also used to rename file/folder, since renaming is identical
     to moving a file with “name1” to a file with “name2”!
@@ -494,7 +520,7 @@ ls -ld tmp_folder
 ls -ld tmp_folder_renamed
 ```
 
-    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 18:06 tmp_folder_renamed
+    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 19:20 tmp_folder_renamed
 
 ``` bash
 # Delete the folder after use
@@ -768,7 +794,7 @@ grep '5$' large_text.txt > end_with_5.txt
 ls -lh end_with_5.txt
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff    14K Jan 18 18:06 end_with_5.txt
+    ## -rw-r--r--  1 khipinchua  staff    14K Jan 18 19:20 end_with_5.txt
 
 ``` bash
 # Check the first and last 5 lines of the file
@@ -816,9 +842,15 @@ tail -10 end_with_5.txt
 -   `sed` is a tool that can be used to edit text using `regex`.
 -   `awk` is a fantastic tool that can be used to carry out text
     processing.
+-   `for` loop and conditional (e.g. `if`) statements.
 -   Editing file on command line using text editors such as `vi`, `nano`
     and `emacs`.
+    -   Check out `vimtutor` for a quick 30 minutes crash course on
+        `vim` (improved version of `vi`)
 -   Writing bash scripts (multiple bash commands in a file).
 -   Using startup script such as `.bashrc` or `.bash_profile` to setup
     the environment the way you like it.
 -   Concept of stdout and stderr.
+-   Concept of Unix permission.
+-   `scp` and `rsync` to transfer/sync between SSH session and local
+    server.
