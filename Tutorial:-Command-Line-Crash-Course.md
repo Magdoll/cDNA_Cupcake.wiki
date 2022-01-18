@@ -5,12 +5,12 @@ Khi Pin, Chua
 
 -   [Background](#background)
 -   [Simple and useful Bash commands](#simple-and-useful-bash-commands)
-    -   [`cd` (Change directory)](#cd-change-directory)
-    -   [`ls`](#ls)
-    -   [Useful to know: Unix folder
-        structures](#useful-to-know-unix-folder-structures)
     -   [`pwd` (Present working
         directory)](#pwd-present-working-directory)
+    -   [Useful to know: Unix folder
+        structures](#useful-to-know-unix-folder-structures)
+    -   [`cd` (Change directory)](#cd-change-directory)
+    -   [`ls`](#ls)
     -   [How to create a folder? `mkdir` “make a
         directory”!](#how-to-create-a-folder-mkdir-make-a-directory)
     -   [`rm` and `rmdir`: Removing files or directories (Warning, be
@@ -70,6 +70,38 @@ echo "hello world"
     line softwares, including PacBio’s.
 
 # Simple and useful Bash commands
+
+## `pwd` (Present working directory)
+
+-   The `pwd` command simply tell you where are you currently.
+
+``` bash
+pwd
+```
+
+    ## /Users/khipinchua/OneDrive/Documents/PacBio/trainings_meetings/2022-1-19_KDRI_Japan_IsoSeq_Workshop/command_line_crash_course
+
+## Useful to know: Unix folder structures
+
+-   Whenever you see something like `/home/users/file1.txt`, it is a
+    location on the server where the file is located in.
+-   File paths always start with “/” to indicate the “root” (uppermost
+    directory containing the file). Imagine peeling an onion layer by
+    layer before you get to the innermost layer which is the file that
+    you want. The outermost layer/skin is the “root”
+    -   Exception, you may see something like `~/file1.txt`. The `~`
+        sign is an alias that represents the “home folder” for the user
+        (You). In most Linux, your home folder is usually
+        `/home/users/USERNAME`. In other words, if your username is
+        `kpin`, your home folder would be `/home/users/kpin` and typing
+        `~` is the same as typing `/home/users/kpin`
+    -   For example, you can type `echo ~` to see what `~` means.
+
+``` bash
+echo ~
+```
+
+    ## /Users/khipinchua
 
 ## `cd` (Change directory)
 
@@ -145,10 +177,10 @@ ls -lhtaR
 ```
 
     ## total 376
-    ## -rw-r--r--   1 khipinchua  staff    16K Jan 12 14:20 command_line_crash_course.Rmd
-    ## drwxr-xr-x   9 khipinchua  staff   288B Jan 12 14:17 .
-    ## -rw-r--r--   1 khipinchua  staff    24K Jan 12 14:17 command_line_crash_course.md
-    ## drwxr-xr-x  16 khipinchua  staff   512B Jan 12 12:39 ..
+    ## -rw-r--r--   1 khipinchua  staff    16K Jan 18 18:06 command_line_crash_course.Rmd
+    ## drwxr-xr-x   9 khipinchua  staff   288B Jan 18 18:04 .
+    ## -rw-r--r--   1 khipinchua  staff    24K Jan 18 18:04 command_line_crash_course.md
+    ## drwxr-xr-x  19 khipinchua  staff   608B Jan 17 16:52 ..
     ## -rw-r--r--   1 khipinchua  staff   153B Jan 10 21:23 small_text.tsv
     ## drwxr-xr-x   2 khipinchua  staff    64B Jan 10 21:07 folder_y
     ## drwxr-xr-x   2 khipinchua  staff    64B Jan 10 21:07 folder_x
@@ -157,17 +189,17 @@ ls -lhtaR
     ## 
     ## ./folder_y:
     ## total 0
-    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 12 14:17 ..
+    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 18 18:04 ..
     ## drwxr-xr-x  2 khipinchua  staff    64B Jan 10 21:07 .
     ## 
     ## ./folder_x:
     ## total 0
-    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 12 14:17 ..
+    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 18 18:04 ..
     ## drwxr-xr-x  2 khipinchua  staff    64B Jan 10 21:07 .
     ## 
     ## ./folder:
     ## total 8
-    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 12 14:17 ..
+    ## drwxr-xr-x  9 khipinchua  staff   288B Jan 18 18:04 ..
     ## -rw-r--r--  1 khipinchua  staff    20B Jan 10 18:33 file1.txt
     ## drwxr-xr-x  4 khipinchua  staff   128B Jan 10 18:33 .
     ## -rw-r--r--  1 khipinchua  staff     0B Jan 10 18:29 file2.txt
@@ -187,28 +219,6 @@ ls -lhtaR
 sleep 5000
 ```
 
-## Useful to know: Unix folder structures
-
--   Whenever you see something like `/home/users/file1.txt`, it is a
-    location on the server where the file is located in.
--   File paths always start with “/” to indicate the “root” (uppermost
-    directory containing the file). Imagine peeling an onion layer by
-    layer before you get to the innermost layer which is the file that
-    you want. The outermost layer/skin is the “root”
-    -   Exception, you may see something like `~/file1.txt`. The `~`
-        sign is an alias that represents the “home folder” for the user
-        (You). In most Linux, your home folder is usually
-        `/home/users/USERNAME`. In other words, if your username is
-        `kpin`, your home folder would be `/home/users/kpin` and typing
-        `~` is the same as typing `/home/users/kpin`
-    -   For example, you can type `echo ~` to see what `~` means.
-
-``` bash
-echo ~
-```
-
-    ## /Users/khipinchua
-
 -   You can add a folder path to `ls` command to directly list the files
     and folders inside that path instead of listing what’s in the
     present working directory.
@@ -220,16 +230,6 @@ ls -lh folder
     ## total 8
     ## -rw-r--r--  1 khipinchua  staff    20B Jan 10 18:33 file1.txt
     ## -rw-r--r--  1 khipinchua  staff     0B Jan 10 18:29 file2.txt
-
-## `pwd` (Present working directory)
-
--   The `pwd` command simply tell you where are you currently.
-
-``` bash
-pwd
-```
-
-    ## /Users/khipinchua/OneDrive/Documents/PacBio/trainings_meetings/2022-1-19_KDRI_Japan_IsoSeq_Workshop/command_line_crash_course
 
 ## How to create a folder? `mkdir` “make a directory”!
 
@@ -253,7 +253,7 @@ mkdir tmpdir
 ls -ld tmpdir
 ```
 
-    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 12 14:20 tmpdir
+    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 18:06 tmpdir
 
 -   Sometimes you want to make a folder 2 “levels” down, for example a
     folder called `test2` inside a folder `test1`, you can either:
@@ -269,7 +269,7 @@ ls -lh test1
 ```
 
     ## total 0
-    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 12 14:20 test2
+    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 18 18:06 test2
 
 or you can use the `-p` parameter to instruct `mkdir` to create any
 “parents” folder necessary for what you want to create:
@@ -284,7 +284,7 @@ ls -lh test2
 ```
 
     ## total 0
-    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 12 14:20 test3
+    ## drwxr-xr-x  2 khipinchua  staff    64B Jan 18 18:06 test3
 
 -   **Question**: Can you make a directory called `isoseq_cli` inside
     the folder `workshop_data`?
@@ -319,9 +319,9 @@ ls tmp1.txt
 ls -ld tmpdir test1 test2
 ```
 
-    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 12 14:20 test1
-    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 12 14:20 test2
-    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 12 14:20 tmpdir
+    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 18:06 test1
+    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 18:06 test2
+    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 18:06 tmpdir
 
 ``` bash
 rm -r tmpdir test1 test2
@@ -338,7 +338,7 @@ mkdir tmp_folder
 ls -ld tmp_folder
 ```
 
-    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 12 14:20 tmp_folder
+    ## drwxr-xr-x  2 khipinchua  staff  64 Jan 18 18:06 tmp_folder
 
 ``` bash
 # With rmdir
@@ -376,7 +376,7 @@ touch useless.txt
 ls -lht useless.txt
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 12 14:20 useless.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 useless.txt
 
 ``` bash
 # Delete it
@@ -410,7 +410,7 @@ touch file1.txt
 ls -lht file1.txt
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 12 14:20 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
 
 ``` bash
 # Make a copy of it called file2.txt
@@ -418,8 +418,8 @@ cp file1.txt file2.txt
 ls -lht file1.txt file2.txt
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 12 14:20 file2.txt
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 12 14:20 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file2.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
 
 ``` bash
 # What happens if you copy the file to itself?
@@ -444,7 +444,7 @@ ls -lht tmp_folder
 ```
 
     ## total 0
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 12 14:20 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
 
 ``` bash
 # Let's delete unused files and folders
@@ -462,7 +462,7 @@ touch file1.txt
 ls -lh file1.txt tmp_folder
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 12 14:20 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
     ## 
     ## tmp_folder:
     ## total 0
@@ -477,7 +477,7 @@ ls -lht file1.txt tmp_folder
     ## ls: file1.txt: No such file or directory
     ## tmp_folder:
     ## total 0
-    ## -rw-r--r--  1 khipinchua  staff     0B Jan 12 14:20 file1.txt
+    ## -rw-r--r--  1 khipinchua  staff     0B Jan 18 18:06 file1.txt
 
 -   `mv` is also used to rename file/folder, since renaming is identical
     to moving a file with “name1” to a file with “name2”!
@@ -494,7 +494,7 @@ ls -ld tmp_folder
 ls -ld tmp_folder_renamed
 ```
 
-    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 12 14:20 tmp_folder_renamed
+    ## drwxr-xr-x  3 khipinchua  staff  96 Jan 18 18:06 tmp_folder_renamed
 
 ``` bash
 # Delete the folder after use
@@ -768,7 +768,7 @@ grep '5$' large_text.txt > end_with_5.txt
 ls -lh end_with_5.txt
 ```
 
-    ## -rw-r--r--  1 khipinchua  staff    14K Jan 12 14:20 end_with_5.txt
+    ## -rw-r--r--  1 khipinchua  staff    14K Jan 18 18:06 end_with_5.txt
 
 ``` bash
 # Check the first and last 5 lines of the file
