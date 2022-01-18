@@ -326,6 +326,15 @@ samtools tview -d T alz.ccs.toy.aligned.bam -p chr1:185300 --reference hg38.fa.g
 -   The first row is the reference sequence, the second row is the
     “consensus sequence” from the alignments. From third row onwards
     these are the alignments mapping to this region.
+-   **Tricks**: We’ve heard about awk being awesome, why do you want to
+    know about it? Try:
+
+``` bash
+# What does this do? Swap 14 to 15, what do you need to change?
+samtools view alz.ccs.toy.bam | awk '{gsub("np:i:","",$14); total+=$14;count++} END {print total/count}'
+```
+
+    ## 24.2683
 
 ## SMRT Link without GUI and `pbcromwell`
 
@@ -375,6 +384,10 @@ conda activate base
     the command line without going through the GUI. With the
     “`--smrttools-only`” SMRT Link installation, you can run the full
     pipelines just like how you can with the GUI!
+-   There are many other useful tools that do not require installing a
+    GUI. For example, one of the most common requests are to generate
+    plots and summary metrics similar to what you see in SMRT Link. This
+    can be done via `runqc-reports` tool provided by SMRT Tools.
 -   Let’s try this while I explain step by step:
 
 ``` bash
@@ -382,6 +395,8 @@ conda activate base
 
 ~/softwares/SMRTLink-10.2/smrtcmds/bin/dataset create --type ConsensusReadSet \
   alz.ccs.toy.consensusreadset.xml alz.ccs.toy.bam
+  
+~/softwares/SMRTLink-10.2/smrtcmds/bin/runqc-reports alz.ccs.toy.consensusreadset.xml
   
 cp ~/workshop_data/isoseq3/isoseq_primers.fasta .
 
@@ -431,6 +446,19 @@ cat cromwell_out/outputs/barcode_isoseq3.report.json |
     ## Reads without Primers                                        4415
     ## Percent Bases in Reads with Primers                          0.8972253037887876
     ## Percent Reads with Primers                                   0.8954386131110269
+
+-   The `runqc-reports` tool will generate a summary statistics for CCS
+    in a file called “`ccs.report.json`”. Again, you can use the awesome
+    `jq` to look at the stats in table format:
+
+``` bash
+cat ccs.report.json | 
+  jq -r '.attributes | (["Type","Value"] | (., map(length*"-"))), (.[] | [.name, .value]) | @tsv' | 
+  column -t -s$'\t'
+```
+
+-   If the `jq` command is too hard to remember, PacBio’s json is not
+    hard to read directly using the old trusty `less`.
 
 -   In the `cromwell_out/cromwell-executions` folder, all the
     intermediate results and outputs are stored in separate folder for
@@ -495,3 +523,7 @@ grep -A8 '^lima' \
 # on the command line
 find -L ./cromwell_out -name '*.png' ! -name '*thumb*'
 ```
+
+-   Downside of all these? There’s no nice web pages to click and
+    navigate on.
+-   For even more advanced users, you can customize the pipeline by looking into the `WDL` workflow, which is out of the scope for our workshop.
