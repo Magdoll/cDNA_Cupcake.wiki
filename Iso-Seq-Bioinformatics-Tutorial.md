@@ -21,6 +21,9 @@ isoseq3 refine --require-polya alz.demult.5p--3p.bam isoseq_primers.fasta alz.fl
 
 isoseq3 cluster alz.flnc.bam alz.polished.bam --verbose --use-qvs -j 8
 
+pbmm2 align ../hg38.mmi alz.polished.hq.bam alz.aligned.bam --preset ISOSEQ --sort -j 8
+
+isoseq3 collapse alz.aligned.bam alz.collapsed.gff
 ```
 
 If you need to remove a file or symbolic link, use `rm <filename>`. But be careful that if you remove a symbolic link - the actual file is still there. If you remove a physical file, the file is gone.
