@@ -1,4 +1,4 @@
-Last Updated: 01/06/2022
+Last Updated: 01/19/2022
 
 Tutorial data can be [downloaded here](https://downloads.pacbcloud.com/public/dataset/ISMB_workshop)
 
@@ -11,6 +11,16 @@ conda activate isoseqtoy
 cd ~/workshop_data/isoseq3/
 
 cat run.sh
+```
+
+Cheat Sheet:
+```
+lima --isoseq --dump-clips --peek-guess -j 8 alz.ccs.bam isoseq_primers.fasta alz.demult.bam 
+
+isoseq3 refine --require-polya alz.demult.5p--3p.bam isoseq_primers.fasta alz.flnc.bam -j 8
+
+isoseq3 cluster alz.flnc.bam alz.polished.bam --verbose --use-qvs -j 8
+
 ```
 
 If you need to remove a file or symbolic link, use `rm <filename>`. But be careful that if you remove a symbolic link - the actual file is still there. If you remove a physical file, the file is gone.
