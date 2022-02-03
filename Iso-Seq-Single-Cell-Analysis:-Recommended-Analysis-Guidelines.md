@@ -162,7 +162,7 @@ Refer to the [isoseq3 tag](https://isoseq.how/umi/cli-workflow.html#step-3---tag
 isoseq tag output.5p--3p.fl.bam flt.bam --design T-10U-16B
 ```
 
-where the `--design T-8U-12B` indicates a 10bp UMI and 16bp cell barcode between the polyA tail and the 3' cDNA primer.
+where the `--design T-10U-16B` indicates a 10bp UMI and 16bp cell barcode between the polyA tail and the 3' cDNA primer.
 
 
 <a name="refine"/>
