@@ -159,7 +159,7 @@ The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for
 Refer to the [isoseq3 tag](https://isoseq.how/umi/cli-workflow.html#step-3---tag) documentation for the latest usage.
 
 ```
-isoseq tag output.5p--3p.fl.bam flt.bam --design T-10U-16B
+isoseq tag output.5p--3p.bam flt.bam --design T-10U-16B
 ```
 
 where the `--design T-10U-16B` indicates a 10bp UMI and 16bp cell barcode between the polyA tail and the 3' cDNA primer.
