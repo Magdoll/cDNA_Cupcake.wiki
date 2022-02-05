@@ -1,4 +1,4 @@
-Last Updated: 05/21/2021
+Last Updated: 02/05/2022
 
 **IMPORTANT: Cupcake now uses Python 3.7!**
 
@@ -74,6 +74,11 @@ conda create -n anaCogent python=3.7 anaconda
 // remember to log out log in
 export PATH="/home/anacondaPy37/bin:$PATH"
 conda activate anaCogent
+```
+
+*Note: if you don't already have Cython, you have to install it*
+```
+conda install -n anaCogent -c anaconda cython
 ```
 
 After having anaconda environment created:
