@@ -1,4 +1,4 @@
-Last Updated: 2021/10/18
+Last Updated: 2022/02/11
 
 * <a href="#sc">Human & Mouse - single-cell</a>
 * <a href="#humanwhole">Human - whole transcriptome</a>
@@ -148,7 +148,7 @@ Ramberg et al., "[A de novo Full-Length mRNA Transcriptome Generated From Hybrid
 | Species | S. cerevisiae, S288C and CEN.PK |
 | Sequencing | Sequel II | 
 | Analysis | Iso-Seq & custom code |
-| Data | [S288C](https://www.ncbi.nlm.nih.gov/assembly/GCA_010356925.1),  [CEN.PK](https://www.ncbi.nlm.nih.gov/assembly/GCA_010356935.1) |
+| Data | [SRA PRJNA58809](https://www.ncbi.nlm.nih.gov/sra/?term=PRJNA588095), genome[S288C](https://www.ncbi.nlm.nih.gov/assembly/GCA_010356925.1),  genome[CEN.PK](https://www.ncbi.nlm.nih.gov/assembly/GCA_010356935.1) |
 
 Fiddes et al., "[Long read transcript sequencing of S. cerevisiae reveals complex transcriptional dynamics and improves analysis of scRNA-Seq](https://www.dropbox.com/s/o4qey3830wm70lu/2020BoG_Fiddes_IsoSeq_yeast.pdf?dl=0)", Biology of Genomes poster (2020)
 
