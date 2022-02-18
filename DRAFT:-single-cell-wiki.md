@@ -7,9 +7,7 @@ Last Updated: 02/17/2022
 ***
 
 1. <a href="#ccs">Generate CCS Reads</a>
-1. <a href="#lima"> Detect and Remove 5' and 3' Primers</a>
-1. <a href="#umi">Detect UMIs and Cell Barcodes</a>
-1. <a href="#refine">Remove PolyA Tail and Artificial Concatemers</a>
+1. <a href="longbow">Deconcatenate and process with Longbow</a>
 1. <a href="#dedup">Cluster Reads by Unique Founder Molecules</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
@@ -76,81 +74,74 @@ Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through
 
 The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS BAMs can be combined into a single ConsensusReadSet dataset using `dataset create`.
 
-<a name="deconcat"/>
+<a name="longbow"/>
 
-### 1.1 Deconcatenate MAS-ISO-Seq data using Longbow
+### 2. Deconcatenate MAS-ISO-Seq data using Longbow
 
-[Roger: fill in Longbow section]
+Compared to previous Iso-Seq single-cell workflows, `longbow` folds in the functionality of various `isoseq3` tools.
+Going through `longbow` will deconcatenate, remove primers, identify barcodes, and remove polyA tails.
+[You can find out more about Longbow by going through the Broad's documentation.](https://broadinstitute.github.io/longbow/)
 
-<a name="lima"/>
+It is highly recommended to use an HPC cluster to run `longbow` due to long runtimes. `longbow` has built-in chunked file processing, which is useful for parallelization. In the example commands, the input CCS file will be processed in 300 chunks with each chunk getting 8 threads. It should be noted that `longbow` commands can be piped into each other, but keeping some of the intermediate files is recommended for troubleshooting purposes.
 
-### 2. Detect and Remove 5' and 3' Primers
-
-We use the [lima](https://lima.how/) to remove the 5' and 3' cDNA primers. 
-
-Note that the primers **must** contain both the primers and potential 5' overhang. See the example below:
-
-
-(# 10X 3' library primers)
-```
->5p
-AAGCAGTGGTATCAACGCAGAGTACATGGG
->3p
-AGATCGGAAGAGCGTCGTGTAG
-```
-
-(# 10X 5' library primers)
-```
->5p
-CTACACGACGCTCTTCCGATCT
->3p
-GTACTCTGCGTTGATACCACTGCTT
-```
-
-The command is:
+For concatenated read annotation, `longbow` uses an HMM with discrete models for different single-cell chemistries. For 10x Next GEM Single Cell 5', use the `mas15v2` model. For 10x Next GEM Single Cell 3' v2, use the `mas15threeP` model. The `mas15threeP` model assumes a UMI length of 10, making the model incompatible with the more recent v3 chemistry.
 
 ```
-lima --isoseq --dump-clips ccs.bam primers.fasta output.bam
+longbow annotate \
+    -c $chunk/300 \
+    -t 8 \
+    -m mas15v2 \
+    -o ccs.$chunk.annotated.bam \
+    ccs.bam
 ```
 
-The output files are `output.5p--3p.bam`. If you have multiple primer pairs (for example, if you multiplexed the library), please include *all* primer pairs. Note that multiplexing barcodes, which are *known*, are treated differently from single cell barcodes, which are *unknown*.
-
-
-<a name="umi"/>
-
-### 3. Detect UMIs and Cell Barcodes 
-
-Refer to the [isoseq3 tag](https://isoseq.how/umi/cli-workflow.html#step-3---tag) documentation for the latest usage.
+After annotation, we use `filter` to remove concatenated reads with off-diagonal ligations.
 
 ```
-isoseq tag output.5p--3p.bam flt.bam --design T-10U-16B
+longbow filter \
+    -m mas15v2 \
+    -o ccs.$chunk.filtered.bam \
+    ccs.$chunk.annotated.bam
 ```
 
-where the `--design T-10U-16B` indicates a 10bp UMI and 16bp cell barcode between the polyA tail and the 3' cDNA primer.
-
-
-<a name="refine"/>
-
-### 4. Remove PolyA Tail and Artificial Concatemers
-
-We use `isoseq3 refine` to remove polyA tail and artificial concatemers:
+After filtering, we use `segment` to separate concatenated reads into their own separate entries in the bam file. Segmentation is the step that extracts the cell barcodes and UMIs for each deconcatenated read.
 
 ```
-isoseq3 refine flt.bam primers.fasta fltnc.bam --require-polya
+longbow segment \
+    -m mas15v2 \
+    -t 8 \
+    -o ccs.$chunk.segmented.bam \
+    ccs.$chunk.filtered.bam
 ```
 
-Now, `flnc.fasta` is the full-length, non-concatemer FASTA file you can use to align back to the genome for analysis!
+Lastly, we use `extract` to remove 10x primers and polyA tails.
+
+```
+longbow extract \
+    -m mas15v2 \
+    -o ccs.$chunk.extracted.bam \
+    ccs.$chunk.segmented.bam
+```
+
+To combine all 300 of the segmented bam files, we use `pbmerge`.
+
+```
+pbmerge -o fltnc.bam ccs.*.segmented.bam
+pbindex fltnc.bam
+```
 
 <a name="dedup"/>
 
-### 5. Cluster Reads by Unique Founder Molecules
+### 3. Cluster Reads by Unique Founder Molecules
 
 Refer to the [isoseq3 dedup](https://isoseq.how/umi/cli-workflow.html#step-5---deduplication) documentation for the latest usage.
 
 ```
 isoseq dedup fltnc.bam dedup.bam \
-   --max-tag-mismatches 1 \
-   --max-tag-shift 0
+   --max-tag-mismatches 0 \
+   --max-tag-shift 0 \
+   --min-concordance-perc 99 \
+   --max-insert-gaps 3
 ```
 
 The output is `dedup.[bam|fasta]` which can be mapped to the genome for further analysis.
@@ -178,7 +169,7 @@ The reverse complement of the UMIs are BCs are also given because short read-bas
 
 <a name="align"/>
 
-### 6. Align to Genome
+### 4. Align to Genome
 
 Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2).
 
@@ -191,7 +182,7 @@ minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
 
 <a name="collapse"/>
 
-### 7. Collapse into Unique Transcripts
+### 5. Collapse into Unique Transcripts
 
 We use [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/) to collapse the mapped dedup-ed reads into unique transcripts. Read the [Cupcake wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
 
@@ -208,7 +199,7 @@ The `--gen_mol_count` option will produce a `.abundance.txt` file which will giv
 
 <a name="sqanti"/>
 
-### 8. Compare Against Annotation
+### 6. Compare Against Annotation
 
 We will use [SQANTI3](https://github.com/ConesaLab/SQANTI3) to annotate each unique transcript against an annotation. 
 
@@ -225,7 +216,7 @@ The output from SQANTI3 are `dedup.5merge.collapsed_classification.txt`, `dedup.
 
 <a name="filter"/>
 
-### 9. Filter Artifacts
+### 7. Filter Artifacts
 
 This step is optional, but I recommend using SQANTI3 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mismapping to non-canonical junctions.
 
@@ -241,7 +232,7 @@ The output filtered fasta/gff file is `dedup.5merge.collapsed_classification.fil
 
 <a name="collate"/>
 
-### 10. Process into CSV Report and UMI/BC Error Correction
+### 8. Process into CSV Report and UMI/BC Error Correction
 
 We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI3's output:
 
@@ -278,7 +269,7 @@ At this point, the output `dedup.annotated.(corrected.)csv` can be imported into
 
 <a name="seurat"/>
 
-### 11. Producing a Seurat-compatible input from SQANTI3 isoforms
+### 9. Producing a Seurat-compatible input from SQANTI3 isoforms
 
 After producing an annotated csv file (from either `collate_FLNC_gene_info.py` or `UMI_BC_error_correct.py`) and filtered gtf file from SQANTI3, you can use `make_seurat_input.py` to generate a Seurat-compatible input. This script will make a sparse matrix based on the isoform counts per cell. By default, it will filter out `RPS`, `RPL`, `MT-`, and `novel` genes. These filters can be disabled by using the `--keep_RiboMito` and `--keep_novel` options.
 
@@ -306,7 +297,7 @@ pbmc.data = Read10X(data.dir="<path_to>/output/isoforms_seurat")
 
 <a name="linkphase"/>
 
-### 12. Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs
+### 10. Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs
 
 #### (i) Linking molecule info to cell type
 
