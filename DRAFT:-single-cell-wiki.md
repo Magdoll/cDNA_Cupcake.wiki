@@ -7,7 +7,7 @@ Last Updated: 02/17/2022
 ***
 
 1. <a href="#ccs">Generate CCS Reads</a>
-1. <a href="deconcat">Deconcatenate and process with Longbow</a>
+1. <a href="#longbow">Deconcatenate and process with Longbow</a>
 1. <a href="#dedup">Cluster Reads by Unique Founder Molecules</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
@@ -74,7 +74,7 @@ Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through
 
 The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS BAMs can be combined into a single ConsensusReadSet dataset using `dataset create`.
 
-<a name="deconcat"/>
+<a name="longbow"/>
 
 ### 2. Deconcatenate MAS-ISO-Seq data using Longbow
 
