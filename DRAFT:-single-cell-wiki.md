@@ -15,7 +15,8 @@ Last Updated: 02/17/2022
 1. <a href="#filter">Filter Artifacts</a>
 1. <a href="#collate">Process into CSV Report and (optional) UMI/BC Error Correction</a>
 1. <a href="#seurat">Producing a Seurat-compatible input from SQANTI3 isoforms</a>
-1. <a href="#linkphase">Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs</a>
+1. <a href="#linkphase">Advanced: Linking molecule info to cell type, running IsoPhase, tagging BAMs</a>
+1. <a href="#variants">Advanced: Calling variants using bcftools</a>
 ***
 
 ***
@@ -232,7 +233,7 @@ The output filtered fasta/gff file is `dedup.5merge.collapsed_classification.fil
 
 <a name="collate"/>
 
-### 8. Process into CSV Report and UMI/BC Error Correction
+### 8. Process into CSV Report
 
 We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI3's output:
 
@@ -255,17 +256,9 @@ Following is an example output `dedup.annotated.csv`:
 | molecule/1830928 | PB.11.2 | 580 | ENST00000488147.1 | WASH7P | incomplete-splice_match | NA | NA | TTCCATTTAGGT | ACCTAAATGGAA | TATGGAGCTCACAGCC | GGCTGTGAGCTCCATA |
 | molecule/1869216 | PB.11.2 | 580 | ENST00000488147.1 | WASH7P | incomplete-splice_match | NA | NA | GTCTAGACGGAG | CTCCGTCTAGAC | CCACCTTGATGTACGT | ACGTACATCAAGGTGG |
 
-You can then optionally apply a simple error correction to the UMIs and BCs:
+We no longer recommend correcting error for UMI and BC (script `UMI_BC_error_correct.py`) since `isoseq3 dedup` already can [handle mismatches and indels](https://isoseq.how/umi/dedup-faq.html) with `--max-tag-mismatches` and `--max-tag-shift`.
 
-```
-python <path_to>/cDNA_Cupcake/singlecell/UMI_BC_error_correct.py \
-        dedup.annotated.csv \
-        dedup.corrected.csv
-```
-
-This adds two additional columns, `UMI_ed` and `BC_ed` to the CSV file. I no longer recommend this step since `isoseq3 dedup` already can [handle mismatches and indels](https://isoseq.how/umi/dedup-faq.html) with `--max-tag-mismatches` and `--max-tag-shift`.
-
-At this point, the output `dedup.annotated.(corrected.)csv` can be imported into tools like R for manipulation. Happy analyzing!
+At this point, the output `dedup.annotated.csv` can be imported into tools like R for manipulation. Happy analyzing!
 
 <a name="seurat"/>
 
@@ -294,6 +287,8 @@ This output can then be loaded into Seurat:
 ```
 pbmc.data = Read10X(data.dir="<path_to>/output/isoforms_seurat")
 ```
+
+You may follow the standard scRNA-seq processing [tutorial by Seurat](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) from this point on for clustering and marker genes discovery. The major difference comparing to traditional scRNA-seq is that we are working with isoforms instead of genes, so the standard QC metrics may need to be modified according to your goal. For example, isoforms tend to be more sparse in terms of counts compared to genes, and you may not want to apply a UMI count threshold that is too stringent and risk removing important isoforms.
 
 <a name="linkphase"/>
 
@@ -387,3 +382,55 @@ You can use IGV to visualize by first choosing "Color Alignments by" --> "tag" -
 The IGV screenshot will look something like this:
 
 ![](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/isphase_scIsoSeq_bam_tag_example.png?raw=true)
+
+<a name="variants"/>
+
+### 11. Variant calling for MAS-Iso-Seq
+#### Simple and accurate variants calling using `bcftools`
+
+HiFi reads are very accurate. While IsoPhase will generate a VCF file, it contains only heterozygous variants and does not call variant with respect to a reference genome. For traditional variant calling, we can use `bcftools` to directly call variants from Iso-Seq reads. We will start with `dedup.mapped.bam` generated from mapping the de-duplicated Iso-Seq reads (After `isoseq3 dedup`) to a reference genome. `bcftools` contains a preset designed for PacBio HiFi reads. The option `--indel-size 500` allows bcftools to be more sensitive to larger indel in our experience. Example of using hg38 to call variants:
+
+```
+bcftools mpileup --threads 32 -f hg38.fasta dedup.mapped.bam \
+    -X pacbio-ccs --indel-size 500 --annotate FORMAT/AD,FORMAT/DP | \
+    bcftools call -f GQ --threads 32 -vm -Ov | \
+    bcftools norm --threads 32 -c s -f hg38.fasta - | \
+    bcftools filter --threads 32 -i 'QUAL > 20 && INFO/DP > 4' > bcftools_variants.vcf
+```
+
+In the above, we applied a simple filter of `QUAL` > 20 and coverage depth of 4 to remove many low quality variants. It is important to note that variant calling in RNA-seq or Iso-Seq is generally challenging due to the fluctuation in expression level across genes/isoforms (i.e. lower sensitivity in lowly-expressed isoforms). To complicate things further, isoforms are sparse in single-cells sequencing resulting in allelic drop-out in cells. 
+
+#### Piling up variants in single cells and genotype demultiplexing
+
+With a set of paediatric AML MAS-Iso-Seq data consisting of cells from a HCT donor and recipient, we showed the accuracy of the variants (called with bcftools) by demultiplexing the donor and recipient using [`cellsnp-lite`](https://github.com/single-cell-genetics/cellsnp-lite) and [`vireo`](https://github.com/single-cell-genetics/vireo). 
+
+First we can filter to just the heterozygous variants and set an even more stringent `QUAL` score (This is set arbitrarily) to ensure we have the highest quality variants for genotype demultiplexing:
+
+```
+bcftools filter -i 'GT="0/1" && QUAL > 51' bcftools_variants.vcf > bcftools_variants.hq.vcf
+```
+
+In single-cells sequencing, there are usually many "empty" cell barcodes that has low or no transcripts associated. The file "dedup.annotated.csv" allow us to count the number of UMIs associated with cell barcodes directly (You can also use R/Python to do this):
+
+```
+cut -f11 dedup.annotated.csv | \
+    datamash -g 1 --sort count 1 | \
+    sort -rnk2 > barcodes_UMI_count.tsv
+
+awk '$2>100{print $1}' barcodes_UMI_count.tsv > barcodes_100UMI.tsv
+```
+
+Next, we "pile-up" the alleles in each single cell with `cellsnp-lite` and demultiplex the donor and recipient using `vireo`. Note that the `isoseq` pipeline currently "tag" the cell barcodes as the `XC` tag and the UMI as `XM` tag in the BAM file, so we need to set that in the parameters of `cellsnp-lite`.
+
+```
+cellsnp-lite --cellTAG XC --UMItag XM -s dedup.mapped.bam \
+    -b barcodes_100UMI.tsv -R bcftools_variants.hq.vcf \
+    --minMAF 0.1 --minCount 20 --gzip \
+    -O cellsnp-lite_bcftools_het
+
+vireo -c cellsnp-lite_bcftools_het -N 2 \
+    -o vireo_bcftools_het \
+    --callAmbientRNAs
+```
+
+`vireo` will generate a few output files. The file `donor_ids.tsv` will assign a genotype to each of the cell barcodes assigned using the alleles called in the cell.
