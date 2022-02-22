@@ -127,7 +127,7 @@ longbow extract \
 To combine all 300 of the segmented bam files, we use `pbmerge`.
 
 ```
-pbmerge -o fltnc.bam ccs.*.segmented.bam
+pbmerge -o fltnc.bam ccs.*.extracted.bam
 pbindex fltnc.bam
 ```
 
