@@ -1,4 +1,4 @@
-Last Updated: 02/17/2022
+Last Updated: 03/16/2022
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -289,6 +289,8 @@ pbmc.data = Read10X(data.dir="<path_to>/output/isoforms_seurat")
 ```
 
 You may follow the standard scRNA-seq processing [tutorial by Seurat](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) from this point on for clustering and marker genes discovery. The major difference comparing to traditional scRNA-seq is that we are working with isoforms instead of genes, so the standard QC metrics may need to be modified according to your goal. For example, isoforms tend to be more sparse in terms of counts compared to genes, and you may not want to apply a UMI count threshold that is too stringent and risk removing important isoforms.
+
+In addition, a new tool called [kana](https://www.jkanche.com/kana/) (Preprint available [here](https://www.biorxiv.org/content/10.1101/2022.03.02.482701v1.full)) allows you to load the matrix directly in a browser to analyze the scIso-Seq data. It is extremely fast (~12k cells in a few mins in our experience, using a 13 inch MacBook 2019) and does most of the usual processing step including clustering and annotation.
 
 <a name="linkphase"/>
 
