@@ -1,4 +1,4 @@
-Last Updated: 03/09/2021
+Last Updated: 05/20/2022
 
 This tutorial contains guidelines for finding fusion transcripts. The content below are recommendations and is subject to change at any time. Feedbacks welcome!
 
@@ -18,7 +18,7 @@ minimap2 -ax splice -uf --secondary=no hg38.fa input.fasta > input.fasta.minimap
 
 ## Run Fusion Finding script
 
-[Cupcake tutorial on using fusion_finder.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#fusion)
+[Cupcake tutorial on using fusion_finder.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-fusion-transcript-finding)
 
 Once again, I recommend playing with different parameters on `fusion_finder.py`. Here are some examples:
 
