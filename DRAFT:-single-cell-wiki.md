@@ -1,4 +1,4 @@
-Last Updated: 03/16/2022
+Last Updated: 06/07/2022
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -7,7 +7,7 @@ Last Updated: 03/16/2022
 ***
 
 1. <a href="#ccs">Generate CCS Reads</a>
-1. <a href="#longbow">Deconcatenate and process with Longbow</a>
+1. <a href="#longbow">Deconcatenate and process with Skera</a>
 1. <a href="#dedup">Cluster Reads by Unique Founder Molecules</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
@@ -77,59 +77,10 @@ The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.con
 
 <a name="longbow"/>
 
-### 2. Deconcatenate MAS-ISO-Seq data using Longbow
+### 2. Deconcatenate MAS-ISO-Seq data using Skera
 
-Compared to previous Iso-Seq single-cell workflows, `longbow` folds in the functionality of various `isoseq3` tools.
-Going through `longbow` will deconcatenate, remove primers, identify barcodes, and remove polyA tails.
-[You can find out more about Longbow by going through the Broad's documentation.](https://broadinstitute.github.io/longbow/)
+Refer to [skera.how](https://skera.how/) for deconcatenating concatenated reads into segmented reads (S-reads).
 
-It is highly recommended to use an HPC cluster to run `longbow` due to long runtimes. `longbow` has built-in chunked file processing, which is useful for parallelization. In the example commands, the input CCS file will be processed in 300 chunks with each chunk getting 8 threads. It should be noted that `longbow` commands can be piped into each other, but keeping some of the intermediate files is recommended for troubleshooting purposes.
-
-For concatenated read annotation, `longbow` uses an HMM with discrete models for different single-cell chemistries. For 10x Next GEM Single Cell 5', use the `mas15v2` model. For 10x Next GEM Single Cell 3' v2, use the `mas15threeP` model. The `mas15threeP` model assumes a UMI length of 10, making the model incompatible with the more recent v3 chemistry.
-
-```
-longbow annotate \
-    -c $chunk/300 \
-    -t 8 \
-    -m mas15v2 \
-    -o ccs.$chunk.annotated.bam \
-    ccs.bam
-```
-
-After annotation, we use `filter` to remove concatenated reads with off-diagonal ligations.
-
-```
-longbow filter \
-    -m mas15v2 \
-    -o ccs.$chunk.filtered.bam \
-    ccs.$chunk.annotated.bam
-```
-
-After filtering, we use `segment` to separate concatenated reads into their own separate entries in the bam file. Segmentation is the step that extracts the cell barcodes and UMIs for each deconcatenated read.
-
-```
-longbow segment \
-    -m mas15v2 \
-    -t 8 \
-    -o ccs.$chunk.segmented.bam \
-    ccs.$chunk.filtered.bam
-```
-
-Lastly, we use `extract` to remove 10x primers and polyA tails.
-
-```
-longbow extract \
-    -m mas15v2 \
-    -o ccs.$chunk.extracted.bam \
-    ccs.$chunk.segmented.bam
-```
-
-To combine all 300 of the segmented bam files, we use `pbmerge`.
-
-```
-pbmerge -o fltnc.bam ccs.*.extracted.bam
-pbindex fltnc.bam
-```
 
 <a name="dedup"/>
 
