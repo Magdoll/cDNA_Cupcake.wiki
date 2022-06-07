@@ -81,6 +81,16 @@ The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.con
 
 Refer to [skera.how](https://skera.how/) for deconcatenating concatenated reads into segmented reads (S-reads).
 
+After skera, run `isoseq3 tag` and `isoseq3 refine`.
+
+```
+# Clip UMI and cell barcode
+$ isoseq3 tag output.5p--3p.bam flt.bam --design T-8U-12B
+
+# Remove poly(A) tails and concatemer
+$ isoseq3 refine flt.bam primers.fasta fltnc.bam --require-polya
+```
+
 
 <a name="dedup"/>
 
