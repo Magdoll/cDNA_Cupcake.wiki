@@ -1,4 +1,4 @@
-Last Updated: 06/07/2022
+Last Updated: 06/10/2022
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
@@ -81,9 +81,12 @@ The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.con
 
 Refer to [skera.how](https://skera.how/) for deconcatenating concatenated reads into segmented reads (S-reads).
 
-After skera, run `isoseq3 tag` and `isoseq3 refine`.
+After skera, run `lima`, then `isoseq3 tag` and `isoseq3 refine`.
 
 ```
+# Remove 5' and 3' cDNA primer
+$ lima <movie>.skera.bam primers.fasta output.bam
+
 # Clip UMI and cell barcode
 $ isoseq3 tag output.5p--3p.bam flt.bam --design T-8U-12B
 
