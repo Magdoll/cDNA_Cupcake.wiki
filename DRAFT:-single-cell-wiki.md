@@ -10,6 +10,7 @@ Last Updated: 06/12/2022
 
 1. <a href="#ccs">Generate CCS Reads</a>
 1. <a href="#longbow">Deconcatenate and process with Skera</a>
+1. <a href="#tag">Remove cDNA primers, polyA tails, and extact UMI/BCs</a>
 1. <a href="#dedup">Cluster Reads by Unique Founder Molecules</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
@@ -84,11 +85,22 @@ The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.con
 
 Refer to [skera.how](https://skera.how/) for deconcatenating concatenated reads into segmented reads (S-reads).
 
-After skera, run `lima`, then `isoseq3 tag` and `isoseq3 refine`.
+```
+skera split <movie>.hifi_reads.bam adapters.fasta <movie>.skera.bam
+```
+
+<a name="tag"/>
+
+### 3. Remove cDNA primers, polyA tails, and extact UMI/BCs
+
+
+After skera, we are essentially left with just a regular CCS read as if it did not get concatenated!
+
+We now run `lima`, then `isoseq3 tag` and `isoseq3 refine`.
 
 ```
 # Remove 5' and 3' cDNA primer
-$ lima <movie>.skera.bam primers.fasta output.bam
+$ lima --isoseq --dump-clips -j [cpus] <movie>.skera.bam primers.fasta output.bam
 
 # Clip UMI and cell barcode
 $ isoseq3 tag output.5p--3p.bam flt.bam --design T-8U-12B
@@ -97,7 +109,11 @@ $ isoseq3 tag output.5p--3p.bam flt.bam --design T-8U-12B
 $ isoseq3 refine flt.bam primers.fasta fltnc.bam --require-polya
 ```
 
+[lima](https://lima.how/) must be run with `--isoseq` mode to proper identify and 5' and 3' cDNA primers (if you're using 10x Chromium, you'd supply the 10x cDNA primers).
 
+`isoseq3 tag` is then called to extract the UMIs and single cell cell barcodes. Refer to [isoseq.how/umi](https://isoseq.how/umi/umi-barcode-design.html) on how to designate the length and relative position of the UMI and single cell BC. In this example, `T-8U-12B` designates that there's a 8bp UMI and a 12bp BC after the polyA tail.
+
+ 
 <a name="dedup"/>
 
 ### 3. Cluster Reads by Unique Founder Molecules
