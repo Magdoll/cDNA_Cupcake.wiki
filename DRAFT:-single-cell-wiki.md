@@ -11,7 +11,7 @@ Last Updated: 06/12/2022
 1. <a href="#ccs">Generate CCS Reads</a>
 1. <a href="#longbow">Deconcatenate and process with Skera</a>
 1. <a href="#tag">Remove cDNA primers, polyA tails, and extact UMI/BCs</a>
-1. <a href="#dedup">Cluster Reads by Unique Founder Molecules</a>
+1. <a href="#dedup">Barcode correction and UMI deduplication</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
 1. <a href="#sqanti">Compare Against Annotation</a>
@@ -29,11 +29,11 @@ Last Updated: 06/12/2022
 
 * BioPython
 * bamtools
-* PacBio's [isoseq3](https://github.com/PacificBiosciences/isoseq3), which must be v3.4.0 or later!
+* PacBio's [isoseq3](https://github.com/PacificBiosciences/isoseq3), which must be [v3.7.0 or later](https://isoseq.how/changelog)!
 * cDNA_Cupcake (this repository)
 
 
-If you have SMRT Analysis installed, you already isoseq3 (need v3.4.0 and up). Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
+If you have SMRT Analysis installed, you already isoseq3 (need v3.7.0 and up). Otherwise, I highly recommend using [AnaConda](https://www.anaconda.com/) to install isoseq3 through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
 The Cupcake scripts for single cell are all in [cDNA_cupcake/singlecell subdirectory](https://github.com/Magdoll/cDNA_Cupcake/tree/master/singlecell) and do **not** require installation. You can execute the scripts directly.
 
@@ -100,13 +100,15 @@ We now run `lima`, then `isoseq3 tag` and `isoseq3 refine`.
 
 ```
 # Remove 5' and 3' cDNA primer
-$ lima --isoseq --dump-clips -j [cpus] <movie>.skera.bam primers.fasta output.bam
+$ lima --isoseq --dump-clips [-j cpus] <movie>.skera.bam primers.fasta output.bam
 
 # Clip UMI and cell barcode
-$ isoseq3 tag output.5p--3p.bam flt.bam --design T-8U-12B
+$ isoseq3 tag [-j cpus] output.5p--3p.bam output.5p--3p.tagged.bam --design T-8U-12B
 
 # Remove poly(A) tails and concatemer
-$ isoseq3 refine flt.bam primers.fasta fltnc.bam --require-polya
+$ isoseq3 refine [-j cpus] \
+     --require-polya \
+     output.5p--3p.tagged.bam primers.fasta output.5p--3p.tagged.refined.bam 
 ```
 
 [lima](https://lima.how/) must be run with `--isoseq` mode to proper identify and 5' and 3' cDNA primers (if you're using 10x Chromium, you'd supply the 10x cDNA primers).
@@ -118,11 +120,18 @@ $ isoseq3 refine flt.bam primers.fasta fltnc.bam --require-polya
  
 <a name="dedup"/>
 
-### 3. Cluster Reads by Unique Founder Molecules
+### 4. Barcode correction and UMI deduplication
+
+
 
 Refer to the [isoseq3 dedup](https://isoseq.how/umi/cli-workflow.html#step-5---deduplication) documentation for the latest usage.
 
 ```
+# barcode correction based on single cell barcode list
+$ isoseq3 correct [-j cpus] --barcodes <barcode_list> \
+   output.5p--3p.tagged.refined.bam \
+   output.5p--3p.tagged.refined.corrected.bam
+
 isoseq dedup fltnc.bam dedup.bam \
    --max-tag-mismatches 0 \
    --max-tag-shift 0 \
@@ -155,7 +164,7 @@ The reverse complement of the UMIs are BCs are also given because short read-bas
 
 <a name="align"/>
 
-### 4. Align to Genome
+### 5. Align to Genome
 
 Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2).
 
@@ -168,7 +177,7 @@ minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
 
 <a name="collapse"/>
 
-### 5. Collapse into Unique Transcripts
+### 6. Collapse into Unique Transcripts
 
 We use [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/) to collapse the mapped dedup-ed reads into unique transcripts. Read the [Cupcake wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
 
@@ -185,7 +194,7 @@ The `--gen_mol_count` option will produce a `.abundance.txt` file which will giv
 
 <a name="sqanti"/>
 
-### 6. Compare Against Annotation
+### 7. Compare Against Annotation
 
 We will use [SQANTI3](https://github.com/ConesaLab/SQANTI3) to annotate each unique transcript against an annotation. 
 
@@ -202,7 +211,7 @@ The output from SQANTI3 are `dedup.5merge.collapsed_classification.txt`, `dedup.
 
 <a name="filter"/>
 
-### 7. Filter Artifacts
+### 8. Filter Artifacts
 
 This step is optional, but I recommend using SQANTI3 filter to remove library artifacts. These are artifacts that can only be detected after mapping back to the genome, including intrapriming (accidental priming off genomic 'A's), RT switching artifacts, and mismapping to non-canonical junctions.
 
@@ -218,7 +227,7 @@ The output filtered fasta/gff file is `dedup.5merge.collapsed_classification.fil
 
 <a name="collate"/>
 
-### 8. Process into CSV Report
+### 9. Process into CSV Report
 
 We then use the [Cupcake/singlecell]() scripts to generate a collated CSV file that links each mapped FLNC read to its classified genes and transcripts based on SQANTI3's output:
 
@@ -247,7 +256,7 @@ At this point, the output `dedup.annotated.csv` can be imported into tools like 
 
 <a name="seurat"/>
 
-### 9. Producing a Seurat-compatible input from SQANTI3 isoforms
+### 10. Producing a Seurat-compatible input from SQANTI3 isoforms
 
 After producing an annotated csv file (from either `collate_FLNC_gene_info.py` or `UMI_BC_error_correct.py`) and filtered gtf file from SQANTI3, you can use `make_seurat_input.py` to generate a Seurat-compatible input. This script will make a sparse matrix based on the isoform counts per cell. By default, it will filter out `RPS`, `RPL`, `MT-`, and `novel` genes. These filters can be disabled by using the `--keep_RiboMito` and `--keep_novel` options.
 
@@ -279,7 +288,7 @@ In addition, a new tool called [kana](https://www.jkanche.com/kana/) (Preprint a
 
 <a name="linkphase"/>
 
-### 10. Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs
+### 11. Advanced: linking molecule info to cell type, running IsoPhase, tagging BAMs
 
 #### (i) Linking molecule info to cell type
 
