@@ -21,6 +21,7 @@ Last Updated: 06/12/2022
 
 ***
 
+
 ## Prerequisites
 
 * BioPython
@@ -66,6 +67,9 @@ For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3'
 
 ![fig3gem](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/fig10X_3GEM_schema.png?raw=true)
 
+
+
+![workflow](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/scisoseq_workflow.png?raw=true)
 
 <a name="ccs"/>
 
