@@ -122,26 +122,30 @@ $ isoseq3 refine [-j cpus] \
 
 ### 4. Barcode correction and UMI deduplication
 
-
-
-Refer to the [isoseq3 dedup](https://isoseq.how/umi/cli-workflow.html#step-5---deduplication) documentation for the latest usage.
+Use `isoseq3 correct` with a single cell barcode list (ex: see [10x single cell barcode list](https://kb.10xgenomics.com/hc/en-us/articles/115004506263-What-is-a-barcode-whitelist-))
 
 ```
 # barcode correction based on single cell barcode list
 $ isoseq3 correct [-j cpus] --barcodes <barcode_list> \
    output.5p--3p.tagged.refined.bam \
    output.5p--3p.tagged.refined.corrected.bam
-
-isoseq dedup fltnc.bam dedup.bam \
-   --max-tag-mismatches 0 \
-   --max-tag-shift 0 \
-   --min-concordance-perc 99 \
-   --max-insert-gaps 3
 ```
 
-The output is `dedup.[bam|fasta]` which can be mapped to the genome for further analysis.
+The corrected barcodes will be stored in `CB` in the BAM tag.
 
-It is highly recommended that you put care into the `--max-tag-mismatches` and `--max-tag-shift` parameters! Refer to the [isoseq3 dedup FAQ](https://isoseq.how/umi/dedup-faq.html) for more details.
+Before running UMI deduplication, we need to sort the BAM file by the `CB` tag first.
+
+```
+$ samtools sort -t CB \
+   output.5p--3p.tagged.refined.corrected.bam \ 
+   output.5p--3p.tagged.refined.corrected.sorted.bam
+
+$ isoseq3 groupdedup \
+   output.5p--3p.tagged.refined.corrected.sorted.bam \
+   output.5p--3p.tagged.refined.corrected.sorted.dedup.bam 
+```
+
+The output is `xxxx.dedup.[bam|fasta]` which can be mapped to the genome for further analysis.
 
 
 Now need to make a dedup CSV file using Cupcake from `dedup.fasta`:
