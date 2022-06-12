@@ -111,7 +111,9 @@ $ isoseq3 refine flt.bam primers.fasta fltnc.bam --require-polya
 
 [lima](https://lima.how/) must be run with `--isoseq` mode to proper identify and 5' and 3' cDNA primers (if you're using 10x Chromium, you'd supply the 10x cDNA primers).
 
-`isoseq3 tag` is then called to extract the UMIs and single cell cell barcodes. Refer to [isoseq.how/umi](https://isoseq.how/umi/umi-barcode-design.html) on how to designate the length and relative position of the UMI and single cell BC. In this example, `T-8U-12B` designates that there's a 8bp UMI and a 12bp BC after the polyA tail.
+`isoseq3 tag` is then called to extract the UMIs and single cell cell barcodes. Refer to [isoseq.how/umi](https://isoseq.how/umi/umi-barcode-design.html) on how to designate the length and relative position of the UMI and single cell BC. In this example, `T-8U-12B` designates that there's a 8bp UMI and a 12bp BC after the polyA tail. The UMI is stored in the `XM` BAM tag and BC in the `XC` BAM tag (see [isoseq BAM tag page](https://isoseq.how/isoseq-tags.html))
+
+`isoseq3 refine` removes the polyA tail (use the `--require-polya` option).
 
  
 <a name="dedup"/>
