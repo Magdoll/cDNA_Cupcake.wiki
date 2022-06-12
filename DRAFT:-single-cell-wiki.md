@@ -1,4 +1,4 @@
-Last Updated: 06/10/2022
+Last Updated: 06/12/2022
 
 **NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
 
