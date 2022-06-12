@@ -4,6 +4,8 @@ Last Updated: 06/12/2022
 
 **NOTE 2: You can use this wiki for both single cell (UMI+BC) and non-single cell data that only has UMIs.**
 
+![workflow](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/scisoseq_workflow.png?raw=true)
+
 ***
 
 1. <a href="#ccs">Generate CCS Reads</a>
@@ -67,9 +69,6 @@ For this tutorial, we assume that the UMIs and cell barcodes (BCs) are on the 3'
 
 ![fig3gem](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/fig10X_3GEM_schema.png?raw=true)
 
-
-
-![workflow](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/scisoseq_workflow.png?raw=true)
 
 <a name="ccs"/>
 
