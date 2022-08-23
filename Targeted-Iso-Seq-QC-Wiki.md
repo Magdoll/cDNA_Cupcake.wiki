@@ -59,7 +59,7 @@ Where `--start_base, --end_base` indicates whether the start/end index is 0-base
 
 For example:
 ```
-python <path_to>/cDNA_Cupcake/targeted/calc_probe_hit_from_sam.py \
+python <path_to>/cDNA_Cupcake/sequence/calc_probe_hit_from_sam.py \
          --gtf \
          my-probes.bed input.fasta input.gtf \
          --start_base 0 --end_base 0 \
