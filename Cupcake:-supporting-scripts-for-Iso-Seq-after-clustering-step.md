@@ -1,4 +1,4 @@
-Last Updated: 02/05/2022
+Last Updated: 08/23/2022
 
 **IMPORTANT: Cupcake now uses Python 3.7!**
 
@@ -103,6 +103,8 @@ After installation is complete, confirm the Cupcake scripts are in your bin:
 <a name="collapse"/>
 
 ## Collapse redundant isoforms (has genome)
+
+**UPDATE 08/23/2022!!** `collapse_isoforms_by_sam.py` is now implemented as [isoseq3 collapse](https://isoseq.how/classification/workflow.html) in the official Iso-Seq software suite. It is recommended that you transition to `isoseq3 collapse` as the Cupcake collapse script will be deprecated by 2023.
 
 The collapse script usage is:
 ```
