@@ -1,4 +1,4 @@
-Last Updated: 05/20/2022
+Last Updated: 08/23/2022
 
 This tutorial contains guidelines for finding fusion transcripts. The content below are recommendations and is subject to change at any time. Feedbacks welcome!
 
@@ -49,6 +49,8 @@ python <path_to>/sqanti3_qc.py --gtf output.fusion.gff gencode.v33.annotation.gt
 ```
 
 The output from SQANTI3 includes the `.classification.txt` which will tell you which annotated (or novel) genes each component of a fusion maps to.
+
+(note: [pigeon](https://isoseq.how/classification/), the PacBio implementation of SQANTI3, currently does not support fusion isoforms. If you are working with fusion transcripts, please continue to use [SQANTI3](https://github.com/ConesaLab/SQANTI3) in the meantime)
 
 
 ## Collate Fusion Information and Filtering Candidates
