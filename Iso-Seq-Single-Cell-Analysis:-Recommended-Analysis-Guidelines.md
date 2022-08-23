@@ -1,16 +1,14 @@
-Last Updated: 06/12/2022
+Last Updated: 08/23/2022
 
-**NOTE 1: The guidelines on this wiki are constantly evolving. Please check back often for updates! For any issues or bugs, please use [Issues](https://github.com/Magdoll/cDNA_Cupcake/issues) with the title [SingleCell].**
-
-**NOTE 2: You can use this wiki for both single cell (UMI+BC) and non-single cell data that only has UMIs.**
+**MAJOR UPDATE!!!** As of 08.23.2022, the official Iso-Seq single-cell tools at [isoseq.how](https://isoseq.how/) represents the latest and recommended single-cell Iso-Seq analysis pipeline. This page only provides supplemental (and sometimes slightly lagging) analysis guidelines.
 
 ![workflow](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/scisoseq_workflow.png?raw=true)
 
 ***
 
 1. <a href="#ccs">Generate CCS Reads</a>
-1. <a href="#longbow">Deconcatenate and process with Skera</a>
-1. <a href="#tag">Remove cDNA primers, polyA tails, and extact UMI/BCs</a>
+1. <a href="#skera">Read segmentation with Skera</a>
+1. <a href="#tag">Remove cDNA primers, polyA tails, and extract UMI/BCs</a>
 1. <a href="#dedup">Barcode correction and UMI deduplication</a>
 1. <a href="#align">Align to Genome</a>
 1. <a href="#collapse">Collapse into Unique Transcripts</a>
@@ -29,7 +27,7 @@ Last Updated: 06/12/2022
 
 * BioPython
 * bamtools
-* PacBio's [isoseq3](https://github.com/PacificBiosciences/isoseq3), which must be [v3.7.0 or later](https://isoseq.how/changelog)!
+* PacBio's [isoseq3](https://isoseq.how), which must be [v3.7.0 or later](https://isoseq.how/changelog)!
 * cDNA_Cupcake (this repository)
 
 
@@ -79,11 +77,11 @@ Generate CCS reads. You can use either SMRT Link, SMRT Analysis, or [CCS through
 
 The output from running CCS is either a `ccs.bam` or a ConsensusReadSet `ccs.consensusreadset.xml`. Multiple CCS BAMs can be combined into a single ConsensusReadSet dataset using `dataset create`.
 
-<a name="longbow"/>
+<a name="skera"/>
 
-### 2. Deconcatenate MAS-ISO-Seq data using Skera
+### 2. Read segmentation with Skera
 
-Refer to [skera.how](https://skera.how/) for deconcatenating concatenated reads into segmented reads (S-reads).
+Refer to [skera.how](https://skera.how/) for deconcatenating MAS-Seq reads into segmented reads (S-reads).
 
 ```
 skera split <movie>.hifi_reads.bam adapters.fasta <movie>.skera.bam
@@ -91,7 +89,7 @@ skera split <movie>.hifi_reads.bam adapters.fasta <movie>.skera.bam
 
 <a name="tag"/>
 
-### 3. Remove cDNA primers, polyA tails, and extact UMI/BCs
+### 3. Remove cDNA primers, polyA tails, and extract UMI/BCs
 
 
 After skera, we are essentially left with just a regular CCS read as if it did not get concatenated!
@@ -111,7 +109,7 @@ $ isoseq3 refine [-j cpus] \
      output.5p--3p.tagged.bam primers.fasta output.5p--3p.tagged.refined.bam 
 ```
 
-[lima](https://lima.how/) must be run with `--isoseq` mode to proper identify and 5' and 3' cDNA primers (if you're using 10x Chromium, you'd supply the 10x cDNA primers).
+[lima](https://lima.how/) must be run with `--isoseq` mode to proper identify and 5' and 3' cDNA primers (if you're using 10x Chromium, you'd supply the [10x cDNA primers](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox//10x_primers/)).
 
 `isoseq3 tag` is then called to extract the UMIs and single cell cell barcodes. Refer to [isoseq.how/umi](https://isoseq.how/umi/umi-barcode-design.html) on how to designate the length and relative position of the UMI and single cell BC. In this example, `T-8U-12B` designates that there's a 8bp UMI and a 12bp BC after the polyA tail. The UMI is stored in the `XM` BAM tag and BC in the `XC` BAM tag (see [isoseq BAM tag page](https://isoseq.how/isoseq-tags.html))
 
@@ -122,7 +120,7 @@ $ isoseq3 refine [-j cpus] \
 
 ### 4. Barcode correction and UMI deduplication
 
-Use `isoseq3 correct` with a single cell barcode list (ex: see [10x single cell barcode list](https://kb.10xgenomics.com/hc/en-us/articles/115004506263-What-is-a-barcode-whitelist-))
+Use `isoseq3 correct` with a single cell barcode list (ex: see [10x single cell barcode list](https://kb.10xgenomics.com/hc/en-us/articles/115004506263-What-is-a-barcode-whitelist-)). I've made a compressed gzip file for two of the most common barcode sets, see [here](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox//10x_barcodes/), note that for the 3' kit, the barcodes had to be reverse-complemented.
 
 ```
 # barcode correction based on single cell barcode list
@@ -148,52 +146,43 @@ $ isoseq3 groupdedup \
 The output is `xxxx.dedup.[bam|fasta]` which can be mapped to the genome for further analysis.
 
 
-Now need to make a dedup CSV file using Cupcake from `dedup.fasta`:
-
-```
-python <path_to>/cDNA_Cupcake/singlecell/make_csv_for_dedup.py
-```
-
-This generates a `dedup.info.csv`:
-
-| id | UMI | UMIrev | BC | BCrev | length | count | 
-| -- | --- | ------ | -- | ----- | ------ | ----- |
-molecule/0 | TCGCAGTC | GACTGCGA | TTGCCAATAGCG | CGCTATTGGCAA | 1230 | 2 |
-molecule/1 | ACGTCCTA | TAGGACGT | CCCTGTCTTAAC | GTTAAGACAGGG | 1233 | 5 |
-molecule/2 | AGTTTTAC | GTAAAACT | GCGCTTAACCTC | GAGGTTAAGCGC | 1171 | 1 |
-
-The reverse complement of the UMIs are BCs are also given because short read-based single cell pipelines usually provide UMIs/BCs in read 2, which would be the opposite orientation of the orientation. For example, in [Dropseq](http://mccarrolllab.org/dropseq/) it would be the `JJJJJJJJJJJJ` portion in `5’–Bead–Linker-TTTTTTTAAGCAGTGGTATCAACGCAGAGTACJJJJJJJJJJJJNNNNNNNNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT-3’`. In the output file you see later, that would be matched to the Iso-Seq extracted column `BCrev` which is shown in 5'-3' orientation. 
-
-
 
 <a name="align"/>
 
 ### 5. Align to Genome
 
-Please read the [aligner tutorial](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT) for recommendations. We currently recommend using [minimap2](https://github.com/lh3/minimap2).
+
+Either use `pbmm2` (PacBio's minimap2) wrapper:
+
+```
+pbmm2 align [-j CPUS] \
+       --sort --preset ISOSEQ \
+       hg38.fasta \
+       dedup.bam \
+       mapped.bam
+```
+
+
+Or run minimap2 and convert to sorted BAM later:
 
 ```
 minimap2 -t 30 -ax splice -uf --secondary=no -C5 \
    hg38.fasta dedup.fasta \
-   > dedup.fasta.sam \
-  2> dedup.fasta.sam.log
+   > mapped.sam 
+
+samtools view -bS mapped.sam|samtools sort > mapped.bam
 ```
 
 <a name="collapse"/>
 
 ### 6. Collapse into Unique Transcripts
 
-We use [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/) to collapse the mapped dedup-ed reads into unique transcripts. Read the [Cupcake wiki](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step) for more details on each script.
+We will now be using `isoseq3 collapse` as described in [isoseq.how](https://isoseq.how/classification/workflow.html)
 
 ```
-sort -k 3,3 -k 4,4n dedup.fasta.sam > dedup.fasta.sorted.sam
-collapse_isoforms_by_sam.py --input dedup.fasta \
-      -s dedup.fasta.sorted.sam -c 0.99 -i 0.95 \
-      --gen_mol_count
-      -o dedup.5merge
+isoseq3 collapse mapped.bam collapsed.gff
+pigeon sort collapsed.gff -o collapsed.sorted.gff
 ```
-
-The `--gen_mol_count` option will produce a `.abundance.txt` file which will give you the unique molecular count for each collapsed isoform. You can further use this in the SQANTI3 step.
 
 
 <a name="sqanti"/>
