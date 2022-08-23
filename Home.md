@@ -1,9 +1,9 @@
 
 ## What is cDNA_Cupcake
 
-This is a GitHub repo and (mostly independent) Python/R scripts that I personally use on a daily basis to make my life easier. Most of the code is very simple, less than 20 lines, and does some kind of basic processing like reverse complementing a sequence. Since I work mostly with [PacBio transcriptome (Iso-Seq data)](https://github.com/PacificBiosciences/cDNA_primer/wiki), these are all used for cDNA data, hence cDNA_Cupcake.
+This is a GitHub repo and (mostly independent) Python/R scripts that I personally use on a daily basis to make my life easier. Most of the code is very simple, less than 20 lines, and does some kind of basic processing like reverse complementing a sequence. 
 
-
+This repo + wiki is meant to supplement the official [Iso-Seq](https://isoseq.how) software.
 
 ## How to use the scripts
 
@@ -12,7 +12,6 @@ The simplest way to use the script is to simply clone the GitHub repository, the
 ```
 git clone https://github.com/Magdoll/cDNA_Cupcake.git
 export PATH=$PATH:<path_to_Cupcake>/sequence/
-export PATH=$PATH:<path_to_Cupcake>/rarefaction/
 ```
 
 And so on...
