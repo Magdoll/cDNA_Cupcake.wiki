@@ -1,6 +1,6 @@
 Last Updated: 08/23/2022
 
-**MAJOR UPDATE!!!** As of 08.23.2022, the official Iso-Seq single-cell tools at [isoseq.how](https://isoseq.how/) represents the latest and recommended single-cell Iso-Seq analysis pipeline. This page only provides supplemental (and sometimes slightly lagging) analysis guidelines.
+**MAJOR UPDATE!!!** As of 08.23.2022, the official Iso-Seq single-cell tools at [isoseq.how](https://isoseq.how/) represents the latest and recommended single-cell Iso-Seq analysis pipeline. Please refer to [isoseq.how](https://isoseq.how/) for the latest guidelines.
 
 ![workflow](https://github.com/Magdoll/images_public/blob/master/Cupcake_figures/scisoseq_workflow.png?raw=true)
 
