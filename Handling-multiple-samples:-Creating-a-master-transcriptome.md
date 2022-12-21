@@ -1,4 +1,4 @@
-Last Updated: 08/15/2021
+Last Updated: 12/21/2022
 
 
 ## How to handle multiple samples
@@ -73,10 +73,11 @@ which has extra text starting with the `|` symbol. One way to do clean it up is 
 sed -i 's/|.*//g' 5merge.collapsed.rep.fa
 ```
 
-Now we align the FASTA file to the ref genome and make a MD-tagged SAM file:
+Now we align the FASTA file to the ref genome and make a MD-tagged SAM file. Note that we're using the `splice:hq` 
+preset for alignment here as it is more sensitive to small exons for HiFi reads alignment.
 
 ```
-minimap2 -ax splice -uf --secondary=no -C5 hg38.fa -t30 \
+minimap2 -ax splice:hq -uf --secondary=no -C5 hg38.fa -t30 \
     5merge.collapsed.rep.fa > 5merge.collapsed.rep.fa.hg38.sam
 
 samtools calmd 5merge.collapsed.rep.fa.hg38.sam \
