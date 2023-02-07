@@ -7,7 +7,7 @@ This page serves as a supplement guide to troubleshooting SMRT Link Read Segment
 Read segmentation de-concatenates HiFi reads into segmented reads (S-reads) based on segmentation adapters using [skera](https://skera.how).
 
 | Metric       |  Explanation  | Typical value | 
-| ------------- |:------------- |:-----|
+| :------------- |:------------- |:-----|
 | Reads      | Number of HiFi reads | Depends on sequencing yield |
 | S-reads     | Number of segmented reads | Depends on HiFi read yield and concatenation success |
 | Mean length of S-reads | Mean RL of S-reads | Typically 600-800bp for 10x cDNA | 
