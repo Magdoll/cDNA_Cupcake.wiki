@@ -8,11 +8,11 @@ Read segmentation de-concatenates HiFi reads into segmented reads (S-reads) base
 
 | Metric       |  Explanation  | Typical value | 
 | :------------- |:------------- |:-----|
-| Reads      | Number of HiFi reads | Depends on sequencing yield |
-| S-reads     | Number of segmented reads | Depends on HiFi read yield and concatenation success |
-| Mean length of S-reads | Mean RL of S-reads | 600-800bp for 10x cDNA | 
-| Percent of reads with full arrays | % HiFi reads with full MAS arrays | 85-90% |
-| Mean array size | Concatenation factor | ~15.xx |
+| **Reads**      | Number of HiFi reads | Depends on sequencing yield |
+| **S-reads**     | Number of segmented reads | Depends on HiFi read yield and concatenation success |
+| **Mean length of S-reads** | Mean RL of S-reads | 600-800bp for 10x cDNA | 
+| **Percent of reads with full arrays** | % HiFi reads with full MAS arrays | 85-90% |
+| **Mean array size** | Concatenation factor | ~15.xx |
 
 A typical HiFi RL will have a clean peak between 10,000-14,000 bp indicating good array formation and successful enrichment of full arrays.
 
