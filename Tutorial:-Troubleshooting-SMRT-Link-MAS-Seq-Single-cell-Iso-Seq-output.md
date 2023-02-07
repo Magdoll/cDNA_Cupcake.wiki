@@ -28,7 +28,7 @@ While the S-read read length should large reflect the original 10x cDNA library 
 | **Reads**      | Number of (S-)reads | Depends on sequencing yield |
 | **Read Type**  | CCS or SEGMENT | CCS or SEGMENT |
 | **Reads with 5' and 3' Primers with extracted UMIs and Barcodes** | FL tagged reads | >95% of reads should be FL tagged | 
-| **Non-Concatemer Reads with 5' and 3' Primers and PolyA Tail ** | FLNC tagged reads | >90% of reads should be FLNC tagged |
+| **Non-Concatemer Reads with 5' and 3' Primers and PolyA Tail** | FLNC tagged reads | >90% of reads should be FLNC tagged |
 | **FLNC Reads with Valid Barcodes** | FLNC reads matching barcode whitelist | >90% reads should match barcode | 
 | **FLNC Reads with Valid Barcodes, corrected** | FLNC reads matching barcode whitelist w correction | >90% reads should match barcode post correction |
 | **Reads after Barcode Correction and UMI Deduplication** | Dedup reads | De-duplicated read yield depends on 10x library complexity |
