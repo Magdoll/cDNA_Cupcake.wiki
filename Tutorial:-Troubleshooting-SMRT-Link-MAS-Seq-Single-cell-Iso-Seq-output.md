@@ -31,5 +31,14 @@ While the S-read read length should large reflect the original 10x cDNA library 
 | **Non-Concatemer Reads with 5' and 3' Primers and PolyA Tail** | FLNC tagged reads | >90% of reads should be FLNC tagged |
 | **FLNC Reads with Valid Barcodes** | FLNC reads matching barcode whitelist | >90% reads should match barcode | 
 | **FLNC Reads with Valid Barcodes, corrected** | FLNC reads matching barcode whitelist w correction | >90% reads should match barcode post correction |
-| **Reads after Barcode Correction and UMI Deduplication** | Dedup reads | De-duplicated read yield depends on 10x library complexity |
+| **Reads after Barcode Correction and UMI Deduplication** | Dedup reads | De-duplicated read yield depends on 10x library complexity and PCR duplication rate |
 
+
+## Single-cell Iso-Seq, Cell Statistics
+
+| Metric       |  Explanation  | Typical value | 
+| :------------- |:------------- |:-----|
+| **Estimated Number of Cells**      | Number of real cells | Depends on 10x library |
+| **Reads in Cells**  | % of reads in real cells | >85% |
+| **Mean Reads per Cell**  | mean reads per real cell | Depends on 10x library and read yield |
+| **Median UMIs per Cell**  | median UMI per real cell | Depends on 10x library, read yield, and PCR duplication rate |
