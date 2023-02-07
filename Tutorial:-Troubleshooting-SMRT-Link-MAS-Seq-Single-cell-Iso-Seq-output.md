@@ -2,6 +2,8 @@ Last Updated: 02/07/2023
 
 This page serves as a supplement guide to troubleshooting SMRT Link Read Segmentation & Single-cell Iso-Seq analysis for using the [MAS-Seq for 10x Single Cell 3' kit](https://www.pacb.com/products-and-services/applications/rna-sequencing/single-cell-rna-sequencing/). Please always refer to [the official SMRT Link documentation](https://www.pacb.com/support/software-downloads/) for the latest documentation. 
 
+<a name="seg"/>
+
 ## Read Segmentation
 
 Read segmentation de-concatenates HiFi reads into segmented reads (S-reads) based on segmentation adapters using [skera](https://skera.how).
@@ -17,4 +19,17 @@ Read segmentation de-concatenates HiFi reads into segmented reads (S-reads) base
 A typical HiFi RL will have a clean peak between 10,000-14,000 bp indicating good array formation and successful enrichment of full arrays.
 
 While the S-read read length should large reflect the original 10x cDNA library size.
+
+
+## Single-cell Iso-Seq, Read Statistics
+
+| Metric       |  Explanation  | Typical value | 
+| :------------- |:------------- |:-----|
+| **Reads**      | Number of (S-)reads | Depends on sequencing yield |
+| **Read Type**  | CCS or SEGMENT | CCS or SEGMENT |
+| **Reads with 5' and 3' Primers with extracted UMIs and Barcodes** | FL tagged reads | >95% of reads should be FL tagged | 
+| **Non-Concatemer Reads with 5' and 3' Primers and PolyA Tail ** | FLNC tagged reads | >90% of reads should be FLNC tagged |
+| **FLNC Reads with Valid Barcodes** | FLNC reads matching barcode whitelist | >90% reads should match barcode | 
+| **FLNC Reads with Valid Barcodes, corrected** | FLNC reads matching barcode whitelist w correction | >90% reads should match barcode post correction |
+| **Reads after Barcode Correction and UMI Deduplication** | Dedup reads | De-duplicated read yield depends on 10x library complexity |
 
