@@ -2,6 +2,16 @@ Last Updated: 02/07/2023
 
 This page serves as a supplement guide to troubleshooting SMRT Link Read Segmentation & Single-cell Iso-Seq analysis for using the [MAS-Seq for 10x Single Cell 3' kit](https://www.pacb.com/products-and-services/applications/rna-sequencing/single-cell-rna-sequencing/). Please always refer to [the official SMRT Link documentation](https://www.pacb.com/support/software-downloads/) for the latest documentation. 
 
+
+***
+* <a href="#seg">Read Segmentation output metrics</a>
+* <a href="#read">Single-cell Iso-Seq, Read Statistics output metrics</a>
+* <a href="#cell">Single-cell Iso-Seq, Cell Statistics output metrics</a>
+* <a href="#stat">Single-cell Iso-Seq, Transcript Statistics output metrics</a>
+* <a href="#trouble">Troubleshooting SMRT Link output</a>
+***
+
+
 <a name="seg"/>
 
 ## Read Segmentation
@@ -20,6 +30,8 @@ A typical HiFi RL will have a clean peak between 10,000-14,000 bp indicating goo
 
 While the S-read read length should large reflect the original 10x cDNA library size.
 
+
+<a name="read"/>
 
 ## Single-cell Iso-Seq, Read Statistics
 
@@ -70,3 +82,13 @@ The number of estimated cells, mean reads/cell and median UMIs/cell are highly d
 [note2] FLNC reads mapped to known genes (known or novel isoforms) after `pigeon classify` and `pigeon filter`. Think of this as the “number of usable reads” that actually go into a standard single-cell analyses. This number includes ribosomal/mitochondrial genes. We typically see 30-50% FLNC reads map to the transcriptome, which is consistent with equivalent 10x short read sequencing data. Most of the non-transcriptomic but genomically mapped reads are attributed to intergenic regions and are filtered out by `pigeon filter`.
 
 [note3] It is typical to see a very high number of "total number of genes/transcripts" before `pigeon filter`. This is due to the high number of loci that are intergenic and still being assigned a "novel gene" status before `pigeon filter`. 
+
+
+<a name="trouble"/>
+
+## Troubleshooting SMRT Link output
+
+| Issue      |  Likely cause  | Solution | 
+| :------------- |:------------- |:-----|
+| Good concatenation factor but low S-read yield | Low sequencing yield | Additional sequencing |
+| Good read segmentation<br>Good cell statistics<br>Poor read  mapping and low gene counts| Wrong reference selected | Choose correct reference genome & annotation |
