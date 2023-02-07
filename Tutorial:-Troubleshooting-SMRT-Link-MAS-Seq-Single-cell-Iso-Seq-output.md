@@ -90,5 +90,11 @@ The number of estimated cells, mean reads/cell and median UMIs/cell are highly d
 
 | Issue      |  Likely cause  | Solution | 
 | :------------- |:------------- |:-----|
-| Good concatenation factor but low S-read yield | Low sequencing yield | Additional sequencing |
-| Good read segmentation<br>Good cell statistics<br>Poor read  mapping and low gene counts| Wrong reference selected | Choose correct reference genome & annotation |
+| Good concatenation factor<br>Low S-read yield | Low sequencing yield | Additional sequencing |
+| Good S-read yield<br>Poor FLNC yield and beyond | Not using 10x 3' kit (v3.1) | Reanalyze with proper cDNA primer, UMI/BC design, and barcode whitelist [note1] | 
+| Good S-read yield<br>Good cell statistics<br>Poor read  mapping and low gene counts| Wrong reference selected | Choose correct reference genome & annotation [note2] |
+| Good S-read yield<br>Poor cell recovery<br> | Algorithm underestimated number of cells | Re-analyze with `percentile` method in SL or command line |
+
+[note1] Additional 10x cDNA primers and barcode whitelist may be found [here](https://downloads.pacbcloud.com/public/dataset/MAS-Seq/)
+
+[note2] SMRT Link only supports [human and mouse reference genome + Gencode annotation](https://downloads.pacbcloud.com/public/dataset/MAS-Seq/REF-pigeon_ref_sets/). If using different genomes, refer to [pigeon documentation](https://isoseq.how/classification/) for command line analysis.
