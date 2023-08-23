@@ -8,7 +8,7 @@ A tab-delimited 9-column file [GFF/GTF File Format](https://useast.ensembl.org/i
 
 * Column 1 must be the chromosome
 * Column 2 is ignored
-* Column 3 will only be processed if it is gene, transcript, or exon. All other types are ignored?
+* Column 3 will only be processed if it is gene, transcript, or exon. All other types (e.g. CDS) are ignored.
 * Column 4 & 5 are start/end
 * Column 6 & 8 are ignored
 * Column 7 is the strand which must be + or - 
