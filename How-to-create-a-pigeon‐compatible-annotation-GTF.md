@@ -16,6 +16,8 @@ A tab-delimited 9-column file [GFF/GTF File Format](https://useast.ensembl.org/i
 * No extra blank lines at the beginning or end of the file
 
 
+## Example 1: Gencode annotation
+
 Below is a snippet of a Gencode annotation as a reference:
 
 ```
@@ -45,6 +47,33 @@ chr1    HAVANA  exon    30976   31097   .       +       .       gene_id "ENSG000
 gene_status "KNOWN"; gene_name "RP11-34P13.3"; transcript_type "lincRNA"; transcript_status "KNOWN"; transcript_name "RP11-34P13.3-001"; exon_number 
 3; exon_id "ENSE00001827679.1"; level 2; tag "not_best_in_genome_evidence"; tag "basic"; transcript_support_level "5"; havana_gene "OTTHUMG0000000095
 9.2"; havana_transcript "OTTHUMT00000002840.1";
+```
+
+## Example 2: modified non-model organism annotation for Pigeon
+
+Here is an example of a pigeon-compatible annotation after it's been manually modified.
+
+```
+Pf3D7_13_v3     VEuPathDB       gene    21364   28787   .       +       .       gene_id "PF3D7_1300100"; transcript_id "PF3D7_1300100.1"; gene_name "
+PF3D7_1300100"; transcript_name "PF3D7_1300100.1"; biotype "test";
+Pf3D7_13_v3     VEuPathDB       transcript      21364   28787   .       +       .       gene_id "PF3D7_1300100"; transcript_id "PF3D7_1300100.1"; gen
+e_name "PF3D7_1300100"; transcript_name "PF3D7_1300100.1"; biotype "test";
+Pf3D7_13_v3     VEuPathDB       exon    21364   26538   .       +       .       gene_id "PF3D7_1300100"; transcript_id "PF3D7_1300100.1"; gene_name "
+PF3D7_1300100"; transcript_name "PF3D7_1300100.1"; biotype "test";
+Pf3D7_13_v3     VEuPathDB       exon    27474   28787   .       +       .       gene_id "PF3D7_1300100"; transcript_id "PF3D7_1300100.1"; gene_name "
+PF3D7_1300100"; transcript_name "PF3D7_1300100.1"; biotype "test";
+Pf3D7_13_v3     VEuPathDB       CDS     21364   26538   .       +       0       Parent=PF3D7_1300100.1
+Pf3D7_13_v3     VEuPathDB       CDS     27474   28787   .       +       0       Parent=PF3D7_1300100.1
+Pf3D7_13_v3     VEuPathDB       gene    30605   31881   .       -       .       gene_id "PF3D7_1300200"; transcript_id "PF3D7_1300200.1"; gene_name "
+PF3D7_1300200"; transcript_name "PF3D7_1300200.1"; biotype "test";
+Pf3D7_13_v3     VEuPathDB       transcript      30605   31881   .       -       .       gene_id "PF3D7_1300200"; transcript_id "PF3D7_1300200.1"; gen
+e_name "PF3D7_1300200"; transcript_name "PF3D7_1300200.1"; biotype "test";
+Pf3D7_13_v3     VEuPathDB       exon    30605   31597   .       -       .       gene_id "PF3D7_1300200"; transcript_id "PF3D7_1300200.1"; gene_name "
+PF3D7_1300200"; transcript_name "PF3D7_1300200.1"; biotype "test";
+Pf3D7_13_v3     VEuPathDB       exon    31828   31881   .       -       .       gene_id "PF3D7_1300200"; transcript_id "PF3D7_1300200.1"; gene_name "
+PF3D7_1300200"; transcript_name "PF3D7_1300200.1"; biotype "test";
+Pf3D7_13_v3     VEuPathDB       CDS     30605   31597   .       -       0       Parent=PF3D7_1300200.1
+Pf3D7_13_v3     VEuPathDB       CDS     31828   31881   .       -       0       Parent=PF3D7_1300200.1
 ```
 
 
