@@ -24,6 +24,10 @@ A tab-delimited 9-column file [GFF/GTF File Format](https://useast.ensembl.org/i
 * Column 9 is attribute, AKA free text string, but to be properly processed it must contain a minimal of the following, separated by semicolon. Ex: gene_id "ENSG0001"; transcript_id "ENST000A"; gene_name "TP53";
 * No extra blank lines at the beginning or end of the file
 
+
+An isoform record is a one line of "gene" record followed by one or more "transcript" records. Each "transcript" record includes one or more "exon" records. "Gene" records are only considered during `pigeon prepare`, to check for unique IDs. Otherwise, during `pigeon classify`, only "transcript" records are considered for both collapsed isoforms and annotations. `pigeon` uses a "transcript" entry to trigger the next batch and read the next 1..N exons as children of it. 
+
+
 <a name="example"/>
 ## Pigeon GTF  examples
 
