@@ -1,6 +1,10 @@
-Last updated: 08/23/2023
+Last updated: 09/29/2023
+
+Please use the latest `pigeon` version that also contains `pigeon prepare` to help validate the correctness of custom annotation GT and reference genomes!
 
 Pigeon is designed to work for [Gencode annotation](https://www.gencodegenes.org/) GTF file formats. Other GTF formats will need to be modified to work with `pigeon classify`.
+
+## pigeon GTF format requirements
 
 The pigeon GTF format requirements are:
  
@@ -76,4 +80,16 @@ Pf3D7_13_v3     VEuPathDB       CDS     30605   31597   .       -       0       
 Pf3D7_13_v3     VEuPathDB       CDS     31828   31881   .       -       0       Parent=PF3D7_1300200.1
 ```
 
+## Using pigeon prepare to check genomes and annotations
 
+Example usages:
+
+```
+$ pigeon prepare annotation.gtf collapsed_isoforms.gff reference.fasta cage.bed
+```
+
+or
+
+```
+$ pigeon prepare reference_files.fofn
+```
