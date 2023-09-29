@@ -4,6 +4,11 @@ Please use the latest `pigeon` version that also contains `pigeon prepare` to he
 
 Pigeon is designed to work for [Gencode annotation](https://www.gencodegenes.org/) GTF file formats. Other GTF formats will need to be modified to work with `pigeon classify`.
 
+* <a href="#req">pigeon GTF format requirements</a>
+* <a href="#example">pigeon GTF examples</a>
+* <a href="#prep">Using pigeon prepare to check genomes and annotations</a>
+
+<name="req">
 ## pigeon GTF format requirements
 
 The pigeon GTF format requirements are:
@@ -19,8 +24,10 @@ A tab-delimited 9-column file [GFF/GTF File Format](https://useast.ensembl.org/i
 * Column 9 is attribute, AKA free text string, but to be properly processed it must contain a minimal of the following, separated by semicolon. Ex: gene_id "ENSG0001"; transcript_id "ENST000A"; gene_name "TP53";
 * No extra blank lines at the beginning or end of the file
 
+<a name="example"/>
+## Pigeon GTF  examples
 
-## Example 1: Gencode annotation
+#### Example 1: Gencode annotation
 
 Below is a snippet of a Gencode annotation as a reference:
 
@@ -53,7 +60,7 @@ gene_status "KNOWN"; gene_name "RP11-34P13.3"; transcript_type "lincRNA"; transc
 9.2"; havana_transcript "OTTHUMT00000002840.1";
 ```
 
-## Example 2: modified non-model organism annotation for Pigeon
+#### Example 2: modified non-model organism annotation for Pigeon
 
 Here is an example of a pigeon-compatible annotation after it's been manually modified.
 
@@ -80,6 +87,7 @@ Pf3D7_13_v3     VEuPathDB       CDS     30605   31597   .       -       0       
 Pf3D7_13_v3     VEuPathDB       CDS     31828   31881   .       -       0       Parent=PF3D7_1300200.1
 ```
 
+<a name="prep"/>
 ## Using pigeon prepare to check genomes and annotations
 
 Example usages:
